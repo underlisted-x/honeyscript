@@ -44,7 +44,7 @@ Save as `counter.htmp` (or `counter.hny`):
 </rules>
 ```
 
-Run it anywhere — **JavaScript-optional** (zero-JS by default, PHP & JS compatible when you need them):
+Run it anywhere **JavaScript-optional** (zero-JS by default, PHP & JS compatible when you need them):
 ```bash
 honey serve counter.htmp --port 8080          # Zero-JS Server-Driven DOM (CSP: script-src 'none')
 honey build --php counter.htmp -o page.php    # Native PHP template (preserves <?php ?> / <?= ?> verbatim)
@@ -115,4 +115,4 @@ cargo build --release --bins       # Builds `honey` and `visual-honey`
 
 ## License
 
-100% Open Source under the **[MIT License](./LICENSE)** — Copyright © 2026 **Underlisted X**.
+100% Open Source under the **[MIT License](./LICENSE)** Copyright © 2026 **Underlisted X**.
