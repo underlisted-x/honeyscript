@@ -390,6 +390,7 @@ honey dom   <file.hny|htmp>                                   # Print resolved H
 honey serve <file.hny|htmp> [--port 8080] [--watch] [--allow-js]     # Zero-JS Server + WebSockets + SSE + optional opt-in JS
 honey build --web --zero-js [--allow-js] <file.hny|htmp> [-o out.html] # Static zero-JS HTML + CSS (or opt-in user <script>)
 honey build --web [--allow-js] <file.hny|htmp> [-o app.html]         # Standalone web app (opt-in --allow-js exposes window.$HONEY)
+honey build --php [--allow-js] <file.hny|htmp> [-o out.php]          # Native PHP template (preserves <?php ?> / <?= ?> verbatim, 0 JS by default)
 honey build --email <file.hny|htmp> [-o email.html]           # Inline-CSS <table> HTML email (0 <script> tags)
 honey build --exe <file.hny|htmp> [--cli|--serve] [-o app.exe]# Zero-dependency standalone executable
 honey build --wasm <file.hny|htmp> [-o app.wasm]              # Direct zero-dependency WebAssembly binary

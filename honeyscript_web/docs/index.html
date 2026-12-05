@@ -1588,6 +1588,10 @@ honey build --exe vip-door.hny --serve -o vip-door-server.exe</code></pre>
                   <td>Compiles to a self-contained single-file browser web app bundle (strips user <code>&lt;script&gt;</code> by default; add <code>--allow-js</code> to preserve user <code>&lt;script&gt;</code> and expose <code>window.$HONEY</code>).</td>
                 </tr>
                 <tr>
+                  <td><code>honey build --php [--allow-js] &lt;file&gt; [-o out.php]</code></td>
+                  <td>Compiles an HTML+ file (resolving <code>&lt;link rel="include"&gt;</code>, <code>&lt;define&gt;</code>, <code>&lt;each&gt;</code>, pure <code>&lt;style&gt;</code>, and HTML+ <code>$var</code>s) into a ready-to-deploy <code>.php</code> file preserving every <code>&lt;?php ... ?&gt;</code> and <code>&lt;?= ... ?&gt;</code> block verbatim (leading PHP blocks stay above <code>&lt;!DOCTYPE html&gt;</code>; zero collision between HTML+ <code>$var</code> and PHP <code>$var</code>).</td>
+                </tr>
+                <tr>
                   <td><code>honey build --email &lt;file&gt; [-o email.html]</code></td>
                   <td>Compiles to an inline-CSS <code>&lt;table&gt;</code> HTML email compatible with Gmail, Apple Mail, and Outlook (0 <code>&lt;script&gt;</code> tags).</td>
                 </tr>

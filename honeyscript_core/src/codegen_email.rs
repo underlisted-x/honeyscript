@@ -211,7 +211,7 @@ fn render_email_node(
                 | "route" | "fetch" | "var" | "const" | "array" | "object" | "input" | "template"
                 | "file" | "db" | "test" | "eval" | "tensor" | "model" | "agent" | "tool"
                 | "shader" | "socket" | "thread" | "unsafe" | "struct" | "arena"
-                | "buffer" | "channel" | "extern" | "asm"
+                | "buffer" | "channel" | "extern" | "asm" | "__php__"
         )
     {
         return;

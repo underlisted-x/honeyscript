@@ -383,6 +383,28 @@ impl<'a> HtmlParser<'a> {
 
     fn parse_element_inner(&mut self) -> Result<HtmlNode, ParseError> {
         let start_line = self.line;
+        // Native PHP processing instruction passthrough (`<?php ... ?>` and `<?= ... ?>`)
+        if self.starts_with_ignore_ascii_case("<?php") || self.starts_with("<?=") {
+            let start = self.pos;
+            self.advance(); // '<'
+            self.advance(); // '?'
+            while !self.eof() && !self.starts_with("?>") {
+                self.advance();
+            }
+            if self.starts_with("?>") {
+                self.advance();
+                self.advance();
+            }
+            return Ok(HtmlNode {
+                tag: "__php__".to_string(),
+                attrs: BTreeMap::new(),
+                attr_order: Vec::new(),
+                inline_stmts: Vec::new(),
+                text: self.src[start..self.pos].to_string(),
+                children: Vec::new(),
+                line: start_line,
+            });
+        }
         self.advance(); // '<'
         let tag = self.parse_ident();
         if tag.is_empty() {

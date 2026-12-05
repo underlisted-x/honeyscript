@@ -48,9 +48,9 @@ pub use codegen_email::compile_to_email_html;
 pub use codegen_native::{compile_native_binary, transpile_to_rust};
 pub use codegen_wasm::compile_to_wasm_bytes;
 pub use codegen_web::{
-    compile_to_web_html, compile_to_web_html_with_options, compile_to_zero_js_web_html,
-    compile_to_zero_js_web_html_with_options, extract_document_css, extract_user_script_tags,
-    render_zero_js_runtime_html,
+    compile_to_php_html, compile_to_web_html, compile_to_web_html_with_options,
+    compile_to_zero_js_web_html, compile_to_zero_js_web_html_with_options, extract_document_css,
+    extract_user_script_tags, render_zero_js_runtime_html,
 };
 pub use concurrency::{HoneyChannel, SpawnedTask, SupervisorDecl};
 pub use crypto::{sha256, sha256_hex, sha256_sri, verify_integrity};
@@ -2304,5 +2304,42 @@ fn main() {{}}
         // 3. Emails ALWAYS strip <script> regardless!
         let mail = compile_to_email_html(src, None).unwrap();
         assert!(!mail.to_ascii_lowercase().contains("<script"), "email build must never contain <script>");
+    }
+
+    #[test]
+    fn test_v25_php_interop_passthrough_and_security_default() {
+        let src = r#"<?php session_start(); $dbUser = "Ada"; ?>
+<!DOCTYPE html+>
+<var title="Underlisted Dashboard" />
+<define tag="info-card" heading="">
+  <section class="card">
+    <h2>$heading</h2>
+    <slot />
+  </section>
+</define>
+<info-card heading="$title">
+  <p>Logged in as: <?= htmlspecialchars($dbUser) ?></p>
+  <input type="text" value="<?= htmlspecialchars($dbUser) ?>" />
+  <?php if (1 < 2 && $dbUser !== "") { echo "<span class='ok'>Active</span>"; } ?>
+</info-card>
+<style>
+  .card { padding: 20px; background: #111; color: #eee; }
+</style>
+"#;
+        // 1. `honey build --php` emits valid `.php`: leading PHP before <!DOCTYPE>,
+        //    HTML+ $title & <define> resolved, AND PHP `$dbUser` + `<?= ... ?>` untouched!
+        let php = compile_to_php_html(src, None, false).expect("php compile ok");
+        assert!(php.starts_with("<?php session_start(); $dbUser = \"Ada\"; ?>\n<!DOCTYPE html>"), "leading PHP must sit above <!DOCTYPE>: {}", php);
+        assert!(php.contains("<h2>Underlisted Dashboard</h2>"), "HTML+ <define> and $title must resolve");
+        assert!(php.contains("<?= htmlspecialchars($dbUser) ?>"), "inline <?= ... ?> must be preserved verbatim");
+        assert!(php.contains("value=\"<?= htmlspecialchars($dbUser) ?>\""), "PHP attribute expression must be preserved verbatim");
+        assert!(php.contains("if (1 < 2 && $dbUser !== \"\")"), "PHP operators and $vars must never be mangled");
+        assert!(!php.to_ascii_lowercase().contains("<script"), "default --php output has 0 bytes of JS");
+
+        // 2. Default `--web` and `--email` builds strip `<?php ... ?>` for safety!
+        let web = compile_to_web_html(src, None).unwrap();
+        assert!(!web.contains("<?php") && !web.contains("<?="), "default web build must strip PHP tags");
+        let mail = compile_to_email_html(src, None).unwrap();
+        assert!(!mail.contains("<?php") && !mail.contains("<?="), "email build must strip PHP tags");
     }
 }

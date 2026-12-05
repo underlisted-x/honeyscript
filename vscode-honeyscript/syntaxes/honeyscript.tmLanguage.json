@@ -4,12 +4,26 @@
   "scopeName": "source.honeyscript",
   "patterns": [
     { "include": "#doctype" },
+    { "include": "#php-block" },
     { "include": "#html-comment" },
     { "include": "#css-block-tag" },
     { "include": "#html-tag" },
     { "include": "#interpolation" }
   ],
   "repository": {
+    "php-block": {
+      "name": "meta.embedded.block.php.honeyscript",
+      "begin": "(<\\?(?:php|=))",
+      "beginCaptures": { "1": { "name": "punctuation.section.embedded.begin.php.honeyscript" } },
+      "end": "(\\?>)",
+      "endCaptures": { "1": { "name": "punctuation.section.embedded.end.php.honeyscript" } },
+      "patterns": [
+        { "name": "variable.other.php.honeyscript", "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*" },
+        { "name": "keyword.control.php.honeyscript", "match": "\\b(?:echo|return|if|else|elseif|foreach|for|while|function|class|new|use|namespace|require|require_once|include|include_once|true|false|null)\\b" },
+        { "name": "string.quoted.double.php.honeyscript", "begin": "\"", "end": "\"" },
+        { "name": "string.quoted.single.php.honeyscript", "begin": "'", "end": "'" }
+      ]
+    },
     "doctype": {
       "name": "meta.tag.sgml.doctype.honeyscript",
       "match": "(?i)<!DOCTYPE\\s+(?:html\\+|honey)\\s*>"

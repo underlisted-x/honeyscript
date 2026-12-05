@@ -563,6 +563,16 @@ impl HoneyRuntime {
     ) {
         let tag_lower = node.tag.to_ascii_lowercase();
 
+        // 0. Native PHP passthrough node (`<?php ... ?>` / `<?= ... ?>`): store verbatim, never interpolate `$var`!
+        if tag_lower == "__php__" {
+            let uid = self.dom.insert_html_node_scoped(node, parent, scope_id);
+            if let Some(dn) = self.dom.get_mut(uid) {
+                dn.text = node.text.clone();
+                dn.raw_text.clear();
+            }
+            return;
+        }
+
         // 1. Native `<link rel="include|html+|honey" href="./file.hny|.htmp" integrity="sha256-..." />`
         if tag_lower == "link" {
             let rel = node
@@ -4656,6 +4666,21 @@ impl HoneyRuntime {
         let mut out = String::with_capacity(input.len());
 
         while i < bytes.len() {
+            // 0. Preserve PHP tags (`<?php ... ?>` / `<?= ... ?>`) verbatim so PHP `$vars` never collide!
+            if bytes[i] == b'<'
+                && i + 2 < bytes.len()
+                && bytes[i + 1] == b'?'
+                && (bytes[i + 2] == b'='
+                    || input[i..].len() >= 5 && input[i..i + 5].eq_ignore_ascii_case("<?php"))
+            {
+                if let Some(rel_end) = input[i + 2..].find("?>") {
+                    let end = i + 2 + rel_end + 2;
+                    out.push_str(&input[i..end]);
+                    i = end;
+                    continue;
+                }
+            }
+
             // 1. Escaped dollar sign `\$` -> literal `$`, `\{` -> literal `{`
             if bytes[i] == b'\\' && i + 1 < bytes.len() && (bytes[i + 1] == b'$' || bytes[i + 1] == b'{') {
                 out.push(bytes[i + 1] as char);

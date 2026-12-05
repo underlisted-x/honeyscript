@@ -1,5 +1,5 @@
 use honeyscript_core::{
-    compile_native_binary, compile_to_email_html, compile_to_wasm_bytes,
+    compile_native_binary, compile_to_email_html, compile_to_php_html, compile_to_wasm_bytes,
     compile_to_web_html_with_options, compile_to_zero_js_web_html_with_options, diagnose,
     extract_embedded_bundle, format_honey_source, materialize_bundle, package_standalone_exe,
     pkg_add, pkg_init, pkg_install, run_evals_in_file, run_lsp_stdio, run_tests_in_file,
@@ -28,6 +28,7 @@ fn print_usage() {
     eprintln!("  honey dom   <file.hny|htmp>");
     eprintln!("  honey serve <file.hny|htmp> [--port 8080] [--watch] [--allow-js]");
     eprintln!("  honey build --web    [--zero-js] [--allow-js] <file.hny|htmp> [-o out.html]");
+    eprintln!("  honey build --php    [--allow-js] <file.hny|htmp> [-o out.php]");
     eprintln!("  honey build --email  <file.hny|htmp> [-o out_email.html]");
     eprintln!("  honey build --exe    <file.hny|htmp> [-o app.exe]   (Zero-Dependency Standalone .exe)");
     eprintln!("  honey build --wasm   <file.hny|htmp> [-o app.wasm]  (Zero-Dependency Raw .wasm Binary)");
@@ -253,6 +254,7 @@ fn main() {
             while i < args.len() {
                 match args[i].as_str() {
                     "--web" => { target = "--web"; i += 1; }
+                    "--php" => { target = "--php"; i += 1; }
                     "--email" => { target = "--email"; i += 1; }
                     "--exe" => { target = "--exe"; i += 1; }
                     "--wasm" => { target = "--wasm"; i += 1; }
@@ -304,6 +306,24 @@ fn main() {
                         "Built {}{}Web App -> {}",
                         if zero_js { "Zero-JS " } else { "" },
                         if allow_js { "(+ opt-in JS) " } else { "" },
+                        out_path.display()
+                    );
+                }
+                "--php" => {
+                    let php = match compile_to_php_html(&src, in_path.parent(), allow_js) {
+                        Ok(p) => p,
+                        Err(e) => {
+                            eprintln!("PHP build error: {}", e);
+                            process::exit(1);
+                        }
+                    };
+                    let out_path = output_file
+                        .map(PathBuf::from)
+                        .unwrap_or_else(|| in_path.with_extension("php"));
+                    write_or_exit(&out_path, &php);
+                    println!(
+                        "Built HTML+ PHP Template {}-> {}",
+                        if allow_js { "(+ opt-in JS) " } else { "(Zero JS) " },
                         out_path.display()
                     );
                 }

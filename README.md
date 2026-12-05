@@ -47,6 +47,7 @@ Save as `counter.htmp` (or `counter.hny`):
 Run it anywhere with **zero JavaScript** and **zero dependencies**:
 ```bash
 honey serve counter.htmp --port 8080          # Zero-JS Server-Driven DOM (CSP: script-src 'none')
+honey build --php counter.htmp -o page.php    # Native PHP template (preserves <?php ?> / <?= ?> verbatim)
 honey build --email counter.htmp -o mail.html # Gmail / Apple Mail / Outlook inline <table> email
 honey build --exe counter.htmp -o app.exe     # Single standalone executable
 honey test counter.htmp                       # Run declarative <test> blocks

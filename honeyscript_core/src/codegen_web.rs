@@ -407,6 +407,52 @@ pub fn compile_to_zero_js_web_html_with_options(
     Ok(html)
 }
 
+/// Compiles an `.htmp` / `.hny` document into a ready-to-deploy **`.php` file**!
+/// - Resolves `<link rel="include">`, `<define>` custom components, `<each>`, `if="..."`, pure `<style>`, and HTML+ `$var`s.
+/// - Preserves every `<?php ... ?>` and `<?= ... ?>` block verbatim (placing leading top-level PHP blocks before `<!DOCTYPE html>` so `session_start()` and `header()` work cleanly).
+/// - Ships 0 bytes of JavaScript by default (pass `allow_js = true` for opt-in `<script>` passthrough too).
+pub fn compile_to_php_html(
+    src: &str,
+    base_dir: Option<&Path>,
+    allow_js: bool,
+) -> Result<String, String> {
+    let doc = parse_honey_document(src).map_err(|e| e.to_string())?;
+    let rt = HoneyRuntime::from_source_with_policy(src, base_dir, SandboxPolicy::Sandboxed)
+        .map_err(|e| e.to_string())?;
+    let css_rules = extract_document_css(&doc, base_dir);
+
+    // Emit any leading top-level `<?php ... ?>` blocks before `<!DOCTYPE html>` (for session_start / headers)
+    let mut prologue = String::new();
+    let mut prologue_uids: BTreeSet<NodeId> = BTreeSet::new();
+    for &r in &rt.dom.roots {
+        if let Some(n) = rt.dom.get(r) {
+            if n.tag == "__php__" {
+                prologue.push_str(&n.text);
+                prologue.push('\n');
+                prologue_uids.insert(r);
+                continue;
+            }
+            if matches!(n.tag.to_ascii_lowercase().as_str(), "var" | "const" | "array" | "object" | "define" | "type" | "import") {
+                continue;
+            }
+            break;
+        }
+    }
+
+    let mut html = render_zero_js_runtime_html_opts(&rt, &css_rules, None, true, &prologue_uids);
+    if allow_js {
+        let user_scripts = extract_user_script_tags(&doc.roots);
+        if !user_scripts.is_empty() {
+            html = html.replacen("</body>", &format!("{}</body>", user_scripts), 1);
+        }
+    }
+    if prologue.is_empty() {
+        Ok(html)
+    } else {
+        Ok(format!("{}{}", prologue, html))
+    }
+}
+
 /// Extracts pure visual CSS rules from a parsed `.hny` document and its linked stylesheets.
 pub fn extract_document_css(doc: &crate::ast::HoneyDocument, base_dir: Option<&Path>) -> String {
     let mut css_rules = String::new();
@@ -426,9 +472,19 @@ pub fn render_zero_js_runtime_html(
     css_rules: &str,
     form_action: Option<&str>,
 ) -> String {
+    render_zero_js_runtime_html_opts(rt, css_rules, form_action, false, &BTreeSet::new())
+}
+
+fn render_zero_js_runtime_html_opts(
+    rt: &HoneyRuntime,
+    css_rules: &str,
+    form_action: Option<&str>,
+    allow_php: bool,
+    skip_uids: &BTreeSet<NodeId>,
+) -> String {
     let title = find_title(&rt.dom).unwrap_or_else(|| "HoneyScript App".to_string());
     let mut body_html = String::new();
-    render_zero_js_body_nodes(rt, form_action.is_some(), &mut body_html);
+    render_zero_js_body_nodes(rt, form_action.is_some(), allow_php, skip_uids, &mut body_html);
 
     let mut out = String::new();
     out.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n");
@@ -455,7 +511,13 @@ pub fn render_zero_js_runtime_html(
     out
 }
 
-fn render_zero_js_body_nodes(rt: &HoneyRuntime, server_forms: bool, out: &mut String) {
+fn render_zero_js_body_nodes(
+    rt: &HoneyRuntime,
+    server_forms: bool,
+    allow_php: bool,
+    skip_uids: &BTreeSet<NodeId>,
+    out: &mut String,
+) {
     if let Some(body_node) = rt
         .dom
         .nodes
@@ -463,12 +525,12 @@ fn render_zero_js_body_nodes(rt: &HoneyRuntime, server_forms: bool, out: &mut St
         .find(|n| !n.removed && n.tag.eq_ignore_ascii_case("body"))
     {
         for &cid in &body_node.children {
-            render_zero_js_node(rt, cid, server_forms, None, 2, out);
+            render_zero_js_node(rt, cid, server_forms, allow_php, skip_uids, None, 2, out);
         }
         return;
     }
     for &r in &rt.dom.roots {
-        render_zero_js_node(rt, r, server_forms, None, 2, out);
+        render_zero_js_node(rt, r, server_forms, allow_php, skip_uids, None, 2, out);
     }
 }
 
@@ -476,30 +538,44 @@ fn render_zero_js_node(
     rt: &HoneyRuntime,
     uid: NodeId,
     server_forms: bool,
+    allow_php: bool,
+    skip_uids: &BTreeSet<NodeId>,
     enclosing_form_uid: Option<NodeId>,
     depth: usize,
     out: &mut String,
 ) {
+    if skip_uids.contains(&uid) {
+        return;
+    }
     let Some(n) = rt.dom.get(uid) else { return };
     if !n.visible {
         return;
     }
     let tl = n.tag.to_ascii_lowercase();
+    if tl == "__php__" {
+        if allow_php {
+            out.push_str(&"  ".repeat(depth));
+            out.push_str(&n.text);
+            out.push('\n');
+        }
+        return;
+    }
     if is_dangerous_html_tag(&tl)
         || matches!(
             tl.as_str(),
             "head" | "title" | "meta" | "link" | "style" | "rules" | "function" | "fn" | "define"
                 | "route" | "fetch" | "var" | "const" | "array" | "object" | "struct" | "arena"
                 | "buffer" | "channel" | "extern" | "asm" | "template" | "file" | "db" | "test"
-                | "eval" | "tensor" | "model" | "agent" | "tool" | "shader"
-                | "socket" | "thread" | "unsafe"
+                | "eval" | "tensor" | "model" | "agent" | "tool" | "shader" | "compute"
+                | "socket" | "stream" | "supervisor" | "type" | "schema" | "import" | "import-wasm"
+                | "thread" | "unsafe"
         )
     {
         return;
     }
     if tl == "html" || tl == "body" || tl == "each" {
         for &cid in &n.children {
-            render_zero_js_node(rt, cid, server_forms, enclosing_form_uid, depth, out);
+            render_zero_js_node(rt, cid, server_forms, allow_php, skip_uids, enclosing_form_uid, depth, out);
         }
         return;
     }
@@ -538,7 +614,8 @@ fn render_zero_js_node(
         if kl == "if" || (kl == "style" && v.contains('@')) {
             continue;
         }
-        if matches!(kl.as_str(), "href" | "src" | "action") && !is_safe_url(v) {
+        let has_php_attr = allow_php && (v.contains("<?php") || v.contains("<?="));
+        if matches!(kl.as_str(), "href" | "src" | "action") && !has_php_attr && !is_safe_url(v) {
             continue;
         }
         if server_forms && tl == "button" && (kl == "type" || kl == "name" || kl == "value") {
@@ -547,7 +624,11 @@ fn render_zero_js_node(
         if server_forms && tl == "input" && n.attrs.contains_key("bind") && (kl == "name" || kl == "value") {
             continue;
         }
-        out.push_str(&format!(" {}=\"{}\"", k, escape_attr(v)));
+        if has_php_attr {
+            out.push_str(&format!(" {}=\"{}\"", k, v));
+        } else {
+            out.push_str(&format!(" {}=\"{}\"", k, escape_attr(v)));
+        }
     }
 
     if server_forms && tl == "button" {
@@ -593,7 +674,7 @@ fn render_zero_js_node(
     if !n.children.is_empty() {
         out.push('\n');
         for &cid in &n.children {
-            render_zero_js_node(rt, cid, server_forms, next_form_uid, depth + 1, out);
+            render_zero_js_node(rt, cid, server_forms, allow_php, skip_uids, next_form_uid, depth + 1, out);
         }
         out.push_str(&indent);
     }
@@ -904,7 +985,7 @@ fn render_dom_node(
                 | "route" | "fetch" | "var" | "const" | "array" | "object" | "struct" | "arena"
                 | "buffer" | "channel" | "extern" | "asm" | "template" | "file" | "db" | "test"
                 | "eval" | "tensor" | "model" | "agent" | "tool" | "shader"
-                | "socket" | "thread" | "unsafe"
+                | "socket" | "thread" | "unsafe" | "__php__"
         )
     {
         return;
