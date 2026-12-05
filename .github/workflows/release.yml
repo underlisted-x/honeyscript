@@ -57,27 +57,50 @@ jobs:
           Copy-Item honeyscript_core/target/release/visual-honey.exe honeyscript_web/downloads/VisualHoney-2.3.0-windows-x64.exe -Force
 
       - name: Package VS Code Extension (.vsix)
-        shell: pwsh
+        shell: python
         run: |
-          python -c "
           import json, os, shutil, zipfile
           from xml.sax.saxutils import escape
-          root = 'vscode-honeyscript'
-          pkg = json.load(open(os.path.join(root, 'package.json'), encoding='utf-8'))
-          ct = '<?xml version=\"1.0\" encoding=\"utf-8\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\".json\" ContentType=\"application/json\"/><Default Extension=\".js\" ContentType=\"application/javascript\"/><Default Extension=\".md\" ContentType=\"text/markdown\"/><Default Extension=\".vsixmanifest\" ContentType=\"text/xml\"/></Types>'
-          mf = f'<?xml version=\"1.0\" encoding=\"utf-8\"?><PackageManifest Version=\"2.0.0\" xmlns=\"http://schemas.microsoft.com/developer/vsx-schema/2011\"><Metadata><Identity Language=\"en-US\" Id=\"{escape(pkg[\"name\"])}\" Version=\"{escape(pkg[\"version\"])}\" Publisher=\"{escape(pkg[\"publisher\"])}\"/><DisplayName>{escape(pkg[\"displayName\"])}</DisplayName><Description xml:space=\"preserve\">{escape(pkg[\"description\"])}</Description></Metadata><Installation><InstallationTarget Id=\"Microsoft.VisualStudio.Code\"/></Installation><Dependencies/><Assets><Asset Type=\"Microsoft.VisualStudio.Code.Manifest\" Path=\"extension/package.json\" Addressable=\"true\"/></Assets></PackageManifest>'
-          out = f'honeyscript_web/downloads/honeyscript-{pkg[\"version\"]}.vsix'
-          with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-              z.writestr('extension.vsixmanifest', mf.encode())
-              z.writestr('[Content_Types].xml', ct.encode())
-              for rel in ['extension.js','language-configuration.json','package.json','README.md','snippets/honeyscript.json','syntaxes/honeyscript.tmLanguage.json']:
-                  z.write(os.path.join(root, rel), 'extension/' + rel)
-          v = '${{ steps.ver.outputs.version }}'
-          v_out = f'honeyscript_web/downloads/honeyscript-{v}.vsix'
+          root = "vscode-honeyscript"
+          pkg = json.load(open(os.path.join(root, "package.json"), encoding="utf-8"))
+          ct = (
+              '<?xml version="1.0" encoding="utf-8"?>'
+              '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+              '<Default Extension=".json" ContentType="application/json"/>'
+              '<Default Extension=".js" ContentType="application/javascript"/>'
+              '<Default Extension=".md" ContentType="text/markdown"/>'
+              '<Default Extension=".vsixmanifest" ContentType="text/xml"/>'
+              '</Types>'
+          )
+          mf = (
+              '<?xml version="1.0" encoding="utf-8"?>'
+              '<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">'
+              f'<Metadata><Identity Language="en-US" Id="{escape(pkg["name"])}" Version="{escape(pkg["version"])}" Publisher="{escape(pkg["publisher"])}"/>'
+              f'<DisplayName>{escape(pkg["displayName"])}</DisplayName>'
+              f'<Description xml:space="preserve">{escape(pkg["description"])}</Description></Metadata>'
+              '<Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>'
+              '<Dependencies/><Assets>'
+              '<Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>'
+              '</Assets></PackageManifest>'
+          )
+          out = f'honeyscript_web/downloads/honeyscript-{pkg["version"]}.vsix'
+          with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+              z.writestr("extension.vsixmanifest", mf.encode("utf-8"))
+              z.writestr("[Content_Types].xml", ct.encode("utf-8"))
+              for rel in [
+                  "extension.js",
+                  "language-configuration.json",
+                  "package.json",
+                  "README.md",
+                  "snippets/honeyscript.json",
+                  "syntaxes/honeyscript.tmLanguage.json",
+              ]:
+                  z.write(os.path.join(root, rel), "extension/" + rel)
+          v = "${{ steps.ver.outputs.version }}"
+          v_out = f"honeyscript_web/downloads/honeyscript-{v}.vsix"
           if os.path.abspath(out) != os.path.abspath(v_out):
               shutil.copy2(out, v_out)
-          print('Built', out, 'and', v_out)
-          "
+          print("Built", out, "and", v_out)
 
       - name: Build Windows Workload Installer (HoneyScript-Setup.exe)
         working-directory: honey_installer
@@ -204,10 +227,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-14
+          - runner: macos-latest
             arch: arm64
             target: aarch64-apple-darwin
-          - runner: macos-13
+          - runner: macos-latest
             arch: x64
             target: x86_64-apple-darwin
     runs-on: ${{ matrix.runner }}
