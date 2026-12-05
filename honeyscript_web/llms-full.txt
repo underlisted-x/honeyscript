@@ -5,14 +5,14 @@
 > Canonical HTML Documentation: https://underlisted-x.com/honeyscript/docs/
 > Product Home: https://underlisted-x.com/honeyscript/
 > LLM Directory Index: https://underlisted-x.com/honeyscript/llms.txt
-> Core Web Language: **HTML+** (`.htmp`, `<!DOCTYPE html+>`) — HTML5 & CSS3 extended with web/app components.
+> Core Web Language: **HTML+** (`.htmp`, `<!DOCTYPE html+>`) — JavaScript-optional web development: good ol' HTML5 & CSS3 with the same exact syntax and structure, enhanced for faster iterations, flexibility, and real-world workflows. Zero-JS by default, natively compatible with PHP (`--php`) and opt-in JavaScript (`--allow-js`).
 > Superset General-Purpose / Concurrency / AI / GPU / Systems Language: **HoneyScript** (`.hny`, `<!DOCTYPE honey>`) — First-class superset of HTML+ closing the full feature gap with Go, Python, C#, TypeScript, Rust, C++, and Elixir with zero syntax changes: multi-core `@spawn` + `<channel>` + `<supervisor>`, native RFC 6455 WebSockets & SSE, flat Bytecode VM (`honey bench`), union/generic/nullable types + cross-file LSP rename, native Redis RESP2 & PostgreSQL v3.0 wire drivers + DB migrations, `honey.toml` package manager (`honey init/add/install`), zero-dep `<import-wasm>` binary interpreter, parallel GPU `<compute>` dispatch, cross-platform `device-*` hardware bridge, full stdlib (JSON/CSV/Regex/DateTime/JWT/PBKDF2/HTTP/LINQ), AI/ML, 3D shaders, and a real Rust VM Step Debugger.
 
 ---
 
 ## 1. What Is HoneyScript (HTML+)?
 
-HoneyScript (also called **HTML+**) is a strict, zero-JavaScript, zero-dependency general-purpose programming language that completes native HTML5 and CSS3 rather than inventing a third syntax. It is powered by a single self-contained Rust engine (`honey` / `honey.exe`).
+HoneyScript (also called **HTML+**) is a **JavaScript-optional**, zero-dependency general-purpose programming language that enhances good ol' HTML5 and CSS3 with the same exact syntax and structure — built for faster iterations, flexibility, and real-world workflows. It runs zero-JS by default, integrates cleanly with PHP (`--php`) and opt-in JavaScript (`--allow-js`) when needed, and is powered by a single self-contained Rust engine (`honey` / `honey.exe`).
 
 ### Design Laws
 1. **Clean Separation: HTML+ / Pure `<style>` / Reactive `<rules>`**
@@ -23,8 +23,9 @@ HoneyScript (also called **HTML+**) is a strict, zero-JavaScript, zero-dependenc
    - **Declare** variables, constants, arrays, and objects *without* `$`: `<var cash="500" />`, `<object id="club" name="Velvet" />`.
    - **Reference** them *with* `$` everywhere else: `$cash`, `$club.name`, `bind="$guest"`, `in="$crew"`, `if="$vip == true"`.
    - Literal currency like `$50` stays plain text. Write `\$$cash` to display a literal `$` before a variable, or `{$count}px` when text touches the end of a variable name.
-3. **Zero JavaScript & Zero External Dependencies**
-   - No `<script>` tags, no `let`/`const`/`var` JS syntax, no `+=`/`-=`, no `===`, no arrow functions, no `onclick="..."`, no `npm`, no Node.js, and no bundlers.
+3. **JavaScript-Optional & Zero External Dependencies**
+   - Default builds ship zero JavaScript (`CSP: script-src 'none'`), no `npm`, no Node.js, and no bundlers — keeping XSS surfaces eliminated out of the box.
+   - When integrating with existing stacks, opt into native PHP templates (`honey build --php`) or inline `<script>` interop (`--allow-js`) without rewriting your HTML+ code.
 4. **Lexical Scope by Containment**
    - Top-level declarations and `<head>` includes (`<link rel="include" href="..." />`) are global.
    - Declarations inside `<define tag="...">` are scoped locally per component instance (use `scope="global"` to expose a nested function globally).

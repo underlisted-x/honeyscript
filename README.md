@@ -5,9 +5,9 @@
 [![Version](https://img.shields.io/badge/version-2.5.0-34e89e?style=flat-square)](https://underlisted-x.com/honeyscript/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-34e89e?style=flat-square)](./LICENSE)
 [![Engine: Rust](https://img.shields.io/badge/engine-Pure%20Rust%20(~3MB)-34e89e?style=flat-square)](./honeyscript_core)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-Zero%20Node%20%7C%20Zero%20JS-34e89e?style=flat-square)](https://underlisted-x.com/honeyscript/docs/)
+[![JavaScript Optional](https://img.shields.io/badge/JavaScript-Optional%20(Zero--JS%20Default)-34e89e?style=flat-square)](https://underlisted-x.com/honeyscript/docs/)
 
-**HTML+ (`.htmp`)** *is* standard HTML5 and CSS3 — extended cleanly for zero-JS web apps, Gmail/Outlook `<table>` emails, hash-pinned static sites, forms, and embedded ACID `<db>` apps.
+**JavaScript-optional web development.** **HTML+ (`.htmp`)** *is* good ol' HTML5 and CSS3 — same exact syntax and structure, enhanced for faster iterations, flexibility, and real-world workflows (reactive `<rules>`, includes, forms, Gmail/Outlook `<table>` emails, and embedded ACID `<db>`). Zero-JS by default, and natively compatible with **PHP (`--php`)** and opt-in **JavaScript (`--allow-js`)** whenever your stack calls for them.
 
 **HoneyScript (`.hny`)** is its full-power general-purpose superset — bringing **Go-style multi-core concurrency & WebSockets**, a **flat stack Bytecode VM**, **Python/C# standard libraries** (JSON, CSV, ReDoS-safe Regex, Date/Time, JWT, PBKDF2, LINQ, HTTP), **TypeScript union/generic types & cross-file LSP rename**, **native Redis & PostgreSQL (SCRAM-SHA-256) wire drivers**, **SHA-256 SRI package management**, **zero-dep WebAssembly module imports**, **AI/ML tensors & Vector RAG**, **WGSL shaders & parallel GPU compute**, and a **real line-by-line Rust VM Step Debugger** into **one ~3 MB open-source Rust binary** with zero syntax breaking changes.
 
@@ -44,10 +44,11 @@ Save as `counter.htmp` (or `counter.hny`):
 </rules>
 ```
 
-Run it anywhere with **zero JavaScript** and **zero dependencies**:
+Run it anywhere — **JavaScript-optional** (zero-JS by default, PHP & JS compatible when you need them):
 ```bash
 honey serve counter.htmp --port 8080          # Zero-JS Server-Driven DOM (CSP: script-src 'none')
 honey build --php counter.htmp -o page.php    # Native PHP template (preserves <?php ?> / <?= ?> verbatim)
+honey build --web --allow-js counter.htmp     # Optional JS interop when integrating existing <script>s
 honey build --email counter.htmp -o mail.html # Gmail / Apple Mail / Outlook inline <table> email
 honey build --exe counter.htmp -o app.exe     # Single standalone executable
 honey test counter.htmp                       # Run declarative <test> blocks
@@ -95,7 +96,7 @@ Requires Rust 1.75+ (`cargo`). Zero C libraries or external system dependencies 
 
 ```bash
 cd honeyscript_core
-cargo test --release               # Runs full 38-test core, security, driver, WASM & LSP suite
+cargo test --release               # Runs full 40-test core, security, PHP/JS interop, driver, WASM & LSP suite
 cargo build --release --bins       # Builds `honey` and `visual-honey`
 ```
 
