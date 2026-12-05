@@ -1,4 +1,4 @@
-# HoneyScript & HTML+ (`v2.5.0`) — by Underlisted X
+# HoneyScript & HTML+ (`v2.5.0`) by Underlisted X
 
 > **"Don't break the internet or workflows. Extend it."**
 
