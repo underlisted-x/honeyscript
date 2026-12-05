@@ -1576,16 +1576,16 @@ honey build --exe vip-door.hny --serve -o vip-door-server.exe</code></pre>
                   <td>Prints the live resolved <code>HoneyDom</code> tree for inspection and automated testing.</td>
                 </tr>
                 <tr>
-                  <td><code>honey serve &lt;file.hny|htmp&gt; [--port 8080] [--watch]</code></td>
-                  <td>Starts the hardened Zero-JS Server-Driven DOM HTTP server with native RFC 6455 WebSockets, SSE streams, multipart uploads, route auth guards, and optional <code>--watch</code> hot reload.</td>
+                  <td><code>honey serve &lt;file.hny|htmp&gt; [--port 8080] [--watch] [--allow-js]</code></td>
+                  <td>Starts the hardened Zero-JS Server-Driven DOM HTTP server with native RFC 6455 WebSockets, SSE streams, multipart uploads, route auth guards, optional <code>--watch</code> hot reload, and opt-in <code>--allow-js</code> if you want to embed third-party JS alongside HTML+.</td>
                 </tr>
                 <tr>
-                  <td><code>honey build --web --zero-js &lt;file&gt; [-o out.html]</code></td>
-                  <td>Compiles to a standalone static HTML + CSS website with 0 bytes of JavaScript.</td>
+                  <td><code>honey build --web --zero-js [--allow-js] &lt;file&gt; [-o out.html]</code></td>
+                  <td>Compiles to a standalone static HTML + CSS website with 0 bytes of JavaScript by default (or preserves user <code>&lt;script&gt;</code> tags with opt-in <code>--allow-js</code>).</td>
                 </tr>
                 <tr>
-                  <td><code>honey build --web &lt;file&gt; [-o out.html]</code></td>
-                  <td>Compiles to a self-contained single-file browser web app bundle.</td>
+                  <td><code>honey build --web [--allow-js] &lt;file&gt; [-o out.html]</code></td>
+                  <td>Compiles to a self-contained single-file browser web app bundle (strips user <code>&lt;script&gt;</code> by default; add <code>--allow-js</code> to preserve user <code>&lt;script&gt;</code> and expose <code>window.$HONEY</code>).</td>
                 </tr>
                 <tr>
                   <td><code>honey build --email &lt;file&gt; [-o email.html]</code></td>

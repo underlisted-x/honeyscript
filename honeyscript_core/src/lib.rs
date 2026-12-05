@@ -48,7 +48,8 @@ pub use codegen_email::compile_to_email_html;
 pub use codegen_native::{compile_native_binary, transpile_to_rust};
 pub use codegen_wasm::compile_to_wasm_bytes;
 pub use codegen_web::{
-    compile_to_web_html, compile_to_zero_js_web_html, extract_document_css,
+    compile_to_web_html, compile_to_web_html_with_options, compile_to_zero_js_web_html,
+    compile_to_zero_js_web_html_with_options, extract_document_css, extract_user_script_tags,
     render_zero_js_runtime_html,
 };
 pub use concurrency::{HoneyChannel, SpawnedTask, SupervisorDecl};
@@ -77,7 +78,7 @@ pub use realtime::{
 pub use security::{resolve_confined_path, SandboxPolicy};
 pub use server::{
     handle_http_request, handle_request, handle_websocket_connection, serve_honey_app,
-    serve_honey_app_with_watch,
+    serve_honey_app_with_options, serve_honey_app_with_watch,
 };
 pub use testing::{
     run_evals_in_file, run_evals_in_source, run_tests_in_file, run_tests_in_source,
@@ -2271,5 +2272,37 @@ fn main() {{}}
         } else {
             panic!("expected rows list");
         }
+    }
+
+    #[test]
+    fn test_v25_opt_in_allow_js_preserves_scripts_while_default_blocks() {
+        let src = r#"<!DOCTYPE html+>
+<var count="7" />
+<p id="out">Count: $count</p>
+<script src="https://cdn.example.com/chart.min.js" defer></script>
+<script>
+  if (1 < 2) { window.__jsLoaded = true; }
+</script>
+"#;
+        // 1. Default mode MUST remain 100% zero-JS & strip <script> tags!
+        let safe_web = compile_to_web_html(src, None).unwrap();
+        assert!(!safe_web.contains("__jsLoaded"), "default web build must strip user <script>");
+        assert!(!safe_web.contains("chart.min.js"), "default web build must strip external <script>");
+
+        let safe_zero = compile_to_zero_js_web_html(src, None).unwrap();
+        assert!(!safe_zero.to_ascii_lowercase().contains("<script"), "default zero-js build must contain 0 <script> tags");
+
+        // 2. Opt-in `--allow-js` preserves developer-authored <script> tags cleanly!
+        let js_web = compile_to_web_html_with_options(src, None, true).unwrap();
+        assert!(js_web.contains("https://cdn.example.com/chart.min.js"), "opt-in --allow-js must preserve external <script src>");
+        assert!(js_web.contains("defer"), "opt-in --allow-js must preserve defer attr");
+        assert!(js_web.contains("if (1 < 2) { window.__jsLoaded = true; }"), "opt-in --allow-js must preserve raw JS body");
+
+        let js_zero = compile_to_zero_js_web_html_with_options(src, None, true).unwrap();
+        assert!(js_zero.contains("__jsLoaded"), "zero-js + --allow-js must preserve user <script>");
+
+        // 3. Emails ALWAYS strip <script> regardless!
+        let mail = compile_to_email_html(src, None).unwrap();
+        assert!(!mail.to_ascii_lowercase().contains("<script"), "email build must never contain <script>");
     }
 }

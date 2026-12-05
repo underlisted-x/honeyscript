@@ -15,9 +15,18 @@ const SCENE3D_RUNTIME_JS: &str = include_str!("scene3d_runtime.js");
 
 /// Compiles a `.hny` source string (and any linked `.hny` / `.css` files relative to `base_dir`)
 /// into a clean, standalone, zero-bundler `index.html` web application.
-/// - Pure static `.hny` pages emit **zero JavaScript** (100% pure HTML + CSS).
-/// - Interactive `.hny` pages emit a tiny self-contained reactive runtime driven directly by the HTSL AST.
+/// - Default (`allow_js = false`): strips all user `<script>` tags (XSS-safe by default).
+/// - Opt-in (`compile_to_web_html_with_options(..., true)`): preserves developer-authored `<script>` tags.
 pub fn compile_to_web_html(src: &str, base_dir: Option<&Path>) -> Result<String, String> {
+    compile_to_web_html_with_options(src, base_dir, false)
+}
+
+/// Compiles a `.hny` / `.htmp` document to standalone HTML, optionally preserving developer `<script>` tags (`--allow-js`).
+pub fn compile_to_web_html_with_options(
+    src: &str,
+    base_dir: Option<&Path>,
+    allow_js: bool,
+) -> Result<String, String> {
     let doc = parse_honey_document(src).map_err(|e| e.to_string())?;
     let rt = HoneyRuntime::from_source_with_policy(src, base_dir, SandboxPolicy::Sandboxed)
         .map_err(|e| e.to_string())?;
@@ -308,21 +317,94 @@ pub fn compile_to_web_html(src: &str, base_dir: Option<&Path>) -> Result<String,
             out.push_str("  });\n");
         }
 
+        if allow_js {
+            out.push_str("  window.$HONEY = { state: $S, refresh: $refresh };\n");
+        }
         out.push_str("  $refresh();\n})();\n</script>\n");
+    }
+
+    if allow_js {
+        let user_scripts = extract_user_script_tags(&doc.roots);
+        if !user_scripts.is_empty() {
+            out.push_str(&user_scripts);
+        }
     }
 
     out.push_str("</body>\n</html>\n");
     Ok(out)
 }
 
+/// Renders developer-authored `<script>` tags from a parsed document ONLY when `--allow-js` is opted in.
+pub fn extract_user_script_tags(nodes: &[HtmlNode]) -> String {
+    let mut out = String::new();
+    fn walk(nodes: &[HtmlNode], out: &mut String) {
+        for n in nodes {
+            if n.tag.eq_ignore_ascii_case("script") {
+                out.push_str("\n<script");
+                for k in &n.attr_order {
+                    let kl = k.to_ascii_lowercase();
+                    if matches!(
+                        kl.as_str(),
+                        "src" | "type" | "defer" | "async" | "nomodule" | "integrity" | "crossorigin" | "id"
+                    ) {
+                        if let Some(v) = n.attrs.get(k) {
+                            if kl == "src" && !is_safe_url(v) {
+                                continue;
+                            }
+                            if v == "true" && matches!(kl.as_str(), "defer" | "async" | "nomodule") {
+                                out.push_str(&format!(" {}", kl));
+                            } else {
+                                out.push_str(&format!(" {}=\"{}\"", kl, escape_attr(v)));
+                            }
+                        }
+                    }
+                }
+                out.push('>');
+                if !n.text.trim().is_empty() {
+                    out.push('\n');
+                    // Preserve valid JS operators (`<`, `>`, `=>`) while preventing `</script` breakout
+                    let safe_js = n
+                        .text
+                        .replace("</script", "<\\/script")
+                        .replace("</SCRIPT", "<\\/SCRIPT")
+                        .replace("</Script", "<\\/Script");
+                    out.push_str(&safe_js);
+                    out.push('\n');
+                }
+                out.push_str("</script>\n");
+                continue;
+            }
+            walk(&n.children, out);
+        }
+    }
+    walk(nodes, &mut out);
+    out
+}
+
 /// Compiles a `.hny` document into **100% pure HTML + CSS with ZERO bytes of JavaScript**!
 /// Resolves all `<link rel="honey">` partials, `<define>` custom tags, `<each>`, `if="..."`, and `$var` interpolations.
 pub fn compile_to_zero_js_web_html(src: &str, base_dir: Option<&Path>) -> Result<String, String> {
+    compile_to_zero_js_web_html_with_options(src, base_dir, false)
+}
+
+/// Static HTML+ build with optional opt-in `--allow-js` preserving developer `<script>` tags.
+pub fn compile_to_zero_js_web_html_with_options(
+    src: &str,
+    base_dir: Option<&Path>,
+    allow_js: bool,
+) -> Result<String, String> {
     let doc = parse_honey_document(src).map_err(|e| e.to_string())?;
     let rt = HoneyRuntime::from_source_with_policy(src, base_dir, SandboxPolicy::Sandboxed)
         .map_err(|e| e.to_string())?;
     let css_rules = extract_document_css(&doc, base_dir);
-    Ok(render_zero_js_runtime_html(&rt, &css_rules, None))
+    let mut html = render_zero_js_runtime_html(&rt, &css_rules, None);
+    if allow_js {
+        let user_scripts = extract_user_script_tags(&doc.roots);
+        if !user_scripts.is_empty() {
+            html = html.replacen("</body>", &format!("{}</body>", user_scripts), 1);
+        }
+    }
+    Ok(html)
 }
 
 /// Extracts pure visual CSS rules from a parsed `.hny` document and its linked stylesheets.

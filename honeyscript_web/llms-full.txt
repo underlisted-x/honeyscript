@@ -387,9 +387,9 @@ honey eval  <file-or-dir>                                     # Run HoneyScript 
 honey hash  <file.hny|htmp>                                   # Print SRI integrity="sha256-..." attribute
 honey run   <file.hny|htmp> [--call <fn>] [--trigger <sel>:<ev>] [--tick <sec>] [--allow-fs] [--allow-env] [--allow-proc] [--allow-device]
 honey dom   <file.hny|htmp>                                   # Print resolved HoneyDom tree
-honey serve <file.hny|htmp> [--port 8080] [--watch]           # Zero-JS Server + RFC 6455 WebSockets + SSE + Multipart Uploads + Route Guards
-honey build --web --zero-js <file.hny|htmp> [-o index.html]   # Static zero-JS HTML + CSS output
-honey build --web <file.hny|htmp> [-o app.html]               # Standalone single-file browser web app
+honey serve <file.hny|htmp> [--port 8080] [--watch] [--allow-js]     # Zero-JS Server + WebSockets + SSE + optional opt-in JS
+honey build --web --zero-js [--allow-js] <file.hny|htmp> [-o out.html] # Static zero-JS HTML + CSS (or opt-in user <script>)
+honey build --web [--allow-js] <file.hny|htmp> [-o app.html]         # Standalone web app (opt-in --allow-js exposes window.$HONEY)
 honey build --email <file.hny|htmp> [-o email.html]           # Inline-CSS <table> HTML email (0 <script> tags)
 honey build --exe <file.hny|htmp> [--cli|--serve] [-o app.exe]# Zero-dependency standalone executable
 honey build --wasm <file.hny|htmp> [-o app.wasm]              # Direct zero-dependency WebAssembly binary

@@ -85,6 +85,7 @@ fn is_raw_text_tag(tag: &str) -> bool {
         || tag.eq_ignore_ascii_case("eval")
         || tag.eq_ignore_ascii_case("shader")
         || tag.eq_ignore_ascii_case("compute")
+        || tag.eq_ignore_ascii_case("script")
 }
 
 struct HtmlParser<'a> {

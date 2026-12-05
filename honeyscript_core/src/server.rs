@@ -1,5 +1,6 @@
 use crate::codegen_web::{
-    compile_to_zero_js_web_html, extract_document_css, render_zero_js_runtime_html,
+    compile_to_zero_js_web_html, extract_document_css, extract_user_script_tags,
+    render_zero_js_runtime_html,
 };
 use crate::parser::parse_honey_document;
 use crate::realtime::{
@@ -19,21 +20,32 @@ const MAX_HTTP_HEADER_BYTES: usize = 16 * 1024;
 const MAX_HTTP_BODY_BYTES: usize = 256 * 1024;
 const ZERO_JS_SECURITY_HEADERS: &str = "Content-Security-Policy: default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\n";
 const DEV_WATCH_SECURITY_HEADERS: &str = "Content-Security-Policy: default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\n";
+const ALLOW_JS_SECURITY_HEADERS: &str = "Content-Security-Policy: default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\n";
 
 /// Zero-JavaScript, Zero-Dependency Live HTTP Server (`honey serve app.hny [--port 8080]`).
 pub fn serve_honey_app(entry_path: &Path, port: u16) -> Result<(), String> {
-    serve_honey_app_with_watch(entry_path, port, false)
+    serve_honey_app_with_options(entry_path, port, false, false)
 }
 
 /// Live HTTP Server with optional `--watch` hot-reload across entry + all `<link>` files.
 /// Production mode (`watch = false`) strictly enforces `Content-Security-Policy: script-src 'none'`.
 pub fn serve_honey_app_with_watch(entry_path: &Path, port: u16, watch: bool) -> Result<(), String> {
+    serve_honey_app_with_options(entry_path, port, watch, false)
+}
+
+/// Live HTTP Server with optional `--watch` and opt-in `--allow-js` (preserves user `<script>` tags).
+pub fn serve_honey_app_with_options(
+    entry_path: &Path,
+    port: u16,
+    watch: bool,
+    allow_js: bool,
+) -> Result<(), String> {
     let base_dir = entry_path
         .parent()
         .map(|p| p.to_path_buf())
         .unwrap_or_else(|| PathBuf::from("."));
 
-    let (mut rt, mut entry_css) = load_server_runtime(entry_path, &base_dir)?;
+    let (mut rt, mut entry_css, mut entry_scripts) = load_server_runtime(entry_path, &base_dir)?;
     let mut watched_mtimes = snapshot_mtimes(entry_path, &rt.watched_files);
     let mut reload_version: u64 = 1;
 
@@ -45,7 +57,9 @@ pub fn serve_honey_app_with_watch(entry_path: &Path, port: u16, watch: bool) -> 
         "HoneyScript (HTML+ v2.5) Live Server running at http://{}",
         addr
     );
-    if watch {
+    if allow_js {
+        println!("Mode: Opt-in --allow-js active (user <script> tags preserved · Sandboxed)");
+    } else if watch {
         println!(
             "Mode: Dev Watch Hot-Reload active ({} watched file(s)) · Sandboxed",
             watched_mtimes.len()
@@ -70,9 +84,10 @@ pub fn serve_honey_app_with_watch(entry_path: &Path, port: u16, watch: bool) -> 
     for stream in listener.incoming().flatten() {
         if watch && has_watched_change(&watched_mtimes) {
             match load_server_runtime(entry_path, &base_dir) {
-                Ok((new_rt, new_css)) => {
+                Ok((new_rt, new_css, new_scripts)) => {
                     rt = new_rt;
                     entry_css = new_css;
+                    entry_scripts = new_scripts;
                     watched_mtimes = snapshot_mtimes(entry_path, &rt.watched_files);
                     reload_version += 1;
                     println!(
@@ -97,7 +112,9 @@ pub fn serve_honey_app_with_watch(entry_path: &Path, port: u16, watch: bool) -> 
             continue;
         };
 
-        let sec_headers = if watch {
+        let sec_headers = if allow_js {
+            ALLOW_JS_SECURITY_HEADERS
+        } else if watch {
             DEV_WATCH_SECURITY_HEADERS
         } else {
             ZERO_JS_SECURITY_HEADERS
@@ -192,6 +209,9 @@ pub fn serve_honey_app_with_watch(entry_path: &Path, port: u16, watch: bool) -> 
             &req_path,
             &req_body,
         );
+        if allow_js && content_type == "text/html" && !entry_scripts.is_empty() {
+            body = body.replacen("</body>", &format!("{}</body>", entry_scripts), 1);
+        }
         if watch && content_type == "text/html" {
             let snippet = format!(
                 "<script>(function(){{let v={};setInterval(()=>{{fetch('/_hny/watch',{{cache:'no-store'}}).then(r=>r.text()).then(t=>{{if(Number(t)>v)location.reload();}}).catch(()=>{{}});}},750);}})();</script></body>",
@@ -213,13 +233,14 @@ pub fn serve_honey_app_with_watch(entry_path: &Path, port: u16, watch: bool) -> 
     Ok(())
 }
 
-fn load_server_runtime(entry_path: &Path, base_dir: &Path) -> Result<(HoneyRuntime, String), String> {
+fn load_server_runtime(entry_path: &Path, base_dir: &Path) -> Result<(HoneyRuntime, String, String), String> {
     let entry_src = std::fs::read_to_string(entry_path)
         .map_err(|e| format!("Failed to read '{}': {}", entry_path.display(), e))?;
     let entry_doc = parse_honey_document(&entry_src).map_err(|e| e.to_string())?;
     let entry_css = extract_document_css(&entry_doc, Some(base_dir));
+    let entry_scripts = extract_user_script_tags(&entry_doc.roots);
     let rt = HoneyRuntime::from_file_with_policy(entry_path, SandboxPolicy::Sandboxed)?;
-    Ok((rt, entry_css))
+    Ok((rt, entry_css, entry_scripts))
 }
 
 fn snapshot_mtimes(entry_path: &Path, extra: &[PathBuf]) -> BTreeMap<PathBuf, Option<SystemTime>> {

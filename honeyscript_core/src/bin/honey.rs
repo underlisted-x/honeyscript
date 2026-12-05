@@ -1,10 +1,10 @@
 use honeyscript_core::{
-    compile_native_binary, compile_to_email_html, compile_to_wasm_bytes, compile_to_web_html,
-    compile_to_zero_js_web_html, diagnose, extract_embedded_bundle, format_honey_source,
-    materialize_bundle, package_standalone_exe, pkg_add, pkg_init, pkg_install,
-    run_evals_in_file, run_lsp_stdio, run_tests_in_file, serve_honey_app,
-    serve_honey_app_with_watch, sha256_hex, sha256_sri, transpile_to_rust, HoneyRuntime,
-    SandboxPolicy,
+    compile_native_binary, compile_to_email_html, compile_to_wasm_bytes,
+    compile_to_web_html_with_options, compile_to_zero_js_web_html_with_options, diagnose,
+    extract_embedded_bundle, format_honey_source, materialize_bundle, package_standalone_exe,
+    pkg_add, pkg_init, pkg_install, run_evals_in_file, run_lsp_stdio, run_tests_in_file,
+    serve_honey_app, serve_honey_app_with_options, sha256_hex, sha256_sri, transpile_to_rust,
+    HoneyRuntime, SandboxPolicy,
 };
 use std::env;
 use std::fs;
@@ -26,8 +26,8 @@ fn print_usage() {
     eprintln!("  honey eval  <file-or-dir>                           (Run HoneyScript AI/ML & GPU <eval> Suites)");
     eprintln!("  honey hash  <file.hny|htmp>                         (Compute SRI integrity=\"sha256-...\")");
     eprintln!("  honey dom   <file.hny|htmp>");
-    eprintln!("  honey serve <file.hny|htmp> [--port 8080] [--watch] (Zero-JS Server + RFC 6455 WebSockets + SSE)");
-    eprintln!("  honey build --web    [--zero-js] <file.hny|htmp> [-o out.html]");
+    eprintln!("  honey serve <file.hny|htmp> [--port 8080] [--watch] [--allow-js]");
+    eprintln!("  honey build --web    [--zero-js] [--allow-js] <file.hny|htmp> [-o out.html]");
     eprintln!("  honey build --email  <file.hny|htmp> [-o out_email.html]");
     eprintln!("  honey build --exe    <file.hny|htmp> [-o app.exe]   (Zero-Dependency Standalone .exe)");
     eprintln!("  honey build --wasm   <file.hny|htmp> [-o app.wasm]  (Zero-Dependency Raw .wasm Binary)");
@@ -243,6 +243,7 @@ fn main() {
         "build" => {
             let mut target = "--web";
             let mut zero_js = false;
+            let mut allow_js = false;
             let mut force_serve: Option<bool> = None;
             let mut input_file: Option<String> = None;
             let mut output_file: Option<String> = None;
@@ -257,6 +258,7 @@ fn main() {
                     "--wasm" => { target = "--wasm"; i += 1; }
                     "--native" => { target = "--native"; i += 1; }
                     "--zero-js" => { zero_js = true; i += 1; }
+                    "--allow-js" => { allow_js = true; i += 1; }
                     "--serve" => { force_serve = Some(true); i += 1; }
                     "--cli" => { force_serve = Some(false); i += 1; }
                     "--emit-rs" => { emit_rs = true; i += 1; }
@@ -283,9 +285,9 @@ fn main() {
             match target {
                 "--web" => {
                     let html = if zero_js {
-                        compile_to_zero_js_web_html(&src, in_path.parent())
+                        compile_to_zero_js_web_html_with_options(&src, in_path.parent(), allow_js)
                     } else {
-                        compile_to_web_html(&src, in_path.parent())
+                        compile_to_web_html_with_options(&src, in_path.parent(), allow_js)
                     };
                     let html = match html {
                         Ok(h) => h,
@@ -299,8 +301,9 @@ fn main() {
                         .unwrap_or_else(|| in_path.with_extension("html"));
                     write_or_exit(&out_path, &html);
                     println!(
-                        "Built {}Web App -> {}",
+                        "Built {}{}Web App -> {}",
                         if zero_js { "Zero-JS " } else { "" },
+                        if allow_js { "(+ opt-in JS) " } else { "" },
                         out_path.display()
                     );
                 }
@@ -481,6 +484,7 @@ fn main() {
             let path = PathBuf::from(&args[2]);
             let mut port: u16 = 8080;
             let mut watch = false;
+            let mut allow_js = false;
             let mut i = 3;
             while i < args.len() {
                 if (args[i] == "--port" || args[i] == "-p") && i + 1 < args.len() {
@@ -489,11 +493,14 @@ fn main() {
                 } else if args[i] == "--watch" || args[i] == "-w" {
                     watch = true;
                     i += 1;
+                } else if args[i] == "--allow-js" {
+                    allow_js = true;
+                    i += 1;
                 } else {
                     i += 1;
                 }
             }
-            if let Err(e) = serve_honey_app_with_watch(&path, port, watch) {
+            if let Err(e) = serve_honey_app_with_options(&path, port, watch, allow_js) {
                 eprintln!("Server error: {}", e);
                 process::exit(1);
             }
