@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020504" />
+  <link rel="icon" type="image/png" href="/honeyscript/honey-icon.png" />
+  <title>Zero to HTML+ (Free Book) — HoneyScript (HTML+) Beginner's Guide</title>
+  <meta name="description" content="Read Zero to HTML+ free online or download the PDF &amp; Markdown: a friendly, zero-jargon 10-chapter beginner's book on building zero-JS web apps, Gmail emails, and embedded DB apps in pure HTML and CSS." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://underlisted-x.com/honeyscript/book/" />
+  <meta property="og:type" content="book" />
+  <meta property="og:site_name" content="HoneyScript (HTML+)" />
+  <meta property="og:title" content="Zero to HTML+ — Free Beginner's Book (Web + PDF + Markdown)" />
+  <meta property="og:description" content="A friendly, zero-jargon 10-chapter guide to building real software with pure HTML, pure <style>, and reactive <rules>." />
+  <meta property="og:url" content="https://underlisted-x.com/honeyscript/book/" />
+  <meta property="og:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zero to HTML+ — Free Beginner's Book (Web + PDF)" />
+  <meta name="twitter:description" content="Learn HTML+ v2.2 from scratch in 10 friendly, zero-jargon chapters. Read online or download PDF & Markdown." />
+  <meta name="twitter:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <link rel="stylesheet" href="/honeyscript/assets/htmlplus.css" />
+  <style>
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #34e89e, #7efbc8);
+      z-index: 90;
+      transition: width .08s linear;
+    }
+    .book-hero {
+      padding: 28px 24px;
+      margin: 20px 0 24px;
+      border: 1px solid rgba(52, 232, 158, 0.36);
+      background: linear-gradient(145deg, rgba(52, 232, 158, 0.12), rgba(8, 16, 12, 0.96));
+    }
+    .book-hero h1 { margin: 6px 0 10px; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.08; }
+    .book-hero h1 em { color: var(--accent); font-style: normal; }
+    .book-hero p { margin: 0 0 18px; color: var(--muted); max-width: 68ch; font-size: 15.5px; }
+    .book-dl-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .book-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .book-toc {
+      position: sticky;
+      top: 84px;
+      padding: 18px;
+      background: rgba(8, 16, 12, 0.92);
+      border: 1px solid var(--line);
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+    }
+    .book-toc-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .book-toc ul { list-style: none; margin: 0; padding: 0; }
+    .book-toc li { margin-bottom: 6px; }
+    .book-toc a {
+      display: block;
+      padding: 6px 9px;
+      font-size: 13px;
+      color: var(--muted);
+      border-left: 2px solid transparent;
+      text-decoration: none;
+    }
+    .book-toc a:hover, .book-toc a.active {
+      color: var(--accent-2);
+      border-left-color: var(--accent);
+      background: rgba(52, 232, 158, 0.08);
+    }
+    .book-mobile-toc {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      background: rgba(8, 16, 12, 0.94);
+      border: 1px solid var(--line);
+    }
+    .book-mobile-toc summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--accent-2);
+    }
+    .book-mobile-toc ul { margin: 10px 0 0; padding-left: 18px; }
+    .book-mobile-toc li { margin-bottom: 6px; font-size: 13.5px; }
+    .book-content { min-width: 0; }
+    .book-chapter {
+      padding: 26px 26px 24px;
+      margin-bottom: 22px;
+      background: rgba(8, 16, 12, 0.92);
+      border: 1px solid var(--line);
+      scroll-margin-top: 86px;
+    }
+    .book-chapter h2 {
+      margin: 0 0 14px;
+      font-size: clamp(20px, 2.8vw, 27px);
+      color: var(--accent-2);
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(52, 232, 158, 0.18);
+    }
+    .book-chapter h3 {
+      margin: 20px 0 8px;
+      font-size: 16.5px;
+      color: #ffffff;
+    }
+    .book-chapter p { margin: 0 0 12px; color: #d6e4dc; font-size: 15px; line-height: 1.68; }
+    .book-chapter ul, .book-chapter ol { margin: 0 0 14px; padding-left: 22px; color: #d6e4dc; line-height: 1.66; }
+    .book-chapter li { margin-bottom: 6px; }
+    .book-chapter code {
+      font-family: var(--mono);
+      font-size: 13px;
+      padding: 2px 6px;
+      background: rgba(52, 232, 158, 0.11);
+      color: var(--accent-2);
+      border-radius: 4px;
+    }
+    .book-chapter blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 3px solid var(--accent);
+      background: rgba(52, 232, 158, 0.08);
+    }
+    .book-chapter blockquote p { margin: 0; color: #e8f8ef; }
+    .code-box {
+      margin: 14px 0 16px;
+      border: 1px solid rgba(52, 232, 158, 0.28);
+      background: #020504;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      background: #0a1711;
+      border-bottom: 1px solid rgba(52, 232, 158, 0.18);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+    .copy-code {
+      padding: 3px 9px;
+      border: 1px solid rgba(52, 232, 158, 0.35);
+      background: transparent;
+      color: var(--accent-2);
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .code-box pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.56;
+      color: #dcf3e7;
+    }
+    .code-box pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    .tbl-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border: 1px solid rgba(52, 232, 158, 0.2); padding: 9px 11px; text-align: left; }
+    th { background: #0a1711; color: var(--accent-2); }
+    @media (max-width: 900px) {
+      .book-layout { grid-template-columns: 1fr; }
+      .book-toc { display: none; }
+      .book-mobile-toc { display: block; }
+      .book-chapter { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <div class="page">
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="world-grid" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="particle-layer" id="particles" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/honeyscript/">
+        <img class="brand-icon" src="/honeyscript/honey-icon.png" alt="Honey AI" width="34" height="34" />
+        <div class="brand-text">
+          <strong>HONEYSCRIPT <b>HTML+</b></strong>
+          <span>.HNY / .HTMP · UNDERLISTED <i>X</i></span>
+        </div>
+      </a>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/honeyscript/">Home</a>
+        <a href="/honeyscript/showcases/">Showcases</a>
+        <a class="active" href="/honeyscript/book/" aria-current="page">Book</a>
+        <a href="/honeyscript/sandbox/">Sandbox</a>
+        <a href="/honeyscript/docs/">Docs</a>
+        <a href="/honeyscript/school/">School</a>
+        <a href="/honeyscript/downloads/">Downloads</a>
+        <a class="nav-cta" href="/honeyscript/studio/">Visual Honey IDE</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <div class="mobile-nav-inner">
+        <a href="/honeyscript/"><span>01</span>Home</a>
+        <a href="/honeyscript/showcases/"><span>02</span>7 Real Showcases</a>
+        <a class="active" href="/honeyscript/book/"><span>03</span>Zero to HTML+ Book</a>
+        <a href="/honeyscript/sandbox/"><span>04</span>Live Sandbox</a>
+        <a href="/honeyscript/docs/"><span>05</span>Documentation</a>
+        <a href="/honeyscript/school/"><span>06</span>School Mode</a>
+        <a href="/honeyscript/downloads/"><span>07</span>Downloads &amp; CLI</a>
+        <a href="/honeyscript/studio/"><span>08</span>Visual Honey IDE</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section" style="padding-top: 12px;">
+        <div class="book-hero">
+          <div class="eyebrow">FREE OFFICIAL BEGINNER'S BOOK · 14 CHAPTERS · HTML5 + CSS3 + HTML+ v2.2</div>
+          <h1>Zero to Web Developer: <em>HTML, CSS &amp; HTML+</em></h1>
+          <p>
+            <strong>HTML+ is HTML5 and CSS3 — they are the same thing</strong>, just extended with new built-in components. Start from absolute zero with standard HTML5 and CSS3 (box model, Flexbox, CSS Grid, mobile design), then use the extended components (<code>&lt;var&gt;</code>, <code>&lt;rules&gt;</code>, <code>&lt;db&gt;</code>, <code>&lt;define&gt;</code>, <code>&lt;test&gt;</code>) to build real zero-JS web apps, Gmail emails, and standalone executables.
+          </p>
+          <div class="book-dl-row">
+            <a class="btn primary" href="/honeyscript/book/zero-to-html-plus.pdf" download>Download PDF Book</a>
+            <a class="btn" href="/honeyscript/book/zero-to-html-plus.md" download>Download Markdown (.md)</a>
+            <a class="btn" href="/honeyscript/school/">Practice in School Mode →</a>
+            <a class="btn" href="/honeyscript/sandbox/">Open Live Sandbox →</a>
+          </div>
+        </div>
+
+        <details class="book-mobile-toc">
+          <summary>Jump to Chapter (14 Chapters + Cheat Sheet)</summary>
+          <ul><li><a href="#preface" data-chap="preface">Preface: Welcome to the Web (No Math Genius Required)</a></li>
+<li><a href="#chapter-1" data-chap="chapter-1">Chapter 1: How the Internet &amp; Web Pages Actually Work</a></li>
+<li><a href="#chapter-2" data-chap="chapter-2">Chapter 2: HTML Is Just Labeled Boxes</a></li>
+<li><a href="#chapter-3" data-chap="chapter-3">Chapter 3: Organizing Real Pages (Lists, Semantic Tags, `id` &amp; `class`)</a></li>
+<li><a href="#chapter-4" data-chap="chapter-4">Chapter 4: Collecting User Input with HTML5 Forms</a></li>
+<li><a href="#chapter-5" data-chap="chapter-5">Chapter 5: Styling Your Page with Pure `&lt;style&gt;`</a></li>
+<li><a href="#chapter-6" data-chap="chapter-6">Chapter 6: The CSS Box Model (Margin, Border &amp; Padding)</a></li>
+<li><a href="#chapter-7" data-chap="chapter-7">Chapter 7: Modern Layouts Made Easy (Flexbox &amp; CSS Grid)</a></li>
+<li><a href="#chapter-8" data-chap="chapter-8">Chapter 8: Making Sites Look Great on Phones (Responsive Design)</a></li>
+<li><a href="#chapter-9" data-chap="chapter-9">Chapter 9: Memory Boxes (`&lt;var&gt;`, `&lt;const&gt;`, `&lt;array&gt;`, and the `$` Rule)</a></li>
+<li><a href="#chapter-10" data-chap="chapter-10">Chapter 10: Making Pages React with `&lt;rules&gt;`</a></li>
+<li><a href="#chapter-11" data-chap="chapter-11">Chapter 11: Dynamic Lists &amp; Live Typing (`&lt;each&gt;` &amp; `bind`)</a></li>
+<li><a href="#chapter-12" data-chap="chapter-12">Chapter 12: Saving Data Forever (`&lt;form&gt;` + Embedded `&lt;db&gt;`)</a></li>
+<li><a href="#chapter-13" data-chap="chapter-13">Chapter 13: Reusable Components &amp; Built-In Tests (`&lt;define&gt;`, SRI &amp; `&lt;test&gt;`)</a></li>
+<li><a href="#chapter-14" data-chap="chapter-14">Chapter 14: One File, Four Targets (Web, Static, Gmail Email &amp; `.exe`)</a></li>
+<li><a href="#appendix" data-chap="appendix">Appendix: Complete HTML5, CSS3 &amp; HTML+ Cheat Sheet</a></li></ul>
+        </details>
+
+        <div class="book-layout">
+          <aside class="book-toc" aria-label="Book chapters">
+            <div class="book-toc-title">Table of Contents</div>
+            <ul><li><a href="#preface" data-chap="preface">Preface: Welcome to the Web (No Math Genius Required)</a></li>
+<li><a href="#chapter-1" data-chap="chapter-1">Chapter 1: How the Internet &amp; Web Pages Actually Work</a></li>
+<li><a href="#chapter-2" data-chap="chapter-2">Chapter 2: HTML Is Just Labeled Boxes</a></li>
+<li><a href="#chapter-3" data-chap="chapter-3">Chapter 3: Organizing Real Pages (Lists, Semantic Tags, `id` &amp; `class`)</a></li>
+<li><a href="#chapter-4" data-chap="chapter-4">Chapter 4: Collecting User Input with HTML5 Forms</a></li>
+<li><a href="#chapter-5" data-chap="chapter-5">Chapter 5: Styling Your Page with Pure `&lt;style&gt;`</a></li>
+<li><a href="#chapter-6" data-chap="chapter-6">Chapter 6: The CSS Box Model (Margin, Border &amp; Padding)</a></li>
+<li><a href="#chapter-7" data-chap="chapter-7">Chapter 7: Modern Layouts Made Easy (Flexbox &amp; CSS Grid)</a></li>
+<li><a href="#chapter-8" data-chap="chapter-8">Chapter 8: Making Sites Look Great on Phones (Responsive Design)</a></li>
+<li><a href="#chapter-9" data-chap="chapter-9">Chapter 9: Memory Boxes (`&lt;var&gt;`, `&lt;const&gt;`, `&lt;array&gt;`, and the `$` Rule)</a></li>
+<li><a href="#chapter-10" data-chap="chapter-10">Chapter 10: Making Pages React with `&lt;rules&gt;`</a></li>
+<li><a href="#chapter-11" data-chap="chapter-11">Chapter 11: Dynamic Lists &amp; Live Typing (`&lt;each&gt;` &amp; `bind`)</a></li>
+<li><a href="#chapter-12" data-chap="chapter-12">Chapter 12: Saving Data Forever (`&lt;form&gt;` + Embedded `&lt;db&gt;`)</a></li>
+<li><a href="#chapter-13" data-chap="chapter-13">Chapter 13: Reusable Components &amp; Built-In Tests (`&lt;define&gt;`, SRI &amp; `&lt;test&gt;`)</a></li>
+<li><a href="#chapter-14" data-chap="chapter-14">Chapter 14: One File, Four Targets (Web, Static, Gmail Email &amp; `.exe`)</a></li>
+<li><a href="#appendix" data-chap="appendix">Appendix: Complete HTML5, CSS3 &amp; HTML+ Cheat Sheet</a></li></ul>
+          </aside>
+
+          <div class="book-content">
+            <article id="preface" class="book-chapter"><h2>Preface: Welcome to the Web (No Math Genius Required)</h2><p>If you have never written a single line of code in your life, <strong>you are in the exact right place</strong>.</p>
+<p>A lot of beginners give up on web development in their first week — not because they aren&#x27;t smart, but because most tutorials throw 12 tools at you on Day 1: HTML, CSS, JavaScript, Node.js, npm, React, TypeScript, Vite, Tailwind, SQL, and Docker.</p>
+<p>This book takes a calmer, smarter path — because <strong>HTML+ is not a separate language from HTML5 and CSS3. They are the exact same thing.</strong></p>
+<p>HTML+ <strong>is</strong> standard HTML5 and CSS3, simply extended with a small set of new built-in components (<code>&lt;var&gt;</code>, <code>&lt;rules&gt;</code>, <code>&lt;each&gt;</code>, <code>&lt;db&gt;</code>, <code>&lt;define&gt;</code>, and <code>&lt;test&gt;</code>). Every standard HTML5 tag and every standard CSS3 rule you learn in this book works identically inside HTML+.</p>
+<ol><li><strong>Parts I &amp; II (Core HTML5 &amp; CSS3):</strong> You will learn the universal foundations of the web — tags, forms, colors, the box model, Flexbox, CSS Grid, and responsive mobile design.</li><li><strong>Part III (The New Extended Components):</strong> You will unlock the extended HTML+ components that sit right beside your normal HTML5 and CSS3 — giving you variables, click rules, databases, reusable tags, and built-in tests <strong>without ever switching languages or installing JavaScript frameworks</strong>.</li><li><strong>Part IV (Shipping):</strong> You will ship one clean file as a live zero-JS web app, a static website, a Gmail/Outlook HTML email, and even a standalone <code>.exe</code> program.</li></ol>
+<blockquote><p><strong>&quot;Don&#x27;t break the internet or workflows. Extend it.&quot;</strong></p></blockquote>
+<p>Take your time, type the examples out yourself in <a href="https://underlisted-x.com/honeyscript/sandbox/">HoneyScript Sandbox</a> or any text editor, and enjoy watching your own pages come to life.</p></article>
+<article id="chapter-1" class="book-chapter"><h2>Chapter 1: How the Internet &amp; Web Pages Actually Work</h2><p>Before writing code, let&#x27;s demystify what actually happens when you visit a website.</p>
+<h3>The Restaurant Analogy</h3>
+<p>Think of the web like ordering at a restaurant:</p>
+<ul><li><strong>Your Browser (Chrome, Safari, Firefox)</strong> is <strong>you</strong> sitting at the table.</li><li><strong>A URL</strong> (like <code>https://underlisted-x.com/honeyscript/</code>) is the <strong>restaurant&#x27;s address and table order</strong>.</li><li><strong>A Server</strong> is the <strong>kitchen</strong> — a computer sitting somewhere in the world that stores the website&#x27;s files and hands them back when asked.</li><li><strong>HTML &amp; CSS Files</strong> are the <strong>meal</strong> the kitchen sends to your browser so it knows what to show on your screen.</li></ul>
+<h3>A Webpage Is Just a Plain Text File</h3>
+<p>There is no magic binary mystery behind a website. A webpage is literally a <strong>plain text file</strong> (like a <code>.txt</code> note), saved with a <code>.html</code> extension (for standard web pages) or <code>.htmp</code> / <code>.hny</code> (for HTML+ apps).</p>
+<p>Here is a complete, valid webpage:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot; /&gt;
+  &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, Internet!&lt;/h1&gt;
+  &lt;p&gt;I built this page from scratch.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p>Look at the two main sections inside <code>&lt;html&gt;</code>:</p>
+<ul><li><strong><code>&lt;head&gt;</code> (Behind the Scenes):</strong> Information <em>about</em> the page — its browser tab <code>&lt;title&gt;</code>, character encoding (<code>utf-8</code> so emojis and accents work), and stylesheets. Visitors don&#x27;t see <code>&lt;head&gt;</code> directly on the page.</li><li><strong><code>&lt;body&gt;</code> (What Visitors See):</strong> Every heading, paragraph, image, button, and form visible on the screen lives inside <code>&lt;body&gt;</code>.</li></ul>
+<blockquote><p><strong>Try It Yourself:</strong> Create a file on your computer called <code>hello.html</code>, paste the code above, and double-click it. Your browser will open your very own webpage offline!</p></blockquote></article>
+<article id="chapter-2" class="book-chapter"><h2>Chapter 2: HTML Is Just Labeled Boxes</h2><p>HTML stands for <strong>HyperText Markup Language</strong>. Forget the scary acronym — <strong>HTML is just labeled boxes</strong>.</p>
+<p>Every box has an <strong>opening tag</strong> (<code>&lt;p&gt;</code>) and a <strong>closing tag</strong> (<code>&lt;/p&gt;</code>), with your content inside:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;h1&gt;Main Page Title&lt;/h1&gt;
+&lt;h2&gt;A Smaller Section Heading&lt;/h2&gt;
+&lt;p&gt;This is a normal paragraph of text. You can &lt;strong&gt;bold&lt;/strong&gt; or &lt;em&gt;italicize&lt;/em&gt; words.&lt;/p&gt;</code></pre></div>
+<h3>Links (<code>&lt;a&gt;</code>) and Images (<code>&lt;img&gt;</code>)</h3>
+<p>Some tags need extra details called <strong>attributes</strong> — written as <code>name=&quot;value&quot;</code> inside the opening tag:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;!-- A clickable link --&gt;
+&lt;a href=&quot;https://underlisted-x.com/honeyscript/&quot;&gt;Visit HoneyScript&lt;/a&gt;
+
+&lt;!-- An image (self-closing — no closing &lt;/img&gt; tag needed!) --&gt;
+&lt;img src=&quot;/honeyscript/honey-icon.png&quot; alt=&quot;Honey AI Logo&quot; width=&quot;64&quot; height=&quot;64&quot; /&gt;</code></pre></div>
+<ul><li><code>href=&quot;...&quot;</code> tells a link <em>where</em> to go.</li><li><code>src=&quot;...&quot;</code> tells an image <em>which</em> file to load.</li><li><code>alt=&quot;...&quot;</code> describes the image for screen readers and shows up if the image fails to load. Always include <code>alt</code>!</li></ul>
+<h3>Nesting: Boxes Inside Boxes</h3>
+<p>Just like you can put small boxes inside a bigger moving box, you can put HTML tags inside other HTML tags. <strong>Rule:</strong> Always close the inner box <em>before</em> closing the outer box.</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;!-- GOOD: inner &lt;strong&gt; closes before outer &lt;p&gt; --&gt;
+&lt;p&gt;Welcome to &lt;strong&gt;My Studio&lt;/strong&gt;!&lt;/p&gt;
+
+&lt;!-- BAD: tags overlap --&gt;
+&lt;p&gt;Welcome to &lt;strong&gt;My Studio&lt;/p&gt;!&lt;/strong&gt;</code></pre></div>
+<blockquote><p><strong>Try It Yourself:</strong> Build a mini &quot;About Me&quot; page with an <code>&lt;h1&gt;</code> for your name, a <code>&lt;p&gt;</code> bio with one <code>&lt;strong&gt;</code> word, and an <code>&lt;a&gt;</code> link to your favorite website.</p></blockquote></article>
+<article id="chapter-3" class="book-chapter"><h2>Chapter 3: Organizing Real Pages (Lists, Semantic Tags, `id` &amp; `class`)</h2><p>Real websites aren&#x27;t just walls of paragraphs. They have navigation bars, bullet lists, cards, and footers.</p>
+<h3>Bullet &amp; Numbered Lists</h3>
+<ul><li><code>&lt;ul&gt;</code> = <strong>Unordered List</strong> (bullets)</li><li><code>&lt;ol&gt;</code> = <strong>Ordered List</strong> (1, 2, 3)</li><li><code>&lt;li&gt;</code> = <strong>List Item</strong> (each individual line)</li></ul>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;h2&gt;My Learning Checklist&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Learn HTML5 structure&lt;/li&gt;
+  &lt;li&gt;Master CSS3 layout&lt;/li&gt;
+  &lt;li&gt;Build my first zero-JS app in HTML+&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+<h3>Semantic Tags (Meaningful Boxes)</h3>
+<p>Instead of wrapping everything in generic <code>&lt;div&gt;</code> boxes, HTML5 gives you descriptive container tags that help both humans and search engines understand your page:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;header&gt;Top brand &amp;amp; navigation bar&lt;/header&gt;
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;article&gt;A blog post, card, or product&lt;/article&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;Copyright &amp;amp; bottom links&lt;/footer&gt;</code></pre></div>
+<h3><code>id</code> vs. <code>class</code>: The Name Tag Rule</h3>
+<p>When you want to style or interact with specific boxes later, you label them with <code>id</code> or <code>class</code>:</p>
+<ul><li><strong><code>id=&quot;hero-title&quot;</code></strong> — <strong>Unique.</strong> Like a passport number: only <em>one</em> element on the page should have that exact <code>id</code>.</li><li><strong><code>class=&quot;card&quot;</code></strong> — <strong>Reusable.</strong> Like a team jersey: <em>dozens</em> of elements can share the same <code>class</code>.</li></ul>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;h1 id=&quot;hero-title&quot;&gt;Featured Projects&lt;/h1&gt;
+&lt;article class=&quot;card&quot;&gt;Project One&lt;/article&gt;
+&lt;article class=&quot;card&quot;&gt;Project Two&lt;/article&gt;</code></pre></div></article>
+<article id="chapter-4" class="book-chapter"><h2>Chapter 4: Collecting User Input with HTML5 Forms</h2><p>Whenever a website asks for your name, email, search query, or login, it uses an HTML5 <strong><code>&lt;form&gt;</code></strong>.</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;form id=&quot;contact-form&quot;&gt;
+  &lt;label for=&quot;user-name&quot;&gt;Your Name&lt;/label&gt;
+  &lt;input id=&quot;user-name&quot; name=&quot;name&quot; type=&quot;text&quot; required minlength=&quot;2&quot; placeholder=&quot;e.g. Maya&quot; /&gt;
+
+  &lt;label for=&quot;user-email&quot;&gt;Email Address&lt;/label&gt;
+  &lt;input id=&quot;user-email&quot; name=&quot;email&quot; type=&quot;email&quot; required placeholder=&quot;you@domain.com&quot; /&gt;
+
+  &lt;label for=&quot;seats&quot;&gt;Number of Seats&lt;/label&gt;
+  &lt;input id=&quot;seats&quot; name=&quot;seats&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;10&quot; value=&quot;1&quot; /&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Send Request&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<h3>Built-In HTML5 Validation (Free!)</h3>
+<p>Notice those helpful attributes right on the <code>&lt;input&gt;</code> tags:</p>
+<ul><li><code>type=&quot;email&quot;</code> — Automatically knows an email needs <code>@</code> and a domain.</li><li><code>type=&quot;number&quot;</code> — Only allows numbers (and shows a number keypad on phones!).</li><li><code>required</code> — Stops empty submissions.</li><li><code>minlength=&quot;2&quot;</code> / <code>min=&quot;1&quot;</code> / <code>max=&quot;10&quot;</code> — Enforces length and number ranges automatically.</li></ul>
+<blockquote><p><strong>Why this matters later:</strong> In Part III, HTML+ reads these <strong>exact same standard HTML5 attributes</strong> to validate your forms automatically with <code>valid-form(&quot;#contact-form&quot;)</code>!</p></blockquote></article>
+<article id="chapter-5" class="book-chapter"><h2>Chapter 5: Styling Your Page with Pure `&lt;style&gt;`</h2><p>If HTML is the <strong>skeleton and walls</strong> of a house, <strong>CSS (Cascading Style Sheets)</strong> is the <strong>paint, lighting, and furniture</strong>.</p>
+<p>You write CSS inside a <code>&lt;style&gt;</code> tag using simple rules: <strong>pick a box</strong>, then list <code>property: value;</code> pairs inside <code>{ ... }</code>:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;style&gt;
+  body {
+    background: #020504;
+    color: #f4f7f5;
+    font-family: Inter, system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  #hero-title {
+    color: #34e89e;
+    font-size: 36px;
+  }
+
+  .card {
+    background: #08100c;
+    border: 1px solid #34e89e;
+    border-radius: 8px;
+  }
+&lt;/style&gt;</code></pre></div>
+<h3>The 3 Essential CSS Selectors</h3>
+<ol><li><strong><code>body</code>, <code>h1</code>, <code>p</code></strong> (Tag selector) — Styles <em>every</em> tag of that kind.</li><li><strong><code>.card</code></strong> (Dot = Class selector) — Styles <em>every</em> element with <code>class=&quot;card&quot;</code>.</li><li><strong><code>#hero-title</code></strong> (Hash = ID selector) — Styles the <em>one</em> element with <code>id=&quot;hero-title&quot;</code>.</li></ol>
+<h3>Beginner Design Tips That Instantly Look Pro</h3>
+<ul><li><strong>Give text room to breathe:</strong> Always set <code>line-height: 1.5</code> or <code>1.6</code> on <code>body</code>.</li><li><strong>Limit line width:</strong> Long lines are tiring to read. Use <code>max-width: 65ch;</code> on paragraphs.</li><li><strong>High contrast:</strong> Light text (<code>#f4f7f5</code>) on dark obsidian (<code>#020504</code>), or dark charcoal (<code>#111815</code>) on crisp white (<code>#ffffff</code>).</li></ul></article>
+<article id="chapter-6" class="book-chapter"><h2>Chapter 6: The CSS Box Model (Margin, Border &amp; Padding)</h2><p>Every single element on a webpage — even a word or a button — is a <strong>rectangle</strong> made of 4 layers from inside out:</p>
+<ol><li><strong>Content:</strong> The text or image itself.</li><li><strong>Padding:</strong> Breathing room <em>inside</em> the box, between the content and the border.</li><li><strong>Border:</strong> The visible outline around the box.</li><li><strong>Margin:</strong> Empty space <em>outside</em> the box, pushing neighboring boxes away.</li></ol>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;style&gt;
+  /* Always put this at the top of your CSS! */
+  * {
+    box-sizing: border-box;
+  }
+
+  .box {
+    width: 300px;
+    padding: 20px;        /* Space INSIDE the border */
+    border: 2px solid #34e89e;
+    margin: 16px;         /* Space OUTSIDE the border */
+    background: #08100c;
+  }
+&lt;/style&gt;</code></pre></div>
+<h3>Why <code>* { box-sizing: border-box; }</code> Saves Your Sanity</h3>
+<p>By default, if you make a box <code>width: 300px</code> and add <code>padding: 20px</code>, browsers make it <code>340px</code> wide (breaking your layout!). Adding <code>box-sizing: border-box;</code> tells the browser: <em>&quot;Keep the total width strictly 300px, including padding and border.&quot;</em> Every professional web developer uses this on every site.</p></article>
+<article id="chapter-7" class="book-chapter"><h2>Chapter 7: Modern Layouts Made Easy (Flexbox &amp; CSS Grid)</h2><p>Historically, centering a box or placing three cards side-by-side was notoriously tricky. Modern CSS gives you two clean superpowers:</p>
+<h3>1. Flexbox (<code>display: flex</code>) — For 1-Dimensional Rows &amp; Navbars</h3>
+<p>Use Flexbox whenever you want items lined up neatly in a single row (like a navigation bar or a row of buttons):</p>
+<div class="code-box"><div class="code-head"><span>CSS</span><button class="copy-code" type="button">Copy</button></div><pre><code>.navbar {
+  display: flex;
+  justify-content: space-between; /* Brand on left, links on right */
+  align-items: center;            /* Vertically centered */
+  gap: 16px;                      /* Clean space between items */
+  flex-wrap: wrap;                /* Wrap nicely on small screens */
+}</code></pre></div>
+<h3>2. CSS Grid (<code>display: grid</code>) — For 2-Dimensional Card Grids</h3>
+<p>Use CSS Grid whenever you want a neat multi-column grid of cards that automatically adapts to any screen width:</p>
+<div class="code-box"><div class="code-head"><span>CSS</span><button class="copy-code" type="button">Copy</button></div><pre><code>.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}</code></pre></div>
+<p>Read that one magic line out loud: <em>&quot;Fit as many columns as possible, where each card is at least <code>260px</code> wide and shares leftover space equally (<code>1fr</code>).&quot;</em> On a desktop, you get 3–4 columns. On a tablet, 2 columns. On a phone, 1 clean full-width column — <strong>automatically!</strong></p></article>
+<article id="chapter-8" class="book-chapter"><h2>Chapter 8: Making Sites Look Great on Phones (Responsive Design)</h2><p>Over half of all web visitors are on phones. Three simple habits keep your site looking sharp on every screen size:</p>
+<ol><li><strong>Include the Viewport Meta Tag</strong> in <code>&lt;head&gt;</code>:</li></ol>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>   &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;</code></pre></div>
+<ol><li><strong>Prevent Horizontal Overflow:</strong></li></ol>
+<div class="code-box"><div class="code-head"><span>CSS</span><button class="copy-code" type="button">Copy</button></div><pre><code>   html, body { overflow-x: clip; }
+   img { max-width: 100%; height: auto; }</code></pre></div>
+<ol><li><strong>Use <code>@media</code> Queries for Small Screens:</strong></li></ol>
+<div class="code-box"><div class="code-head"><span>CSS</span><button class="copy-code" type="button">Copy</button></div><pre><code>   @media (max-width: 640px) {
+     body { padding: 16px; }
+     h1 { font-size: 28px; }
+   }</code></pre></div>
+<blockquote><p><strong>Congratulations!</strong> You now know the real, timeless foundations of <strong>HTML5 and CSS3</strong>. Everything from here on builds <em>directly</em> on what you just learned — without throwing any of it away.</p></blockquote></article>
+<article id="chapter-9" class="book-chapter"><h2>Chapter 9: Memory Boxes (`&lt;var&gt;`, `&lt;const&gt;`, `&lt;array&gt;`, and the `$` Rule)</h2><p>Here is the best part: <strong>you are not switching to a new language.</strong> HTML+ <strong>is</strong> the exact same HTML5 and CSS3 you just mastered — simply extended with a few new built-in components.</p>
+<p>Change the top line from <code>&lt;!DOCTYPE html&gt;</code> to <strong><code>&lt;!DOCTYPE html+&gt;</code></strong>, and your normal HTML5 + CSS3 file immediately gains <strong>memory boxes</strong> using <code>&lt;var /&gt;</code>:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html+&gt;
+&lt;var player=&quot;Maya&quot; coins=&quot;100&quot; vip=&quot;true&quot; /&gt;
+&lt;const max-coins=&quot;9999&quot; /&gt;
+
+&lt;h1&gt;Welcome back, $player!&lt;/h1&gt;
+&lt;p&gt;Coins: $coins (Limit: $max-coins)&lt;/p&gt;</code></pre></div>
+<h3>The One Golden <code>$</code> Rule</h3>
+<ul><li><strong>When you CREATE a variable</strong>, leave <code>$</code> <strong>off</strong>: <code>&lt;var coins=&quot;100&quot; /&gt;</code></li><li><strong>When you USE or UPDATE it</strong>, put <code>$</code> <strong>on</strong>: <code>$coins</code></li><li><strong>Locked constants</strong> (<code>&lt;const /&gt;</code>) can never be accidentally overwritten.</li><li><strong>Literal dollar sign before a variable:</strong> Write <code>\$$coins</code> to print <code>$100</code>. Plain prices like <code>$25</code> stay normal text automatically.</li></ul></article>
+<article id="chapter-10" class="book-chapter"><h2>Chapter 10: Making Pages React with `&lt;rules&gt;`</h2><p>In traditional web development, making a button actually <em>do</em> something meant learning JavaScript (<code>addEventListener</code>, <code>document.querySelector</code>, <code>let</code>, <code>===</code>).</p>
+<p>In HTML+, you keep <code>&lt;style&gt;</code> <strong>100% pure visual CSS</strong>, and put <strong>behavior</strong> inside a <strong><code>&lt;rules&gt;</code></strong> block using the exact same <code>#id</code> selectors you learned in Chapter 5:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html+&gt;
+&lt;var cash=&quot;500&quot; /&gt;
+
+&lt;p id=&quot;hud&quot;&gt;Balance: \$$cash&lt;/p&gt;
+&lt;button id=&quot;earn-btn&quot;&gt;Earn +$50&lt;/button&gt;
+&lt;button id=&quot;buy-btn&quot;&gt;Buy Coffee ($25)&lt;/button&gt;
+
+&lt;style&gt;
+  body { background: #020504; color: #f4f7f5; font-family: sans-serif; padding: 28px; }
+  #hud { font-size: 24px; color: #34e89e; }
+  button { padding: 10px 16px; border: 1px solid #34e89e; background: #08100c; color: #fff; cursor: pointer; margin-right: 8px; }
+&lt;/style&gt;
+
+&lt;rules&gt;
+  #earn-btn:click {
+    $cash: calc($cash + 50);
+  }
+
+  #buy-btn:click {
+    @if ($cash &gt;= 25) {
+      $cash: calc($cash - 25);
+      #hud { color: #68f7b8; content: &quot;Enjoy your coffee! Balance: \$$cash&quot;; }
+    } @else {
+      #hud { color: #f87171; content: &quot;Not enough funds! Balance: \$$cash&quot;; }
+    }
+  }
+&lt;/rules&gt;</code></pre></div>
+<p>Look how natural that reads:</p>
+<ul><li><code>#earn-btn:click</code> → <em>&quot;When <code>#earn-btn</code> is clicked...&quot;</em></li><li><code>$cash: calc($cash + 50);</code> → <em>&quot;...add 50 to <code>$cash</code>.&quot;</em></li><li><code>@if ($cash &gt;= 25) { ... } @else { ... }</code> → <em>&quot;If <code>$cash</code> is at least 25, subtract 25; otherwise show a warning.&quot;</em></li></ul></article>
+<article id="chapter-11" class="book-chapter"><h2>Chapter 11: Dynamic Lists &amp; Live Typing (`&lt;each&gt;` &amp; `bind`)</h2><p>Combine an <code>&lt;array /&gt;</code> list, an <code>&lt;input bind=&quot;$var&quot; /&gt;</code>, and an <code>&lt;each&gt;</code> loop to build a live interactive roster or to-do list:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html+&gt;
+&lt;array tasks=&quot;Learn HTML5, Master CSS Grid, Ship HTML+ App&quot; /&gt;
+&lt;var draft=&quot;&quot; /&gt;
+
+&lt;h2&gt;My Tasks ({len($tasks)})&lt;/h2&gt;
+&lt;input id=&quot;task-in&quot; type=&quot;text&quot; bind=&quot;$draft&quot; placeholder=&quot;Add a new task...&quot; /&gt;
+&lt;button id=&quot;add-btn&quot;&gt;Add Task&lt;/button&gt;
+
+&lt;each item=&quot;t&quot; in=&quot;$tasks&quot;&gt;
+  &lt;div class=&quot;task-row&quot;&gt;✓ $t&lt;/div&gt;
+&lt;/each&gt;
+
+&lt;style&gt;
+  body { background: #020504; color: #f4f7f5; font-family: sans-serif; padding: 28px; }
+  .task-row { padding: 10px 12px; margin: 6px 0; background: #08100c; border: 1px solid #34e89e; }
+&lt;/style&gt;
+
+&lt;rules&gt;
+  #add-btn:click {
+    @if (len(trim($draft)) &gt; 0) {
+      $tasks: add(trim($draft));
+      $draft: &quot;&quot;;
+    }
+  }
+&lt;/rules&gt;</code></pre></div></article>
+<article id="chapter-12" class="book-chapter"><h2>Chapter 12: Saving Data Forever (`&lt;form&gt;` + Embedded `&lt;db&gt;`)</h2><p>Remember the HTML5 <code>&lt;form&gt;</code> you built in Chapter 4? Now attach a zero-setup <strong>embedded ACID database (<code>&lt;db /&gt;</code>)</strong> so submissions save permanently to disk:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;!DOCTYPE html+&gt;
+&lt;db id=&quot;store&quot; src=&quot;./waitlist.hdb&quot; /&gt;
+&lt;var name=&quot;&quot; email=&quot;&quot; count=&quot;0&quot; msg=&quot;Join our launch list.&quot; ok=&quot;false&quot; /&gt;
+
+&lt;form id=&quot;signup&quot;&gt;
+  &lt;input name=&quot;name&quot; type=&quot;text&quot; bind=&quot;$name&quot; required=&quot;true&quot; minlength=&quot;2&quot; placeholder=&quot;Your name&quot; /&gt;
+  &lt;input name=&quot;email&quot; type=&quot;email&quot; bind=&quot;$email&quot; required=&quot;true&quot; placeholder=&quot;you@domain.com&quot; /&gt;
+  &lt;button type=&quot;submit&quot;&gt;Join Waitlist&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;p id=&quot;status&quot;&gt;$msg ($count joined)&lt;/p&gt;
+
+&lt;rules&gt;
+  body:load {
+    $ok: db-create($store, &quot;users&quot;, &quot;name, email&quot;);
+    $count: db-count($store, &quot;users&quot;);
+  }
+
+  #signup:submit {
+    @if (valid-form(&quot;#signup&quot;)) {
+      $count: db-insert($store, &quot;users&quot;, trim($name), lower(trim($email)));
+      $msg: concat(&quot;Welcome aboard, &quot;, trim($name), &quot;!&quot;);
+      $name: &quot;&quot;;
+      $email: &quot;&quot;;
+    } @else {
+      $msg: form-error(&quot;#signup&quot;);
+    }
+  }
+&lt;/rules&gt;</code></pre></div>
+<ul><li><strong>Zero external database install:</strong> <code>&lt;db id=&quot;store&quot; src=&quot;./waitlist.hdb&quot; /&gt;</code> writes atomically and safely to a local file.</li><li><strong>SQL-injection proof:</strong> Need to search? Use parameterized <code>sql($store, &quot;SELECT * FROM users WHERE email = ?&quot;, $email)</code>.</li></ul></article>
+<article id="chapter-13" class="book-chapter"><h2>Chapter 13: Reusable Components &amp; Built-In Tests (`&lt;define&gt;`, SRI &amp; `&lt;test&gt;`)</h2><h3>1. Create Your Own HTML Tags (<code>&lt;define&gt;</code>)</h3>
+<p>Stop copy-pasting the same card or header across pages:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;!-- card.htmp --&gt;
+&lt;define tag=&quot;feature-card&quot; title=&quot;Title&quot; desc=&quot;Details&quot;&gt;
+  &lt;article class=&quot;card&quot;&gt;
+    &lt;h3&gt;$title&lt;/h3&gt;
+    &lt;p&gt;$desc&lt;/p&gt;
+    &lt;slot /&gt;
+  &lt;/article&gt;
+&lt;/define&gt;</code></pre></div>
+<p>Include it cleanly in any page and pin its cryptographic SHA-256 fingerprint with <code>honey hash ./card.htmp</code>:</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;link rel=&quot;include&quot; href=&quot;./card.htmp&quot; integrity=&quot;sha256-...&quot; /&gt;</code></pre></div>
+<h3>2. Built-In Plain-English Tests (<code>&lt;test&gt;</code>)</h3>
+<p>Prove your app works in <strong>0 milliseconds</strong> with declarative <code>&lt;test&gt;</code> blocks (automatically stripped from production builds):</p>
+<div class="code-box"><div class="code-head"><span>HTML</span><button class="copy-code" type="button">Copy</button></div><pre><code>&lt;test name=&quot;adds $50 when Earn is clicked&quot;&gt;
+  trigger: #earn-btn:click;
+  assert: $cash == 550;
+  assert-contains: #hud &quot;550&quot;;
+&lt;/test&gt;</code></pre></div>
+<p>Run <code>honey test app.htmp</code> to verify, and <code>honey fmt app.htmp</code> to format your code cleanly.</p></article>
+<article id="chapter-14" class="book-chapter"><h2>Chapter 14: One File, Four Targets (Web, Static, Gmail Email &amp; `.exe`)</h2><p>Install the single <code>honey</code> CLI in one line:</p>
+<ul><li><strong>Windows (PowerShell):</strong> <code>irm https://underlisted-x.com/honeyscript/downloads/install.ps1 | iex</code></li><li><strong>Linux (<code>x86_64</code>):</strong> <code>curl -fsSL https://underlisted-x.com/honeyscript/downloads/install.sh | sh</code></li></ul>
+<p>Then compile your <code>.htmp</code> file to <strong>any target you need</strong>:</p>
+<div class="code-box"><div class="code-head"><span>BASH</span><button class="copy-code" type="button">Copy</button></div><pre><code># 1. Live Zero-JS Web App (works even with JavaScript turned OFF!)
+honey serve app.htmp --port 8080 --watch
+
+# 2. Static Zero-JS Website (0 bytes of JS, instant load)
+honey build --web --zero-js site.htmp -o dist/index.html
+
+# 3. Gmail, Apple Mail &amp; Outlook HTML Email (inline-CSS &lt;table&gt;, 0 &lt;script&gt;)
+honey build --email receipt.htmp -o receipt.html
+
+# 4. Standalone Executable (zero Node/Python/Rust needed for end users)
+honey build --exe app.htmp --serve -o my-app.exe</code></pre></div>
+<p>You learned <strong>one clean foundation</strong> — HTML5, CSS3, and HTML+ — and now you can build real websites, emails, APIs, databases, and desktop/server apps.</p></article>
+<article id="appendix" class="book-chapter"><h2>Appendix: Complete HTML5, CSS3 &amp; HTML+ Cheat Sheet</h2><div class="tbl-wrap"><table><thead><tr><th>Category</th><th>Syntax</th><th>What It Does</th></tr></thead><tbody><tr><td><strong>HTML5 Structure</strong></td><td><code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code></td><td>Semantic page structure &amp; content</td></tr><tr><td><strong>HTML5 Labels</strong></td><td><code>id=&quot;unique&quot;</code> · <code>class=&quot;reusable&quot;</code></td><td>Names boxes for styling and rules</td></tr><tr><td><strong>HTML5 Forms</strong></td><td><code>&lt;form&gt;</code>, <code>&lt;input type=&quot;email&quot; required minlength=&quot;2&quot;&gt;</code>, <code>&lt;button type=&quot;submit&quot;&gt;</code></td><td>Collects &amp; validates user input</td></tr><tr><td><strong>CSS3 Box Model</strong></td><td><code>box-sizing: border-box; padding: 16px; border: 1px solid #34e89e; margin: 12px;</code></td><td>Controls inner &amp; outer spacing cleanly</td></tr><tr><td><strong>CSS3 Layout</strong></td><td><code>display: flex; gap: 12px;</code> · <code>display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));</code></td><td>Modern responsive rows &amp; card grids</td></tr><tr><td><strong>HTML+ State</strong></td><td><code>&lt;var cash=&quot;500&quot; /&gt;</code> · <code>&lt;const cap=&quot;50&quot; /&gt;</code> · <code>&lt;array items=&quot;A, B&quot; /&gt;</code></td><td>Typed reactive memory boxes (read with <code>$</code>)</td></tr><tr><td><strong>HTML+ Behavior</strong></td><td><code>&lt;rules&gt; #btn:click { $cash: calc($cash + 50); } &lt;/rules&gt;</code></td><td>Reactive events, math &amp; <code>@if</code>/<code>@else</code></td></tr><tr><td><strong>HTML+ Lists/Bind</strong></td><td><code>&lt;input bind=&quot;$name&quot; /&gt;</code> · <code>&lt;each item=&quot;x&quot; in=&quot;$items&quot;&gt;&lt;p&gt;$x&lt;/p&gt;&lt;/each&gt;</code></td><td>Two-way binding &amp; dynamic lists</td></tr><tr><td><strong>HTML+ Database</strong></td><td><code>&lt;db id=&quot;store&quot; src=&quot;./app.hdb&quot; /&gt;</code> + <code>db-create</code>, <code>db-insert</code>, <code>sql()</code></td><td>Embedded crash-safe ACID database</td></tr><tr><td><strong>HTML+ Reuse</strong></td><td><code>&lt;define tag=&quot;my-card&quot;&gt;</code> + <code>&lt;link rel=&quot;include&quot; href=&quot;...&quot; integrity=&quot;sha256-...&quot; /&gt;</code></td><td>Scoped custom tags &amp; SRI hash-pinned partials</td></tr><tr><td><strong>HTML+ Testing</strong></td><td><code>&lt;test name=&quot;...&quot;&gt;trigger: #btn:click; assert: $x == 1;&lt;/test&gt;</code></td><td>Built-in 0 ms tests (<code>honey test</code>)</td></tr></tbody></table></div>
+<h3>Keep Practicing</h3>
+<ul><li><strong>Live Zero-JS Dare:</strong> <a href="https://underlisted-x.com/honeyscript/showcases/zero-js-live/">underlisted-x.com/honeyscript/showcases/zero-js-live/</a></li><li><strong>7 Real Runnable Showcases:</strong> <a href="https://underlisted-x.com/honeyscript/showcases/">underlisted-x.com/honeyscript/showcases/</a></li><li><strong>Interactive 10-Lesson School:</strong> <a href="https://underlisted-x.com/honeyscript/school/">underlisted-x.com/honeyscript/school/</a></li><li><strong>Live Browser Sandbox:</strong> <a href="https://underlisted-x.com/honeyscript/sandbox/">underlisted-x.com/honeyscript/sandbox/</a></li></ul></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <strong>Zero to HTML+ · HoneyScript v2.2.0</strong>
+        <span>Don't break the internet or workflows. Extend it. · Underlisted X</span>
+      </div>
+      <div class="footer-links">
+        <a href="/honeyscript/">Home</a>
+        <a href="/honeyscript/showcases/">Showcases</a>
+        <a href="/honeyscript/book/">Book</a>
+        <a href="/honeyscript/docs/">Docs</a>
+        <a href="/honeyscript/downloads/">Downloads</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/honeyscript/assets/htmlplus.js"></script>
+  <script>
+    (function () {
+      const bar = document.getElementById("readProgress");
+      function onScroll() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      document.querySelectorAll(".copy-code").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = "Copy"; }, 1300);
+          }).catch(() => {});
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

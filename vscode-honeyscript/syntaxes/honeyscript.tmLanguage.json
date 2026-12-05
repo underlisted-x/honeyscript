@@ -1,0 +1,208 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "HoneyScript (HTML+)",
+  "scopeName": "source.honeyscript",
+  "patterns": [
+    { "include": "#doctype" },
+    { "include": "#html-comment" },
+    { "include": "#css-block-tag" },
+    { "include": "#html-tag" },
+    { "include": "#interpolation" }
+  ],
+  "repository": {
+    "doctype": {
+      "name": "meta.tag.sgml.doctype.honeyscript",
+      "match": "(?i)<!DOCTYPE\\s+(?:html\\+|honey)\\s*>"
+    },
+    "html-comment": {
+      "name": "comment.block.html.honeyscript",
+      "begin": "<!--",
+      "end": "-->"
+    },
+    "css-block-tag": {
+      "begin": "(?i)(<)(style|rules|function|fn|test|eval|shader|compute)\\b",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.honeyscript" },
+        "2": { "name": "keyword.control.tag.honeyscript" }
+      },
+      "end": "(?i)(</)(style|rules|function|fn|test|eval|shader|compute)(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.honeyscript" },
+        "2": { "name": "keyword.control.tag.honeyscript" },
+        "3": { "name": "punctuation.definition.tag.end.honeyscript" }
+      },
+      "patterns": [
+        {
+          "begin": ">",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.tag.end.honeyscript" }
+          },
+          "end": "(?=(?i)</(?:style|rules|function|fn|test|eval|shader|compute)>)",
+          "contentName": "source.css.honeyscript",
+          "patterns": [
+            { "include": "#honeycss" }
+          ]
+        },
+        { "include": "#tag-attributes" }
+      ]
+    },
+    "html-tag": {
+      "begin": "(</?)([a-zA-Z][a-zA-Z0-9_-]*)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.honeyscript" },
+        "2": {
+          "patterns": [
+            {
+              "name": "keyword.control.htsl.tag.honeyscript",
+              "match": "(?i)^(var|const|array|object|type|schema|import|import-wasm|function|fn|define|each|fetch|route|slot|link|rules|db|test|eval|tensor|model|agent|tool|shader|compute|scene|camera|mesh|light|physics|road|checkpoint|thumbstick)$"
+            },
+            {
+              "name": "storage.type.systems.honeyscript",
+              "match": "(?i)^(struct|arena|buffer|thread|channel|supervisor|file|socket|stream|extern|unsafe|asm)$"
+            },
+            {
+              "name": "entity.name.tag.honeyscript",
+              "match": ".+"
+            }
+          ]
+        }
+      },
+      "end": "(/?>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.honeyscript" }
+      },
+      "patterns": [
+        { "include": "#tag-attributes" }
+      ]
+    },
+    "tag-attributes": {
+      "patterns": [
+        {
+          "name": "entity.other.attribute-name.htsl.honeyscript",
+          "match": "\\b(rel|href|from|as|integrity|guard|capacity|restarts|workgroup|op|src|name|args|scope|tag|item|in|bind|bind-x|bind-y|if|url|into|path|type|required|minlength|maxlength|min|max|packed|generic|bytes|arena|protocol|port|returns|atomic|simd|readonly|id|class|style|placeholder|value)\\b"
+        },
+        {
+          "name": "entity.other.attribute-name.honeyscript",
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_:-]*"
+        },
+        {
+          "name": "string.quoted.double.honeyscript",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "include": "#interpolation" },
+            { "name": "constant.character.escape.honeyscript", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.single.honeyscript",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "include": "#interpolation" },
+            { "name": "constant.character.escape.honeyscript", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "interpolation": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.dollar.honeyscript",
+          "match": "\\\\\\$"
+        },
+        {
+          "name": "variable.other.interpolated.braced.honeyscript",
+          "match": "\\{\\$?[a-zA-Z_][a-zA-Z0-9_.-]*(?:\\([^}]*\\))?\\}"
+        },
+        {
+          "name": "variable.other.dollar.honeyscript",
+          "match": "\\$[a-zA-Z_][a-zA-Z0-9_.-]*"
+        }
+      ]
+    },
+    "honeycss": {
+      "patterns": [
+        {
+          "name": "comment.block.css.honeyscript",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.honeyscript",
+          "match": "//.*$"
+        },
+        {
+          "name": "keyword.control.at-rule.honeyscript",
+          "match": "@(?:if|else|switch|case|default|for|each|while|try|catch|after|every|spawn|state|fn|on)\\b"
+        },
+        {
+          "name": "entity.other.attribute-name.pseudo-class.event.honeyscript",
+          "match": ":(?:click|hover|input|enter|change|submit|load|loading|error|interact|connect|disconnect|message|close|drop|keydown|keyup|press|release|request|get|post)\\b"
+        },
+        {
+          "name": "entity.other.attribute-name.id.honeyscript",
+          "match": "#[a-zA-Z_][a-zA-Z0-9_-]*"
+        },
+        {
+          "name": "entity.other.attribute-name.class.honeyscript",
+          "match": "\\.[a-zA-Z_][a-zA-Z0-9_-]*"
+        },
+        {
+          "name": "variable.other.dollar.honeyscript",
+          "match": "\\$[a-zA-Z_][a-zA-Z0-9_.-]*"
+        },
+        {
+          "name": "support.function.builtin.honeyscript",
+          "match": "\\b(?:calc|call|len|count|round|floor|ceil|abs|min|max|clamp|random|lowercase|lower|uppercase|upper|trim|contains|starts-with|ends-with|replace|split|join|concat|sha256|hmac-sha256|jwt-sign|jwt-verify|password-hash|password-verify|uuid|base64-encode|base64-decode|url-encode|url-decode|hex-encode|hex-decode|crc32|pack-u32|unpack-u32|json-parse|json-stringify|json-pretty|json-get|csv-parse|csv-stringify|regex-match|regex-find|regex-find-all|regex-replace|now|unix-sec|unix-ms|date-format|date-add|date-diff|range|keys|values|entries|has-key|get|set|merge|sort|sort-by|reverse|unique|slice|flatten|zip|chunk|pluck|group-by|filter-eq|filter-gt|filter-lt|filter-contains|avg|min-of|max-of|sum-by|map|filter|reduce|validate-type|type-fields|http-get|http-post|http-request|exec|chan-send|chan-recv|chan-try-recv|chan-len|chan-close|spawn-call|task-await|await-all|supervise|supervisor-run|supervisor-status|ws-send|ws-broadcast|sse-send|upload-count|upload-name|upload-size|upload-text|upload-save|vm-compile|vm-run|db-migrate|redis-connect|redis-cmd|redis-set|redis-get|pg-connect|pg-query|gpu-dispatch|device-info|device-gps|device-camera|device-biometric|device-notify|valid-email|valid-url|valid-form|form-error|db-create|db-insert|db-query|db-update|db-delete|db-count|db-vec-insert|db-vec-search|sql|tensor-zeros|tensor-ones|tensor-from|matmul|dot|cosine-sim|tensor-add|tensor-scale|transpose|relu|sigmoid|softmax|argmax|sum|mean|norm|mse-loss|sgd-step|embed|ask|agent-run|vec3|vec3-add|vec3-sub|vec3-scale|vec3-dot|vec3-cross|vec3-len|vec3-norm|vec3-dist|lerp|smoothstep|sin|cos|sqrt|atan2|aabb-hit|step-physics|shader-valid|push|pop|add|remove|write|append|send|var|cast|read|recv|exists|env|close)\\b(?=\\()"
+        },
+        {
+          "name": "keyword.other.action.honeyscript",
+          "match": "\\b(?:content|display|return|call|save|load|throw|add|remove|send|reply-json|set|trigger|tick|assert|assert-text|assert-contains|assert-valid|assert-invalid|assert-visible|assert-hidden|assert-close|assert-gt|assert-lt)\\b(?=\\s*:)"
+        },
+        {
+          "name": "support.type.property-name.css.honeyscript",
+          "match": "\\b[a-zA-Z][a-zA-Z0-9-]*(?=\\s*:)"
+        },
+        {
+          "name": "constant.language.boolean.honeyscript",
+          "match": "\\b(?:true|false|null)\\b"
+        },
+        {
+          "name": "constant.numeric.hex.honeyscript",
+          "match": "\\b0[xX][0-9a-fA-F_]+\\b"
+        },
+        {
+          "name": "constant.numeric.unit.honeyscript",
+          "match": "\\b\\d+(?:\\.\\d+)?(?:ms|s|px|em|rem|deg|m|%)?\\b"
+        },
+        {
+          "name": "constant.other.color.hex.honeyscript",
+          "match": "#[0-9a-fA-F]{3,8}\\b"
+        },
+        {
+          "name": "string.quoted.double.css.honeyscript",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "include": "#interpolation" },
+            { "name": "constant.character.escape.honeyscript", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.single.css.honeyscript",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "include": "#interpolation" },
+            { "name": "constant.character.escape.honeyscript", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "keyword.operator.honeyscript",
+          "match": "(==|!=|<=|>=|&&|\\|\\||<<|>>|[+\\-*/%&|^~!<>])"
+        }
+      ]
+    }
+  }
+}

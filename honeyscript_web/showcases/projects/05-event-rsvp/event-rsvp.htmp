@@ -1,0 +1,115 @@
+<!DOCTYPE html+>
+<html lang="en">
+  <head>
+    <title>VIP Launch Night — Event RSVP &amp; Check-In</title>
+  </head>
+  <body>
+    <!-- Swap src=":memory:" to src="./rsvp.hdb" for persistent disk storage -->
+    <db id="event" src=":memory:" />
+
+    <const max-seats="50" event-name="HTML+ v2.2 Launch Night" />
+    <var guest-name="" guest-email="" seats-taken="2" seats-left="48" checked-in="1" notice="Doors open at 8:00 PM." />
+    <var db-ready="false" last-id="0" duplicate-count="0" updated="0" />
+    <array roster="Veronica Vance, Leon Mercer" />
+
+    <route path="/api/roster" id="roster-api" />
+
+    <main class="rsvp-shell">
+      <p class="kicker">SHOWCASE 05 · FULL-STACK EVENT RSVP &amp; TICKETING</p>
+      <h1>$event-name</h1>
+      <p id="seat-hud">Seats Taken: $seats-taken / $max-seats ($seats-left left) · Checked In: $checked-in</p>
+
+      <form id="rsvp-form" class="card">
+        <input id="name-in" name="guest" type="text" bind="$guest-name" required="true" minlength="2" placeholder="Full name..." />
+        <input id="email-in" name="email" type="email" bind="$guest-email" required="true" placeholder="you@studio.dev" />
+        <button id="rsvp-btn" type="submit">Reserve VIP Seat</button>
+      </form>
+
+      <button id="checkin-btn">Check In All Reserved Guests</button>
+      <p id="rsvp-msg">$notice</p>
+
+      <section class="card">
+        <h2>Confirmed Guest List</h2>
+        <each item="g" in="$roster">
+          <div class="guest-row">★ $g</div>
+        </each>
+      </section>
+    </main>
+
+    <style>
+      body { margin: 0; padding: 28px; background: #020504; color: #f4f7f5; font-family: Inter, system-ui, sans-serif; }
+      .rsvp-shell { max-width: 720px; margin: 0 auto; }
+      .kicker { font-family: monospace; font-size: 11px; letter-spacing: 0.16em; color: #34e89e; }
+      .card { margin: 16px 0; padding: 18px; background: #08100c; border: 1px solid rgba(52, 232, 158, 0.24); }
+      input { display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; margin-bottom: 10px; background: #030705; border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; }
+      button { padding: 10px 16px; border: 1px solid #34e89e; background: rgba(52, 232, 158, 0.16); color: #fff; cursor: pointer; font-weight: 600; }
+      .guest-row { padding: 8px 10px; margin-bottom: 6px; background: #030705; border: 1px solid rgba(52, 232, 158, 0.15); font-family: monospace; }
+      #rsvp-msg { font-family: monospace; color: #68f7b8; font-size: 13px; }
+    </style>
+
+    <rules>
+      body:load {
+        $db-ready: db-create($event, "guests", "name, email, checked_in");
+        $last-id: db-insert($event, "guests", "Veronica Vance", "veronica@underlisted-x.com", "yes");
+        $last-id: db-insert($event, "guests", "Leon Mercer", "leon@underlisted-x.com", "no");
+        $seats-taken: db-count($event, "guests");
+        $seats-left: calc($max-seats - $seats-taken);
+        $checked-in: db-count($event, "guests", "checked_in", "yes");
+      }
+
+      #rsvp-form:submit {
+        @if ($seats-left <= 0) {
+          $notice: "Event is at full capacity.";
+        } @else if (valid-form("#rsvp-form")) {
+          $duplicate-count: db-count($event, "guests", "email", lower(trim($guest-email)));
+          @if ($duplicate-count > 0) {
+            $notice: "That email already has a reserved VIP pass.";
+          } @else {
+            $last-id: db-insert($event, "guests", trim($guest-name), lower(trim($guest-email)), "no");
+            $roster: add(trim($guest-name));
+            $seats-taken: db-count($event, "guests");
+            $seats-left: calc($max-seats - $seats-taken);
+            $notice: concat("Pass #", $last-id, " issued for ", trim($guest-name), "!");
+            $guest-name: "";
+            $guest-email: "";
+          }
+        } @else {
+          $notice: form-error("#rsvp-form");
+        }
+      }
+
+      #checkin-btn:click {
+        $updated: sql($event, "UPDATE guests SET checked_in = ? WHERE checked_in = ?", "yes", "no");
+        $checked-in: db-count($event, "guests", "checked_in", "yes");
+        $notice: concat("Checked in ", $updated, " guest(s) at the door.");
+      }
+
+      #roster-api:request {
+        reply-json: { event: $event-name, seats_taken: $seats-taken, seats_left: $seats-left, checked_in: $checked-in };
+      }
+    </rules>
+
+    <test name="blocks invalid email and duplicate reservations">
+      set: $guest-name = "Maya Lin";
+      set: $guest-email = "not-an-email";
+      trigger: #rsvp-form:submit;
+      assert-invalid: "#rsvp-form";
+      assert: $seats-taken == 2;
+      set: $guest-email = "LEON@underlisted-x.com";
+      trigger: #rsvp-form:submit;
+      assert-contains: #rsvp-msg "already has a reserved";
+      assert: $seats-taken == 2;
+    </test>
+
+    <test name="reserves VIP seat and checks guests in cleanly">
+      set: $guest-name = "Maya Lin";
+      set: $guest-email = "maya@honeyscript.dev";
+      assert-valid: "#rsvp-form";
+      trigger: #rsvp-form:submit;
+      assert: $seats-taken == 3;
+      assert: $seats-left == 47;
+      trigger: #checkin-btn:click;
+      assert: $checked-in == 3;
+    </test>
+  </body>
+</html>

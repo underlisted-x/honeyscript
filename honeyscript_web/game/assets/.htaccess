@@ -1,0 +1,5 @@
+AddType model/gltf-binary .glb
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "*"
+  Header set Cache-Control "public, max-age=604800"
+</IfModule>

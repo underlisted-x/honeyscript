@@ -1,0 +1,459 @@
+# HTML+ & HoneyScript v2.5.0 — Complete Language Specification & Core Use Cases (MIT Open Source — Underlisted X)
+
+> Slogan: "Don't break the internet or workflows. Extend it."
+> License: 100% Open Source (MIT License) — Copyright © 2026 Underlisted X (https://underlisted-x.com/honeyscript/LICENSE.txt)
+> Canonical HTML Documentation: https://underlisted-x.com/honeyscript/docs/
+> Product Home: https://underlisted-x.com/honeyscript/
+> LLM Directory Index: https://underlisted-x.com/honeyscript/llms.txt
+> Core Web Language: **HTML+** (`.htmp`, `<!DOCTYPE html+>`) — HTML5 & CSS3 extended with web/app components.
+> Superset General-Purpose / Concurrency / AI / GPU / Systems Language: **HoneyScript** (`.hny`, `<!DOCTYPE honey>`) — First-class superset of HTML+ closing the full feature gap with Go, Python, C#, TypeScript, Rust, C++, and Elixir with zero syntax changes: multi-core `@spawn` + `<channel>` + `<supervisor>`, native RFC 6455 WebSockets & SSE, flat Bytecode VM (`honey bench`), union/generic/nullable types + cross-file LSP rename, native Redis RESP2 & PostgreSQL v3.0 wire drivers + DB migrations, `honey.toml` package manager (`honey init/add/install`), zero-dep `<import-wasm>` binary interpreter, parallel GPU `<compute>` dispatch, cross-platform `device-*` hardware bridge, full stdlib (JSON/CSV/Regex/DateTime/JWT/PBKDF2/HTTP/LINQ), AI/ML, 3D shaders, and a real Rust VM Step Debugger.
+
+---
+
+## 1. What Is HoneyScript (HTML+)?
+
+HoneyScript (also called **HTML+**) is a strict, zero-JavaScript, zero-dependency general-purpose programming language that completes native HTML5 and CSS3 rather than inventing a third syntax. It is powered by a single self-contained Rust engine (`honey` / `honey.exe`).
+
+### Design Laws
+1. **Clean Separation: HTML+ / Pure `<style>` / Reactive `<rules>`**
+   - **HTML+** owns document structure, typed state (`<var>`, `<const>`, `<array>`, `<object>`), embedded ACID databases (`<db>`), hash-pinned includes (`<link rel="include" integrity="sha256-...">`), routing (`<route>`), loops (`<each>`), conditional mounting (`if="..."`), forms & bindings (`bind="$var"`), custom tags (`<define>` + `<slot />`), declarative tests (`<test>`), and functions (`<function>` / `<fn>`).
+   - **`<style>`** stays pure, declarative CSS3 visual styling (ideal for designers, linters, and Gmail/Outlook email compilation).
+   - **`<rules>`** owns reactive behavior using familiar CSS selector syntax: live text updates (`content: "..."`), math (`calc()`), state assignments (`$cash: calc(...);`), array/file/DB operations (`$crew: add($x);`, `db-insert(...)`, `sql(...)`), form validation (`valid-form()`, `form-error()`), conditionals (`@if`/`@else`/`@switch`), loops (`@for`/`@while`), error handling (`@try`/`@catch`/`throw:`), events (`:click`, `:submit`, `:enter`, `:input`, `:hover`, `:load`, `:request`, `:error`), timers (`@after`, `@every`), and state persistence (`save:`/`load:`). *(Legacy reactive rules inside `<style>` remain 100% backwards-compatible.)*
+2. **Universal `$` Reference Rule**
+   - **Declare** variables, constants, arrays, and objects *without* `$`: `<var cash="500" />`, `<object id="club" name="Velvet" />`.
+   - **Reference** them *with* `$` everywhere else: `$cash`, `$club.name`, `bind="$guest"`, `in="$crew"`, `if="$vip == true"`.
+   - Literal currency like `$50` stays plain text. Write `\$$cash` to display a literal `$` before a variable, or `{$count}px` when text touches the end of a variable name.
+3. **Zero JavaScript & Zero External Dependencies**
+   - No `<script>` tags, no `let`/`const`/`var` JS syntax, no `+=`/`-=`, no `===`, no arrow functions, no `onclick="..."`, no `npm`, no Node.js, and no bundlers.
+4. **Lexical Scope by Containment**
+   - Top-level declarations and `<head>` includes (`<link rel="include" href="..." />`) are global.
+   - Declarations inside `<define tag="...">` are scoped locally per component instance (use `scope="global"` to expose a nested function globally).
+
+---
+
+## 2. Rules for AI Code Generation (Important!)
+
+When generating HoneyScript (`HTML+`) v2.5.0 code:
+- ALWAYS start complete HTML+ web/email files with `<!DOCTYPE html+>` (or `<!DOCTYPE honey>` for HoneyScript general-purpose/AI/GPU/concurrent apps).
+- ALWAYS use `.hny` or `.htmp` file extensions.
+- ALWAYS keep `<style>` pure declarative visual CSS and put reactive events (`:click`, `:submit`, `:enter`, `:message`, `:connect`), conditionals (`@if`), concurrency (`@spawn`), timers (`@after`), and `<db>` queries inside `<rules>...</rules>`. *(Reactive rules inside `<style>` remain 100% backwards-compatible.)*
+- NEVER emit `<script>`, `onclick="..."`, `javascript:` URLs, `let`, `function()`, `=>`, `document.getElementById`, or `+=` / `-=`.
+- ALWAYS mutate variables with CSS property assignment + `calc()`: `$cash: calc($cash + 50);`.
+- ALWAYS update element text with native CSS3 `content: "New text";` (keep `display:` for CSS layout like `flex`, `grid`, `none`).
+- ALWAYS declare objects with `id="..."` (and optional schema `type="User"`): `<object id="ada" type="User" uid="1" email="ada@example.com" />`.
+- ALWAYS use `<type name="Member" role="admin|editor|guest" id="int|string" bio="string?" />` and generics (`members="list<Member>"`, `meta="map<int>"`) for structured data schemas.
+- ALWAYS reference variables with `$` in attributes and expressions: `bind="$guest"`, `in="$crew"`, `if="$vip == true"`.
+- ALWAYS use `<link rel="include" href="./partial.htmp" integrity="sha256-..." />` for HTML partials, `<import from="./math.hny" as="math" integrity="sha256-..." />` for namespaced HoneyScript modules (`math.triple(7)`), and `<import-wasm from="./fast.wasm" as="fast" integrity="sha256-..." />` for WebAssembly modules (`fast.add(19, 23)`).
+- ALWAYS use function-call syntax for array/file/channel ops: `$crew: add($guest);`, `$crew: remove("Bryce");`, `$log: write("ok\n");`, `chan-send($jobs, $item);`.
+- ALWAYS use regex escapes naturally inside strings (`"\s+"`, `"\d+"`, `"\w+"`) — the v2.4+ parser preserves regex backslashes automatically.
+- ALWAYS remember `<var type="any" ... />` when a variable will hold a dynamically parsed JSON object, list, or tensor!
+
+---
+
+## 3. HTML+ Tags & Attributes Reference
+
+| Tag / Attribute | Example | Purpose |
+| :--- | :--- | :--- |
+| `<!DOCTYPE html+>` | `<!DOCTYPE html+>` | Declares an HTML+ document |
+| `<var />` | `<var cash="500" vip="true" name="Leon" />` | Mutable typed variables (`string`, `int`, `float`, `bool`) |
+| `<const />` | `<const tax="1.08" max-hp="100" />` | Immutable constants (reassignment fails strictly) |
+| `<array />` | `<array crew="Veronica, Leon, Bryce" />` | Ordered list variable |
+| `<object />` | `<object id="club" name="Velvet" heat="0" />` | Key-value object accessed via `$club.name`, `$club.heat` |
+| `<function>` / `<fn>` | `<fn name="add" args="$a, $b">return: calc($a + $b);</fn>` | Named function with CSS+ body and optional `return:` |
+| `<each>` | `<each item="m" in="$crew"><li>$m</li></each>` | Renders children for every item in an array |
+| `if="..."` | `<div if="$vip == true">VIP</div>` | Conditional rendering on any HTML element |
+| `bind="$var"` | `<input type="text" bind="$guest-name" />` | Two-way zero-JS state binding on inputs |
+| `<define>` + `<slot />` | `<define tag="vip-card" name="">...<slot /></define>` | Custom scoped HTML element with props & child slot |
+| `<rules>` | `<rules>#btn:click { $n: calc($n + 1); }</rules>` | Canonical reactive behavior block so `<style>` stays pure visual CSS |
+| `<db />` | `<db id="store" src="./app.hdb" />` | Zero-dependency embedded ACID relational database (or `:memory:`) |
+| `<form>` + `:submit` | `<form id="signup">...<button type="submit">Join</button></form>` | First-class form submit & HTML5 validation (`valid-form()`, `form-error()`) |
+| `<test>` | `<test name="adds">trigger: #btn:click; assert: $n == 1;</test>` | Declarative test suite executed by `honey test` (stripped from builds) |
+| `<link rel="include">` | `<link rel="include" href="./header.htmp" integrity="sha256-..." />` | Global logic include (in `<head>`) or inline partial (in `<body>`), with optional SRI SHA-256 hash pinning |
+| `<route />` | `<route path="/api/admin" id="admin" guard="check-auth" />` | Multi-page route (`href="./page.htmp"`), JSON API endpoint (`id="..."`), and optional auth middleware (`guard="fn"`) |
+| `<file />` | `<file id="log" path="./app.log" />` | Project-confined file handle |
+| `<fetch />` | `<fetch url="https://..." into="data" />` | Structured HTTP data fetch into a state variable |
+| `<type />` | `<type name="Member" role="admin|editor|guest" id="int|string" bio="string?" />` | Deep TypeScript/C# schema with literal unions, type unions, nullables (`T?`), and generics (`list<T>`, `map<T>`) |
+| `<import />` | `<import from="./math.hny" as="math" integrity="sha256-..." />` | Namespaced HoneyScript module import with confined path & optional SHA-256 SRI (`math.triple(7)`) |
+| `<import-wasm />` | `<import-wasm from="./fast.wasm" as="fast" integrity="sha256-..." />` | Zero-dep WebAssembly v1 binary module import (Rust, C, C++, Go, or HoneyScript `.wasm` exports) |
+| `<channel />` | `<channel id="jobs" capacity="64" />` | Go-style thread-safe bounded/unbounded MPMC channel shared across `@spawn` OS threads |
+| `<supervisor />` | `<supervisor id="sup" fn="worker" restarts="3" />` | Elixir-style fault-tolerant worker supervisor with automatic crash restart |
+| `<socket />` | `<socket path="/ws" id="chat" />` | Native RFC 6455 WebSocket endpoint (`#chat:connect`, `#chat:message`, `#chat:disconnect`, `ws-send`) |
+| `<stream />` | `<stream path="/events" id="feed" />` | Native Server-Sent Events endpoint (`#feed:connect`, `sse-send`) |
+| `<tensor />` / `<compute>` | `<tensor id="v" shape="4" values="1,2,3,4" />` · `<compute id="k" op="scale">...</compute>` | Dense N-D tensors & parallel multi-threaded WGSL GPU compute dispatch (`gpu-dispatch`) |
+| `<model>` / `<tool>` / `<agent>` / `<eval>` | `<agent id="bot" model="$llm" tools="rag" max-turns="4" />` | Declarative AI/ML models, sandboxed `<fn>` tools, local Vector RAG agents, and `<eval>` benchmarks |
+| `<shader>` | `<shader id="pbr" stage="fragment" target="wgsl">...</shader>` | Validated WGSL/GLSL shaders + 3D physics (`vec3-*`, `aabb-hit`, `step-physics`) |
+
+---
+
+## 4. Reactive `<rules>`, Events & Built-In Functions
+
+### Statements Inside `<rules>`, `<function>`, `<fn>` *(and backwards-compatible inside `<style>`)*
+- **Text & Style Updates:** `#banner { color: #34e89e; content: "Admitted!"; }`
+- **State Assignment:** `$cash: calc($cash + 50);` / `$club.heat: calc($club.heat + 1);`
+- **Array Mutation:** `$crew: add($guest-name);` / `$crew: remove("Bryce");`
+- **Embedded ACID DB:** `$ok: db-create($store, "users", "name, email");`, `$id: db-insert($store, "users", $name, $email);`, `$rows: sql($store, "SELECT * FROM users WHERE email = ?", $email);`
+- **File Mutation:** `$log: write("Header\n");` / `$log: append("Entry\n");`
+- **Conditionals:** `@if ($x >= 10) { ... } @else if ($x > 0) { ... } @else { ... }`
+- **Switch:** `@switch ($rank) { @case "VIP" { ... } @default { ... } }`
+- **Loops:** `@for ($i in 1..=5) { ... }`, `@for ($m in $crew) { ... }`, `@while ($n > 0) { ... }`
+- **Error Handling:** `@try { ... throw: "Bad input"; } @catch ($err) { #msg { content: $err; } }`
+- **Function Calls & Return:** `call: admit-guest();`, `$t: call(with-tax, $cover);`, `return: $val;`
+- **Events (CSS Pseudo-Classes):** `#btn:click`, `#signup:submit`, `#in:enter`, `#in:input`, `body:load`, `#api:request`, `:hover`, `:error`
+- **Timers:** `@after(3s) { ... }`, `@every(10s) { ... }`
+- **DOM Commands:** `#list { add: <li>Item</li>; }`, `#old { remove; }`
+- **Persistence:** `save: "velvet-door";`, `load: "velvet-door";`
+- **JSON HTTP Reply:** `reply-json: { status: "ok", hits: $hits };`
+- **CLI Logging:** `print: "Done";` or `log: "Done";`
+
+### Built-In Functions (Complete v2.5.0 Catalog)
+- **Math:** `calc(...)`, `round($x)`, `floor($x)`, `ceil($x)`, `abs($x)`, `min($a, $b)`, `max($a, $b)`, `clamp($v, $lo, $hi)`, `random($min, $max)`
+- **Strings, Regex & Date/Time:** `len`, `lower`, `upper`, `trim`, `concat`, `contains`, `starts-with`, `ends-with`, `replace`, `split`, `join`, `regex-match`, `regex-find`, `regex-find-all`, `regex-replace`, `now`, `unix-sec`, `unix-ms`, `date-format`, `date-add`, `date-diff`
+- **JSON, RFC 4180 CSV & Auth/Crypto/Binary:** `json-parse`, `json-stringify`, `json-pretty`, `json-get`, `csv-parse`, `csv-stringify`, `uuid`, `sha256`, `hmac-sha256`, `jwt-sign`, `jwt-verify`, `password-hash`, `password-verify`, `base64-encode`/`decode`, `url-encode`/`decode`, `hex-encode`/`decode`, `crc32`, `pack-u32`/`unpack-u32`
+- **LINQ / Python Collections & Higher-Order:** `range`, `keys`, `values`, `entries`, `has-key`, `get`, `set`, `merge`, `sort`, `sort-by`, `reverse`, `unique`, `slice`, `flatten`, `zip`, `chunk`, `pluck`, `group-by`, `filter-eq`/`gt`/`lt`/`contains`, `avg`, `min-of`, `max-of`, `sum-by`, `push`, `pop`, `map($xs, "fn")`, `filter($xs, "fn")`, `reduce($xs, "fn", $init)`
+- **Concurrency, Channels & Supervision (v2.5):** `@spawn { ... }`, `chan-send`, `chan-recv`, `chan-try-recv`, `chan-len`, `chan-close`, `spawn-call`, `task-await`, `await-all`, `supervisor-run`, `supervisor-status`
+- **WebSockets, SSE, Multipart Uploads & HTTP Client:** `ws-send`, `ws-broadcast`, `sse-send`, `upload-count`/`name`/`size`/`text`/`save`, `http-get`, `http-post`, `http-request`
+- **Bytecode VM (v2.5):** `vm-compile("fn")`, `vm-run("fn", $args...)`
+- **Forms, Deep Type Schemas & Validation:** `valid-form("#id")`, `form-error("#id")`, `valid-email($e)`, `valid-url($u)`, `validate-type("Schema", $obj)`, `type-fields("Schema")`
+- **Embedded ACID DB, Migrations, Redis & PostgreSQL:** `db-create`, `db-insert`, `db-query`, `db-update`, `db-delete`, `db-count`, `db-migrate`, `sql($store, "SELECT ... WHERE col = ?", $val)`, `redis-connect`/`cmd`/`set`/`get`, `pg-connect`/`query`
+- **AI/ML, Vector RAG, GPU Compute & 3D:** `matmul`, `dot`, `cosine-sim`, `transpose`, `relu`, `sigmoid`, `softmax`, `argmax`, `mse-loss`, `sgd-step`, `embed`, `db-vec-insert`, `db-vec-search`, `ask`, `agent-run`, `shader-valid`, `gpu-dispatch`, `vec3-*`, `lerp`, `smoothstep`, `aabb-hit`, `step-physics`
+- **Device Bridge & Sandboxed OS I/O:** `device-info`, `device-gps`/`camera`/`biometric`/`notify` (`--allow-device`), `read($file)`, `exists($file)`, `env("KEY")` (`--allow-env`), `exec($prog, $args...)` (`--allow-proc`)
+
+---
+
+## 5. All 8 Core Use Cases (Runnable Examples)
+
+### Use Case 1: Interactive Zero-JS Web App (`honey serve vip-door.hny --port 8080`)
+Works in every browser even with JavaScript 100% disabled. `honey serve` translates interactive controls into native HTML POST forms handled by the live Rust `HoneyRuntime` and serves pure HTML+CSS with `Content-Security-Policy: script-src 'none'`.
+
+```html
+<!DOCTYPE html+>
+<html>
+<head>
+  <title>Club Velvet — VIP Door</title>
+</head>
+<body>
+  <const tax="1.08" />
+  <var cash="500" cover="45.50" vip-open="true" guest-name="" />
+  <array crew="Veronica, Leon, Bryce" />
+  <object id="club" name="Club Velvet" checkins="0" />
+
+  <fn name="with-tax" args="$amount">
+    return: round(calc($amount * $tax));
+  </fn>
+
+  <function name="admit-guest">
+    @if ($vip-open == false) {
+      #banner { color: #f87171; content: "VIP lounge is currently closed."; }
+    } @else if (len(trim($guest-name)) == 0) {
+      #banner { color: #fbbf24; content: "Enter a guest name first."; }
+    } @else {
+      $total: call(with-tax, $cover);
+      $cash: calc($cash + $total);
+      $club.checkins: calc($club.checkins + 1);
+      $crew: add(trim($guest-name));
+      $guest-name: "";
+      save: "velvet-door";
+      #banner { color: #4ade80; content: "Guest admitted!"; }
+    }
+  </function>
+
+  <h1>$club.name — Balance: \$$cash ($club.checkins admitted)</h1>
+  <p id="banner">Door ready.</p>
+
+  <div if="$vip-open == true">
+    <input id="guest-input" type="text" bind="$guest-name" placeholder="Guest name..." />
+    <button id="admit-btn">Admit Guest</button>
+  </div>
+
+  <ul>
+    <each item="member" in="$crew">
+      <li>$member</li>
+    </each>
+  </ul>
+
+  <style>
+    body { background: #020504; color: #f5f6f7; font-family: sans-serif; padding: 28px; }
+  </style>
+
+  <rules>
+    #admit-btn:click   { call: admit-guest(); }
+    #guest-input:enter { call: admit-guest(); }
+  </rules>
+</body>
+</html>
+```
+
+### Use Case 2: Static Websites, Landing Pages & Native Partials (`honey build --web --zero-js index.htmp -o dist/index.html`)
+```html
+<!-- components.htmp -->
+<define tag="feature-card" title="" desc="">
+  <article class="card">
+    <h3>$title</h3>
+    <p>$desc</p>
+    <slot />
+  </article>
+</define>
+
+<!-- index.htmp -->
+<!DOCTYPE html+>
+<html lang="en">
+<head>
+  <title>Studio Portfolio</title>
+  <link rel="include" href="./components.htmp" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <link rel="include" href="./header.htmp" />
+  <main>
+    <feature-card title="Zero Bundlers" desc="Native HTML+ includes resolve at build time." />
+    <feature-card title="Zero JS" desc="Ships clean, SEO-ready static HTML and CSS." />
+  </main>
+  <link rel="include" href="./footer.htmp" />
+</body>
+</html>
+```
+
+### Use Case 3: Gmail, Apple Mail & Outlook HTML Emails (`honey build --email receipt.htmp -o receipt.html`)
+Compiles clean HTML+ into inline-styled `<table>` HTML with zero `<script>` tags.
+```html
+<!DOCTYPE html+>
+<var customer="Maya" order-id="HX-9042" total="149.00" />
+<array items="VIP Pass — $99, Table Reserve — $50" />
+
+<section id="card">
+  <h1>Order Confirmed, $customer</h1>
+  <p>Reference: #$order-id · Total Paid: \$$total</p>
+  <each item="line" in="$items">
+    <p class="row">• $line</p>
+  </each>
+  <a id="cta" href="https://example.com/orders/$order-id">View Ticket</a>
+</section>
+
+<style>
+  #card { background: #0a0a0a; color: #fafafa; padding: 28px; }
+  .row  { color: #d4d4d8; padding: 4px; }
+  #cta  { background: #34e89e; color: #000000; padding: 12px; }
+</style>
+```
+
+### Use Case 4: Backend HTTP Servers & JSON APIs (`honey serve api-server.hny --port 8080`)
+```html
+<!DOCTYPE html+>
+<var service="HoneyAPI" version="2.2.0" hits="0" />
+
+<route path="/" href="./home.htmp" />
+<route path="/pricing" href="./pricing.htmp" />
+<route path="/api/health" id="health-api" />
+
+<rules>
+  #health-api:request {
+    $hits: calc($hits + 1);
+    reply-json: { status: "ok", service: $service, version: $version, hits: $hits };
+  }
+</rules>
+```
+
+### Use Case 5: CLI Tools & Sandboxed File Automation (`honey run audit-log.hny`)
+```html
+<!DOCTYPE html+>
+<file id="report" path="./build-report.txt" />
+<array steps="Parse, TypeCheck, SandboxVerify, Emit" />
+
+<fn name="main">
+  $report: write("HoneyScript Pipeline Report\n");
+  @for ($step in $steps) {
+    $report: append(concat("- Passed: ", $step, "\n"));
+  }
+  @if (exists($report)) {
+    print: read($report);
+  }
+</fn>
+```
+
+### Use Case 6: Zero-Dependency Standalone Executables
+Packages the entry script and all linked `<link rel="include">` files into one runnable binary with zero external toolchains:
+```bash
+honey build --exe audit-log.hny --cli -o audit-log.exe
+honey build --exe vip-door.hny --serve -o vip-door-server.exe
+```
+
+### Use Case 7: Native Mobile & DeX Apps (Zero WebView, Zero JS)
+HoneyCode Mobile (Android ARM64 & Samsung DeX, `com.honeyscript.ide`) maps `HoneyDom` directly to native Android Views (`TextView`, `Button`, `EditText`, `LinearLayout`) backed by the embedded Rust runtime over JNI.
+
+### Use Case 8: Custom Domain Markup & Interactive Worlds
+Register domain-specific reusable elements without modifying core HTML+:
+```html
+<define tag="status-pill" label="Online" tone="#4ade80">
+  <var text="$label" color="$tone" />
+  <span class="pill">$text</span>
+  <slot />
+  <style>
+    .pill { color: $color; border: 1px solid $color; padding: 4px 10px; }
+  </style>
+</define>
+
+<status-pill label="Server Healthy" tone="#4ade80" />
+```
+
+### Use Case 9: Go-Style Multi-Core Worker Pool, Elixir Supervisor & Flat Bytecode VM (v2.5)
+```html
+<!DOCTYPE honey>
+<channel id="jobs" capacity="32" />
+<supervisor id="worker-sup" fn="flaky-job" restarts="3" />
+<var type="any" r1="null" sup="null" />
+<var fast_sum="0" />
+
+<fn name="flaky-job" args="$attempt">
+  @if ($attempt < 2) { throw: "transient error"; }
+  return: "recovered";
+</fn>
+
+<fn name="sum-loop" args="$n">
+  $acc: 0;
+  @for ($i in 1..=$n) { $acc: calc($acc + $i); }
+  return: $acc;
+</fn>
+
+<fn name="main">
+  @spawn { chan-send($jobs, "done-from-os-thread"); }
+  $r1: chan-recv($jobs, 2000);
+  $sup: supervisor-run($worker-sup);
+  $fast_sum: vm-run("sum-loop", 5000);
+  print: concat($r1, " | restarts=", get($sup, "restarts"), " | sum=", $fast_sum);
+</fn>
+```
+
+### Use Case 10: Real-Time RFC 6455 WebSocket Chat, Auth Guard, Redis & PostgreSQL API (v2.5)
+```html
+<!DOCTYPE honey>
+<socket path="/ws" id="chat" />
+<stream path="/events" id="feed" />
+<type name="Member" role="admin|editor|guest" id="int|string" bio="string?" />
+<route path="/api/admin" id="admin-api" guard="require-admin" />
+<var is_admin="true" />
+
+<fn name="require-admin">return: $is_admin;</fn>
+
+<rules>
+  #chat:connect { ws-send("welcome to HoneyScript v2.5 WebSocket"); }
+  #chat:message { ws-send(concat("echo:", $ws_message)); }
+  #feed:connect { sse-send("status", "online"); }
+  #admin-api:request {
+    $ok_r: redis-connect("cache", "127.0.0.1:6379");
+    $ok_p: pg-connect("pg", "127.0.0.1:5432", "postgres", "app");
+    $rows: pg-query("pg", "SELECT id, email FROM users LIMIT 10");
+    reply-json: { ok: true, rows: $rows };
+  }
+</rules>
+```
+
+### Use Case 11: Zero-Dep WebAssembly Import & Parallel GPU Compute Kernel (v2.5)
+```html
+<!DOCTYPE honey>
+<import-wasm from="./math.wasm" as="fast" integrity="sha256-..." />
+<tensor id="vec" shape="4" values="1, 2, 3, 4" />
+<compute id="scale3" workgroup="64" op="scale">
+@compute @workgroup_size(64)
+fn main() {}
+</compute>
+<var type="any" scaled="null" />
+<var total="0" />
+
+<fn name="main">
+  $total: fast.add(19, 23);
+  $scaled: gpu-dispatch($scale3, $vec, 3);
+  print: concat("wasm=", $total, " | compute=", json-stringify($scaled));
+</fn>
+```
+
+---
+
+## 6. CLI Reference (`honey` v2.5.0)
+
+```bash
+# 1-Line Installers (SHA-256 verified):
+# Windows PowerShell: irm https://underlisted-x.com/honeyscript/downloads/install.ps1 | iex
+# Linux x86_64:       curl -fsSL https://underlisted-x.com/honeyscript/downloads/install.sh | sh
+
+honey init  [project-name]                                    # Create honey.toml, honey.lock & src/app.hny
+honey add   <name> <url-or-path>                              # Download & SHA-256 SRI-pin a module into .honey_modules/
+honey install                                                 # Verify & restore all locked packages in honey.lock
+honey bench <file.hny|htmp> <fn> [arg]                        # Benchmark AST VM vs Flat Stack Bytecode VM
+honey lsp                                                     # Native Rust JSON-RPC 2.0 LSP (Diagnostics, Definition, References, Cross-File Rename)
+honey check <file.hny|htmp>                                   # Zero-execution static checker + auto-fix hints
+honey fmt   <file.hny|htmp> [--check] [--stdout]              # Canonical idempotent auto-formatter
+honey test  <file-or-dir>                                     # Run declarative <test name="..."> blocks
+honey eval  <file-or-dir>                                     # Run HoneyScript AI/ML & GPU <eval> suites (assert-close/gt/lt)
+honey hash  <file.hny|htmp>                                   # Print SRI integrity="sha256-..." attribute
+honey run   <file.hny|htmp> [--call <fn>] [--trigger <sel>:<ev>] [--tick <sec>] [--allow-fs] [--allow-env] [--allow-proc] [--allow-device]
+honey dom   <file.hny|htmp>                                   # Print resolved HoneyDom tree
+honey serve <file.hny|htmp> [--port 8080] [--watch]           # Zero-JS Server + RFC 6455 WebSockets + SSE + Multipart Uploads + Route Guards
+honey build --web --zero-js <file.hny|htmp> [-o index.html]   # Static zero-JS HTML + CSS output
+honey build --web <file.hny|htmp> [-o app.html]               # Standalone single-file browser web app
+honey build --email <file.hny|htmp> [-o email.html]           # Inline-CSS <table> HTML email (0 <script> tags)
+honey build --exe <file.hny|htmp> [--cli|--serve] [-o app.exe]# Zero-dependency standalone executable
+honey build --wasm <file.hny|htmp> [-o app.wasm]              # Direct zero-dependency WebAssembly binary
+honey build --native <file.hny|htmp> [-o app.exe]             # AOT native systems binary
+honey --version                                               # Prints: HTML+ & HoneyScript v2.5.0 — Don't break the internet or workflows. Extend it.
+```
+
+### HoneyScript v2.5.0 Systems, Concurrency, Realtime & Enterprise Primitives
+- **Go-Style Multi-Core Concurrency & Elixir Supervision:** `<channel id="jobs" capacity="64" />`, `@spawn { ... }`, `chan-send`/`chan-recv`/`chan-try-recv`/`chan-len`/`chan-close`, `spawn-call`/`task-await`/`await-all`, `<supervisor id="sup" fn="worker" restarts="3" />`, `supervisor-run`/`supervisor-status`.
+- **Native RFC 6455 WebSockets, SSE, Multipart Uploads & Route Guards:** `<socket path="/ws" id="chat" />` (`#chat:connect`, `#chat:message`, `#chat:disconnect`, `ws-send`/`ws-broadcast`), `<stream path="/events" id="feed" />` (`sse-send`), RFC 7578 `multipart/form-data` (`upload-count`/`upload-name`/`upload-size`/`upload-text`/`upload-save`), and `<route path="/admin" id="sec" guard="require-auth" />`.
+- **Flat Stack Bytecode Compiler & Fast VM:** `vm-compile("fn")`, `vm-run("fn", ...)` and `honey bench <file> <fn> [arg]` executing hot loops with indexed local slots.
+- **TypeScript / C# Deep Static Types & Cross-File LSP:** Literal union enums (`role="admin|editor|guest"`), type unions (`id="int|string"`), nullables (`bio="string?"`), recursive generics (`members="list<Member>"`, `meta="map<int>"`), and cross-file `textDocument/definition`, `textDocument/references`, and `textDocument/rename` in `honey lsp`.
+- **Native Redis RESP2, PostgreSQL v3.0 (SCRAM-SHA-256) Wire Drivers & Schema Migrations:** `redis-connect`/`redis-cmd`/`redis-set`/`redis-get`, `pg-connect`/`pg-query` (supports `trust`, `cleartext`, and full RFC 5802/7677 `SCRAM-SHA-256` auth for Neon/Supabase/RDS), and idempotent `db-migrate($store, "001_init", "CREATE TABLE ...")`.
+- **Package Manager, WASM Imports, GPU Compute & Device Bridge:** `honey init`/`honey add`/`honey install` (`honey.toml` + SHA-256 SRI `honey.lock`), `<import-wasm from="./mod.wasm" as="fast" integrity="sha256-..." />` executing real Rust/C/C++/Go/HoneyScript `.wasm` modules directly, `<compute id="k" workgroup="64" op="scale">` + `gpu-dispatch($k, $tensor, $param)`, and permission-gated `device-info`/`device-gps`/`device-camera`/`device-biometric`/`device-notify` (`--allow-device`).
+
+### HoneyScript v2.4.0 General-Purpose Standard Library (Python + C# + C++ Power, Zero Syntax Changes)
+- **JSON & RFC 4180 CSV:** `json-parse($s)`, `json-stringify($v)`, `json-pretty($v)`, `json-get($obj, "a.b.0")`, `csv-parse($text)`, `csv-stringify($rows)`.
+- **ReDoS-Safe Pure-Rust Regex:** `regex-match($text, $pat)`, `regex-find($text, $pat)`, `regex-find-all($text, $pat)`, `regex-replace($text, $pat, $rep)`. (Backslash escapes like `\s+`, `\d+`, `\w+` work natively in strings.)
+- **UTC Date & Time:** `now()`, `unix-sec()`, `unix-ms()`, `date-format($ts, "%Y-%m-%d %H:%M")`, `date-add($ts, $seconds)`, `date-diff($a, $b)`.
+- **Crypto, Auth & Binary/C++:** `uuid()` (RFC 4122 v4), `base64-encode($s)`, `base64-decode($s)`, `url-encode($s)`, `url-decode($s)`, `hex-encode($s)`, `hex-decode($s)`, `crc32($s)` (IEEE 802.3), `pack-u32($n)`, `unpack-u32($bytes)`, `hmac-sha256($key, $msg)`, `jwt-sign($payload, $secret)`, `jwt-verify($token, $secret)`, `password-hash($pw)`, `password-verify($pw, $hash)` (PBKDF2-HMAC-SHA256).
+- **C#-Style Typed Schemas & Namespaced Modules:** `<type name="User" uid="int" email="string" active="bool" />` (`validate-type("User", $obj)`, `type-fields("User")`, automatic validation on `<object type="User" ... />`) and `<import from="./math.hny" as="math" integrity="sha256-..." />` (call via `math.triple(7)`).
+- **Python / C# LINQ Collections & Higher-Order Pipelines:** `range($a, $b, $step)`, `keys($m)`, `values($m)`, `entries($m)`, `has-key($m, $k)`, `get($m, $k, $def)`, `set($m, $k, $v)`, `merge($a, $b)`, `sort($xs)`, `sort-by($rows, $field)`, `reverse($xs)`, `unique($xs)`, `slice($xs, $a, $b)`, `flatten($xs)`, `zip($a, $b)`, `chunk($xs, $n)`, `pluck($rows, $field)`, `group-by($rows, $field)`, `filter-eq`/`filter-gt`/`filter-lt`/`filter-contains`, `avg`, `min-of`, `max-of`, `sum-by`, plus higher-order `map($list, "fn")`, `filter($list, "fn")`, `reduce($list, "fn", $init)` invoking user `<fn>` functions.
+- **Full HTTP/1.1 + HTTPS Client & Opt-In OS Process Automation:** `http-get($url, $headers)`, `http-post($url, $body, $headers)`, `http-request($method, $url, $body, $headers)` (blocked in `Sandboxed` mode); `exec($prog, $args...)` strictly gated behind `--allow-proc` / `Unrestricted`.
+- **Real Line-by-Line Rust VM Step Debugger:** `HoneyRuntime::debug_event(sel, event, breakpoints)` + `POST /api/debug/step` in Visual Honey Desktop IDE with `Step Over`, `Continue`, `Reset`, red gutter breakpoints, and exact per-line `$var` before -> after diffs.
+
+### HoneyScript (`.hny`) v2.3 Superset Primitives (AI/ML, GPU Shaders & 3D Physics)
+- **Dense Tensors & Training:** `<tensor id="w" shape="2,2" values="..." />`, `tensor-zeros()`, `tensor-ones()`, `tensor-from()`, `matmul()`, `dot()`, `cosine-sim()`, `tensor-add()`, `tensor-scale()`, `transpose()`, `relu()`, `sigmoid()`, `softmax()`, `argmax()`, `sum()`, `mean()`, `norm()`, `mse-loss()`, `sgd-step()`.
+- **Zero-Dep Local Vector RAG & Agents:** `embed($text)` (64-dim pure-Rust L2-normalized embedding), `db-vec-insert($kb, "docs", $title, $text)`, `db-vec-search($kb, "docs", $query, $k)`, `<model id="llm" max-tokens="1024" />`, `<tool name="..." fn="..." />`, `<agent id="..." model="$llm" tools="..." max-turns="4" />`, `ask($llm, $prompt)`, `agent-run($agent, $goal)`.
+- **GPU Shaders & 3D Game Math:** `<shader id="pbr" stage="fragment" target="wgsl">...</shader>`, `shader-valid()`, `vec3()`, `vec3-add()`, `vec3-sub()`, `vec3-scale()`, `vec3-dot()`, `vec3-cross()`, `vec3-len()`, `vec3-norm()`, `vec3-dist()`, `lerp()`, `smoothstep()`, `sin()`, `cos()`, `sqrt()`, `atan2()`, `aabb-hit()`, `step-physics()`.
+- **Built-In Eval Runner (`honey eval`):** `<eval name="...">` blocks with `assert-close:`, `assert-gt:`, and `assert-lt:` (stripped from production builds).
+
+### v2.2 Production Primitives
+- **Embedded ACID Relational DB (`<db id="store" src="./app.hdb" />`):** Atomic crash-safe persistence confined to project root with zero C dependencies. Built-ins: `db-create($store, "users", "name, email, role")`, `db-insert($store, "users", ...)`, `db-query($store, "users", ...)`, `db-update(...)`, `db-delete(...)`, `db-count(...)`, and strictly parameterized `sql($store, "SELECT * FROM users WHERE role = ? ORDER BY id DESC LIMIT 10", $role)` (stacked `;` SQL injection blocked).
+- **First-Class Forms & Validation:** Native `<form id="signup">` with `:submit` events (works in VM, zero-JS `honey serve`, and `--web` with automatic `preventDefault()`) + `valid-form("#signup")`, `form-error("#signup")`, `valid-email($e)`, `valid-url($u)` checking HTML5 `required`, `type="email|url|number"`, `minlength`, `maxlength`, `min`, `max`.
+- **Hash-Pinned Component Sharing:** `<link rel="include" href="./nav.htmp" integrity="sha256-..." />` verifies SHA-256 (SRI base64 or hex) in constant time before parsing. Generate hashes via `honey hash`.
+- **Declarative `<test name="...">` Suites:** Supports `set:`, `trigger:`, `tick:`, `call:`, `assert:`, `assert-text:`, `assert-contains:`, `assert-valid:`, `assert-invalid:`, `assert-visible:`, `assert-hidden:`. Stripped completely from production builds.
+- **Expanded Standard Library:** `lower()`, `upper()`, `trim()`, `starts-with()`, `ends-with()`, `replace()`, `split()`, `join()`, `clamp()`, `sha256()`.
+
+---
+
+## 7. Security-by-Default Model (v2.5.0)
+
+1. **Four-Gate Permission & `SandboxPolicy` Model:**
+   - `Sandboxed` (default for `honey serve`, Web/Email builds): `<link>` confined inside project root; `<file>` writes, `http-*`, `redis-*`, `pg-*`, `env()`, `exec()`, and hardware `device-*` denied.
+   - `ProjectConfined` (default for `honey run` and `--exe`): canonicalized `<link>`, `<import>`, `<import-wasm>`, and `<file>` I/O locked strictly inside project root (blocks `../`, absolute/UNC paths, NUL bytes, and symlink escapes); `env()`, `exec()`, and `device-*` denied unless explicitly opted in via `--allow-env`, `--allow-proc`, or `--allow-device`.
+   - `Unrestricted`: explicit CLI opt-in (`--allow-fs`).
+2. **SHA-256 SRI Supply-Chain Verification:** `<link rel="include">`, `<import>`, `<import-wasm>`, and every locked package in `honey.lock` verify constant-time SHA-256 digests before parsing or running (tampered bytes fail loudly).
+3. **Anti-SSTI Interpolation:** Single-pass variable substitution prevents double-evaluation of user input containing `$var` or `{expr}`, and template interpolation blocks side-effecting calls.
+4. **Hardened HTTP, WebSocket & Multipart Server:** Socket timeouts, request & WebSocket frame caps, strict `Content-Security-Policy: default-src 'self'; script-src 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, same-origin CSRF checks on `POST /_hny/event`, declarative `<route guard="..." />` auth middleware, multipart upload basename sanitization, and visible-control whitelisting.
+5. **Automatic XSS, URL, CSS & ReDoS Protection:** Strips `<script>`, `<iframe>`, `<object>`, `<embed>`, `<base>`, `on*` event attributes, and `javascript:`/`vbscript:`/`data:`/`file:` URLs; neutralizes `</style>` / `<script>` breakouts; bounded regex engine prevents catastrophic backtracking.
+6. **Save Slot & Zip-Slip Protection:** `save:`/`load:` slots restricted to `[A-Za-z0-9_-]` (max 64 chars); standalone bundle extraction enforces strict directory confinement and a 64 MB size cap.
+7. **Hard DoS Resource Budgets:** Max source 4 MB, parse depth 128, include depth 32, mount depth 64, call recursion 64, loop iterations 10,000, DOM nodes 10,000, timers 256, AST VM steps 250,000, Bytecode VM ops 5,000,000, WASM steps 1,000,000.
+8. **Zero-Execution Static IntelliSense:** Diagnostics, completions, hover docs, and cross-file LSP rename statically inspect source without running user scripts or side effects.
+
+---
+
+## 8. Official Links
+
+- Landing Page: https://underlisted-x.com/honeyscript/
+- Visual Honey Studio (Web & Desktop IDE): https://underlisted-x.com/honeyscript/studio/
+- Downloads & Visual Honey Desktop IDE (Win/Linux/macOS): https://underlisted-x.com/honeyscript/downloads/
+- HTML Documentation: https://underlisted-x.com/honeyscript/docs/
+- Zero to HTML+ & HoneyScript (14-Chapter Book): https://underlisted-x.com/honeyscript/book/
+- 9 Real Showcases: https://underlisted-x.com/honeyscript/showcases/
+- School Mode (10 Interactive Lessons): https://underlisted-x.com/honeyscript/school/
+- VS Code Extension (v2.3.0 with native `honey lsp`): https://underlisted-x.com/honeyscript/downloads/honeyscript-2.3.0.vsix
+- HoneyCode Mobile APK (Android ARM64 & DeX v2.1.2): https://underlisted-x.com/honey-code.apk

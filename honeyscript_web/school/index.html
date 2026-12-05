@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/png" href="/honeyscript/honey-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HoneyScript (HTML+) School — Interactive Beginner Academy</title>
+  <meta name="description" content="Learn HoneyScript (HTML+) in ten interactive lessons — Don't break the internet or workflows. Extend it." />
+  <link rel="canonical" href="https://underlisted-x.com/honeyscript/school/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HoneyScript (HTML+)" />
+  <meta property="og:title" content="HoneyScript (HTML+) School — Interactive Beginner Academy" />
+  <meta property="og:description" content="Ten interactive, auto-graded lessons taking beginners from their first 5-line HTML+ page to full zero-JS apps and Gmail emails." />
+  <meta property="og:url" content="https://underlisted-x.com/honeyscript/school/" />
+  <meta property="og:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HoneyScript (HTML+) School — Interactive Beginner Academy" />
+  <meta name="twitter:description" content="Learn HoneyScript (HTML+) in 10 interactive auto-graded lessons — zero install required." />
+  <meta name="twitter:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #070709;
+      --surface-2: #0e0e12;
+      --surface-3: #15151b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --text: #fafafa;
+      --text-2: #b4b4be;
+      --muted: #6e6e78;
+      --accent: #34e89e;
+      --green: #4ade80;
+      --red: #f87171;
+      --cyan: #67e8f9;
+      --pink: #f472b6;
+      --blue: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%; margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* Top Header (52px) */
+    .topbar {
+      height: 52px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; background: var(--bg); border-bottom: 1px solid var(--border);
+      flex-shrink: 0; gap: 16px;
+    }
+    .tb-left, .tb-center, .tb-right { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+    /* Segmented Mode Switcher: Learn | Practice Lab */
+    .seg {
+      display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 5px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: #ffffff; color: #000000; font-weight: 600; }
+
+    .btn {
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--surface-3); }
+    .btn-primary { background: #ffffff; color: #000000; border-color: #ffffff; font-weight: 600; }
+    .btn-primary:hover { background: #e5e5e5; }
+    .btn-gold { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+
+    /* Main Shell: Syllabus + Stage */
+    .shell { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+
+    /* Left Curriculum Sidebar (276px) */
+    .syllabus {
+      width: 276px; background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; min-height: 0; flex-shrink: 0;
+    }
+    .syllabus.hidden { display: none; }
+    .syl-top {
+      padding: 16px 16px 14px; border-bottom: 1px solid var(--border);
+    }
+    .syl-course { font-size: 13px; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .prog-track { height: 4px; background: var(--surface-3); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.25s ease; }
+    .syl-sub { font-size: 11px; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; }
+    .syl-list { flex: 1; overflow-y: auto; padding: 10px 10px 24px; }
+    .mod-head {
+      font-size: 10.5px; font-weight: 600; color: #52525b; text-transform: uppercase;
+      letter-spacing: 0.07em; padding: 14px 10px 6px; display: flex; justify-content: space-between;
+    }
+    .les-btn {
+      width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+      color: var(--text-2); padding: 9px 10px; border-radius: 9px; cursor: pointer;
+      display: flex; align-items: flex-start; gap: 9px; margin-bottom: 3px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .les-btn:hover { background: var(--surface-2); color: #fff; }
+    .les-btn.active { background: var(--surface-2); border-color: var(--border-strong); color: #fff; }
+    .les-ring {
+      width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #3f3f46;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 10px;
+      flex-shrink: 0; margin-top: 2px; color: transparent;
+    }
+    .les-ring.done { border-color: var(--green); background: rgba(74,222,128,0.14); color: var(--green); }
+    .les-meta { flex: 1; min-width: 0; }
+    .les-name { font-size: 12.5px; font-weight: 500; line-height: 1.35; }
+    .les-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Stage */
+    .stage { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
+
+    /* ===== LEARN VIEW (Deep Interactive Lecture) ===== */
+    .learn-view { flex: 1; overflow-y: auto; padding: 40px 28px 72px; }
+    .learn-inner { max-width: 760px; margin: 0 auto; }
+    .kicker {
+      font-size: 11.5px; color: var(--accent); text-transform: uppercase;
+      letter-spacing: 0.08em; font-weight: 600; margin-bottom: 10px;
+    }
+    .learn-inner h1 {
+      font-size: clamp(26px, 3.6vw, 36px); font-weight: 700; letter-spacing: -0.03em;
+      margin: 0 0 14px; line-height: 1.15;
+    }
+    .lead { font-size: 15.5px; color: var(--text-2); line-height: 1.65; margin: 0 0 28px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 22px; margin-bottom: 18px;
+    }
+    .card-label {
+      font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.07em; margin-bottom: 10px; display: flex; justify-content: space-between;
+    }
+    .analogy-text { font-size: 14.5px; color: #e4e4e7; line-height: 1.65; margin: 0; }
+
+    /* Interactive Click-to-Inspect Code Anatomy */
+    .anatomy-code {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 18px; font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: 13.5px; line-height: 1.85; white-space: pre-wrap; color: #a1a1aa;
+    }
+    .tok {
+      padding: 2px 6px; border-radius: 6px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);
+      color: #fff; transition: all 0.14s ease; display: inline;
+    }
+    .tok:hover { border-color: var(--accent); background: rgba(52,232,158,0.14); }
+    .tok.active { border-color: var(--accent); background: rgba(52,232,158,0.22); color: var(--accent); font-weight: 600; }
+    .anatomy-explain {
+      margin-top: 12px; padding: 13px 15px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      font-size: 13.5px; color: #e4e4e7; line-height: 1.55;
+    }
+    .anatomy-explain strong { color: var(--accent); font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    /* Wrong vs Right Card */
+    .wr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 680px) { .wr-grid { grid-template-columns: 1fr; } }
+    .wr-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    }
+    .wr-tag { font-size: 11px; font-weight: 600; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .wr-tag.bad { color: var(--red); }
+    .wr-tag.good { color: var(--green); }
+    .wr-code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; color: #d4d4d8; white-space: pre-wrap; margin-bottom: 6px; }
+    .wr-note { font-size: 12px; color: var(--muted); }
+
+    /* Interactive Checkpoint Quiz */
+    .quiz-q { font-size: 14.5px; font-weight: 600; margin: 0 0 12px; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-opt {
+      text-align: left; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text-2); padding: 11px 14px; border-radius: 10px; font-size: 13.5px;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .quiz-opt:hover { border-color: var(--border-strong); color: #fff; background: var(--surface-2); }
+    .quiz-opt.correct { border-color: var(--green); background: rgba(74,222,128,0.1); color: var(--green); }
+    .quiz-opt.wrong { border-color: var(--red); background: rgba(248,113,113,0.1); color: var(--red); }
+    .quiz-fb { margin-top: 10px; font-size: 13px; color: var(--text-2); min-height: 18px; }
+
+    .learn-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);
+    }
+
+    /* ===== PRACTICE LAB VIEW (Sleek VS Code + Live Memory) ===== */
+    .lab-view { flex: 1; display: none; flex-direction: column; min-height: 0; }
+    .lab-view.open { display: flex; }
+
+    .mission-strip {
+      padding: 12px 18px; background: var(--surface); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .mission-steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .step-chip {
+      font-size: 12px; padding: 4px 11px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .step-chip.done { border-color: rgba(74,222,128,0.4); background: rgba(74,222,128,0.1); color: var(--green); font-weight: 500; }
+    .step-chip:hover { border-color: var(--border-strong); }
+
+    .lab-split { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+    @media (max-width: 860px) {
+      .syllabus { position: absolute; left: 0; top: 52px; bottom: 0; z-index: 20; }
+      .lab-split { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+    }
+
+    /* Syntax-Highlighted Editor Pane */
+    .ed-pane { display: flex; flex-direction: column; border-right: 1px solid var(--border); min-height: 0; background: var(--bg); }
+    .pane-bar {
+      height: 34px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; background: var(--surface); border-bottom: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); flex-shrink: 0;
+    }
+    .ed-container { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidden; }
+    .gutter {
+      width: 42px; padding: 14px 8px; background: var(--bg); color: #3f3f46;
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 13px;
+      line-height: 1.65; text-align: right; user-select: none; overflow: hidden;
+      border-right: 1px solid var(--border);
+    }
+    .ed-stack { flex: 1; position: relative; min-width: 0; min-height: 0; }
+    .ed-highlight, textarea#code {
+      position: absolute; inset: 0; margin: 0; padding: 14px 16px;
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: 13px; line-height: 1.65; tab-size: 2; white-space: pre;
+      overflow: auto; border: none; outline: none;
+    }
+    .ed-highlight { pointer-events: none; color: #e4e4e7; background: var(--bg); }
+    textarea#code {
+      background: transparent; color: transparent; caret-color: #ffffff; resize: none;
+    }
+    .hl-tag { color: var(--blue); }
+    .hl-hplus { color: var(--accent); font-weight: 600; }
+    .hl-var { color: var(--cyan); font-weight: 600; }
+    .hl-str { color: var(--green); }
+    .hl-at { color: var(--pink); font-weight: 600; }
+    .hl-com { color: #52525b; }
+
+    .coach-bar {
+      height: 28px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; background: var(--surface); border-top: 1px solid var(--border);
+      font-size: 11.5px; color: var(--muted); flex-shrink: 0;
+    }
+
+    /* Preview + Live Memory Visualizer */
+    .prev-pane { display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
+    iframe#previewFrame { flex: 1; width: 100%; border: none; background: #000; }
+    .memory-panel {
+      border-top: 1px solid var(--border); background: var(--surface);
+      padding: 10px 14px; flex-shrink: 0;
+    }
+    .mem-head {
+      font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.07em; margin-bottom: 8px; display: flex; justify-content: space-between;
+    }
+    .mem-boxes { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mem-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px;
+      display: flex; align-items: center; gap: 8px; transition: border-color 0.2s ease;
+    }
+    .mem-box.pulse { border-color: var(--accent); }
+    .mem-name { color: var(--cyan); font-weight: 600; }
+    .mem-type { font-size: 10px; color: var(--muted); }
+    .mem-val { color: #fff; font-weight: 600; }
+
+    /* Graduation Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 40; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      max-width: 480px; width: 100%; background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 28px; text-align: center;
+    }
+    .modal h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.02em; }
+    .modal p { margin: 0 0 22px; font-size: 14px; color: var(--text-2); line-height: 1.55; }
+    .modal-btns { display: flex; flex-direction: column; gap: 10px; }
+
+    @media (max-width: 860px) {
+      .topbar { padding: 0 12px; gap: 8px; }
+      .tb-right { display: none; }
+      .brand span:last-child { font-size: 13px; }
+      .seg-btn { padding: 5px 10px; font-size: 11.5px; }
+      .syllabus {
+        position: fixed; top: 52px; bottom: 0; left: 0; z-index: 35;
+        width: min(290px, 84vw); box-shadow: 14px 0 42px rgba(0, 0, 0, .88);
+      }
+      .learn-scroll { padding: 20px 16px 48px !important; }
+      .lab-wrap { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 1fr 1fr; overflow-y: auto; }
+      .lab-pane, .lab-preview { min-width: 0; min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-left">
+      <button id="btnToggleSyl" class="btn" title="Toggle Curriculum">☰</button>
+      <a class="brand" href="/honeyscript/">
+        <span class="dot"></span>
+        <span>HoneyScript School</span>
+      </a>
+    </div>
+
+    <div class="tb-center">
+      <div class="seg">
+        <button id="segLearn" class="seg-btn active">1. Learn</button>
+        <button id="segLab" class="seg-btn">2. Practice Lab</button>
+      </div>
+    </div>
+
+    <div class="tb-right">
+      <a class="btn" href="/honeyscript/ide/">Full IDE</a>
+      <a class="btn" href="/honey-code.apk">Android IDE</a>
+      <a class="btn btn-primary" href="/honeyscript/downloads/honeyscript-2.3.0.vsix">VS Code</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- LEFT CURRICULUM SYLLABUS -->
+    <aside id="syllabus" class="syllabus">
+      <div class="syl-top">
+        <div class="syl-course">
+          <span>Zero to HoneyScript</span>
+          <span id="progPct" style="color:var(--green);">0%</span>
+        </div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+        <div class="syl-sub">
+          <span id="progCount">0 of 10 lessons</span>
+          <span>Complete Beginner</span>
+        </div>
+      </div>
+      <div id="sylList" class="syl-list"></div>
+    </aside>
+
+    <!-- MAIN STAGE -->
+    <main class="stage">
+      <!-- STAGE A: DEEP INTERACTIVE LEARN VIEW -->
+      <section id="learnView" class="learn-view">
+        <div class="learn-inner">
+          <div id="lKicker" class="kicker"></div>
+          <h1 id="lTitle"></h1>
+          <p id="lLead" class="lead"></p>
+
+          <div class="card">
+            <div class="card-label"><span>Real-World Mental Model</span><span>No Jargon</span></div>
+            <p id="lAnalogy" class="analogy-text"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-label"><span>Interactive Code Anatomy</span><span style="color:var(--accent);">Click any highlighted piece</span></div>
+            <div id="lAnatomyCode" class="anatomy-code"></div>
+            <div id="lAnatomyExplain" class="anatomy-explain">Click any highlighted piece of code above to inspect what it does.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-label"><span>Watch Out For This Beginner Mistake</span></div>
+            <div class="wr-grid">
+              <div class="wr-box">
+                <div class="wr-tag bad">✕ Common Mistake</div>
+                <div id="lWrongCode" class="wr-code"></div>
+                <div id="lWrongNote" class="wr-note"></div>
+              </div>
+              <div class="wr-box">
+                <div class="wr-tag good">✓ The HoneyScript Way</div>
+                <div id="lRightCode" class="wr-code"></div>
+                <div id="lRightNote" class="wr-note"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-label"><span>Quick Check</span><span>Test your understanding</span></div>
+            <p id="lQuizQ" class="quiz-q"></p>
+            <div id="lQuizOpts" class="quiz-opts"></div>
+            <div id="lQuizFb" class="quiz-fb"></div>
+          </div>
+
+          <div class="learn-footer">
+            <button id="btnPrevLesson" class="btn">← Previous</button>
+            <button id="btnGoLab" class="btn btn-primary">Start Hands-On Lab →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE B: SPACIOUS PRACTICE LAB -->
+      <section id="labView" class="lab-view">
+        <div class="mission-strip">
+          <div id="labSteps" class="mission-steps"></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="btnLabHint" class="btn">Insert Next Step</button>
+            <button id="btnLabReset" class="btn">Reset</button>
+            <button id="btnLabNext" class="btn btn-primary">Next Lesson →</button>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="ed-pane">
+            <div class="pane-bar">
+              <span id="labFile">lesson.hny</span>
+              <span id="labGrade" style="color:var(--muted);">Auto-grading live</span>
+            </div>
+            <div class="ed-container">
+              <div id="gutter" class="gutter">1</div>
+              <div class="ed-stack">
+                <pre id="edHighlight" class="ed-highlight" aria-hidden="true"></pre>
+                <textarea id="code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+              </div>
+            </div>
+            <div class="coach-bar">
+              <span id="lineCoach">Click any line to see what it does in plain English.</span>
+              <span id="cursorMeta">Ln 1</span>
+            </div>
+          </div>
+
+          <div class="prev-pane">
+            <div class="pane-bar">
+              <span id="prevTitle">Live Preview</span>
+              <span id="prevBadge">Interactive Web App</span>
+            </div>
+            <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
+            <div class="memory-panel">
+              <div class="mem-head">
+                <span>Live Memory Boxes (Watch your $variables update in real time)</span>
+                <span id="memHint">Click buttons above</span>
+              </div>
+              <div id="memBoxes" class="mem-boxes"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- GRADUATION MODAL -->
+  <div id="gradModal" class="modal-bg">
+    <div class="modal">
+      <div class="kicker">Academy Complete · 10 / 10 Lessons</div>
+      <h2>You can code in HoneyScript (HTML+).</h2>
+      <p>You went from zero code to building interactive apps, live state, functions, and Gmail-ready HTML emails in pure HTML + CSS (.hny / .htmp). Take HoneyScript offline for your own projects:</p>
+      <div class="modal-btns">
+        <a class="btn btn-primary" style="justify-content:center;padding:11px;" href="/honeyscript/downloads/honeyscript-2.3.0.vsix">Download VS Code Extension (.vsix)</a>
+        <a class="btn" style="justify-content:center;padding:11px;" href="/honey-code.apk">Download HoneyCode for Android &amp; DeX (Native Zero-JS)</a>
+        <a class="btn" style="justify-content:center;padding:11px;" href="/honeyscript/ide/">Open Full HoneyCode Web IDE</a>
+        <button id="btnCloseModal" class="btn" style="justify-content:center;border:none;background:transparent;color:var(--muted);">Keep Exploring Lessons</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 10 DEEP BEGINNER LESSONS (Zero Prior Programming Knowledge Assumed!)
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: "0.1", mod: "Module 0 · Zero to First Page", time: "2 min",
+        title: "What is Code? HTML is Just Labeled Boxes",
+        lead: "Every app or website you have ever used is just a stack of labeled boxes: a heading box, a paragraph box, and a button box. In HoneyScript, you build those boxes using simple HTML tags.",
+        analogy: "Think of HTML tags like shipping labels on moving boxes. <h1 > opens a 'Big Title' box, you put your words inside, and </h1> closes the box. That's literally all HTML is.",
+        anatomy: [
+          { t: "<h1>", exp: "Opening tag — tells the screen 'start a big headline here'." },
+          { text: "Hello World" },
+          { t: "</h1>", exp: "Closing tag — the slash `/` means 'finish the headline box here'." },
+          { text: "\n" },
+          { t: "<p>", exp: "Paragraph tag — holds normal text. In HoneyScript, <p> is treated as a string by default." },
+          { text: "My very first app." },
+          { t: "</p>", exp: "Closes the paragraph box." },
+          { text: "\n" },
+          { t: "<button>", exp: "Creates a clickable button on screen." },
+          { text: "Tap Me" },
+          { t: "</button>", exp: "Closes the button." }
+        ],
+        wrong: { code: "<h1>Hello World<h1>", note: "Missing the `/` slash on the closing tag." },
+        right: { code: "<h1>Hello World</h1>", note: "Every opening tag <tag> closes with </tag>." },
+        quiz: {
+          q: "Which tag creates a clickable button on the screen?",
+          opts: ["<p>Tap Me</p>", "<button>Tap Me</button>", "<h1>Tap Me</h1>"],
+          ans: 1,
+          fb: "Exact! <button> creates a clickable button, <h1> is a headline, and <p> is paragraph text."
+        },
+        mode: "web",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <!-- Step 1: Add an <h1> with your name or app title -->\n\n  <!-- Step 2: Add a <p> sentence below it -->\n\n  <!-- Step 3: Add a <button> -->\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 28px; }\n    button { background: #fff; color: #000; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 600; cursor: pointer; }\n  </style>\n</body>\n</html>`,
+        tasks: [
+          { label: "Add an <h1> headline", test: s => /<h1\b[^>]*>[\s\S]+?<\/h1>/i.test(s), insert: `  <h1>My First App</h1>\n` },
+          { label: "Add a <p> paragraph", test: s => /<p\b[^>]*>[\s\S]+?<\/p>/i.test(s), insert: `  <p>Built with pure HTML and CSS.</p>\n` },
+          { label: "Add a <button>", test: s => /<button\b[^>]*>[\s\S]+?<\/button>/i.test(s), insert: `  <button>Click Me</button>\n` }
+        ]
+      },
+      {
+        id: "0.2", mod: "Module 0 · Zero to First Page", time: "3 min",
+        title: "Naming & Styling Boxes (#id and .class)",
+        lead: "To style or control a specific box, you give it a name tag: id=\"...\" for one unique element (#), or class=\"...\" for a group of elements (.). Then CSS styles them inside <style>.",
+        analogy: "Think of #id like a person's unique phone number (only one element has #title), while .class is like a team jersey (.card) that ten different boxes can wear at the same time.",
+        anatomy: [
+          { text: "<h1 " },
+          { t: 'id="hero"', exp: "Gives this exact headline the unique name 'hero'. In CSS you target it with `#hero`." },
+          { text: ">Club Velvet</h1>\n<p " },
+          { t: 'class="note"', exp: "Gives this paragraph the reusable group label 'note'. In CSS you target it with `.note`." },
+          { text: ">VIP Only</p>\n\n<style>\n  " },
+          { t: "#hero", exp: "The `#` symbol means 'find the element with id=\"hero\"'." },
+          { text: " { " },
+          { t: "color: #34e89e;", exp: "CSS property: value; — paints the text Honey Green." },
+          { text: " }\n  " },
+          { t: ".note", exp: "The `.` symbol means 'find every element with class=\"note\"'." },
+          { text: " { color: #8a8a93; }\n</style>" }
+        ],
+        wrong: { code: "hero { color: gold; }", note: "Forgot `#` in front of an ID selector." },
+        right: { code: "#hero { color: gold; }", note: "Always use `#` for id and `.` for class." },
+        quiz: {
+          q: "In CSS, which symbol targets an element with id=\"banner\"?",
+          opts: [".banner", "#banner", "$banner"],
+          ans: 1,
+          fb: "Yes! `#` = ID, `.` = Class, and `$` = Variable (coming right up in Module 1!)."
+        },
+        mode: "web",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <h1 id="title">HoneyScript Studio</h1>\n  <p class="subtitle">Minimal. Fast. Zero JavaScript.</p>\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 28px; }\n    /* 1. Style #title with color: #34e89e; */\n    /* 2. Style .subtitle with color: #8a8a93; */\n  </style>\n</body>\n</html>`,
+        tasks: [
+          { label: "Style #title in <style>", test: s => /#title\s*\{[^}]*color\s*:/.test(s), insert: `    #title { color: #34e89e; }\n` },
+          { label: "Style .subtitle in <style>", test: s => /\.subtitle\s*\{[^}]*color\s*:/.test(s), insert: `    .subtitle { color: #8a8a93; }\n` }
+        ]
+      },
+      {
+        id: "1.1", mod: "Module 1 · Memory & Data", time: "3 min",
+        title: "Variables (<var>): Giving Your Page a Memory",
+        lead: "Static text never changes. To build real apps — scores, bank balances, user names — your page needs memory. In HoneyScript, you create memory with <var> and read it anywhere using $name.",
+        analogy: "Think of <var cash=\"500\" /> like putting $500 inside a clear jar labeled `cash`. Anywhere you write `$cash`, the screen looks inside that jar and shows whatever is in it right now.",
+        anatomy: [
+          { t: "<var", exp: "Declares reactive memory variables. HoneyScript automatically detects strict types: int, float, bool, or string." },
+          { text: " " },
+          { t: 'player="Leon"', exp: "Creates a text (string) variable named `player` holding 'Leon'." },
+          { text: " " },
+          { t: 'cash="500"', exp: "Creates a whole number (int) variable named `cash` holding 500." },
+          { text: " " },
+          { t: "/>", exp: "Self-closing tag — <var> doesn't wrap text, so it ends cleanly with `/>`." },
+          { text: "\n<p>Welcome, " },
+          { t: "$player", exp: "The `$` symbol reads your variable right inside HTML — no braces needed!" },
+          { text: " — Cash: " },
+          { t: "\\$$cash", exp: "`\\$` prints a real dollar sign `$`, followed immediately by `$cash` (500) → `$500`." },
+          { text: "</p>" }
+        ],
+        wrong: { code: "<p>Welcome, player</p>", note: "Without `$`, it prints the literal word 'player'." },
+        right: { code: "<p>Welcome, $player</p>", note: "`$player` automatically prints 'Leon'." },
+        quiz: {
+          q: "If you write <var cash=\"500\" />, what does <p>Price: $50 — You have: \\$$cash</p> show?",
+          opts: ["Price: 500 — You have: 500", "Price: $50 — You have: $500", "An error because of $50"],
+          ans: 1,
+          fb: "Spot on! Numbers after `$` (like `$50`) stay literal prices, while `$cash` reads your variable."
+        },
+        mode: "web",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <!-- 1. Add <var player="Leon" cash="500" /> -->\n\n  <!-- 2. Show $player and \\$$cash inside <p> -->\n  <p>Welcome!</p>\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 28px; }\n  </style>\n</body>\n</html>`,
+        tasks: [
+          { label: "Declare <var> with player & cash", test: s => /<var\b[^>]*\bcash=/.test(s), insert: `  <var player="Leon" cash="500" />\n` },
+          { label: "Display $player and $cash", test: s => /\$player\b/.test(s) && /\$cash\b/.test(s), insert: `  <p>Welcome, $player — Balance: \\$$cash</p>\n` }
+        ]
+      },
+      {
+        id: "1.2", mod: "Module 1 · Memory & Data", time: "3 min",
+        title: "Strict Types: Strings, Ints, Floats & Booleans",
+        lead: "Unlike JavaScript, HoneyScript never guesses or silently breaks math by mixing words with numbers. Every <var> has a clean, strict type: string, int, float, or bool (true/false).",
+        analogy: "Think of types like containers: a `bool` is a light switch (only ON `true` or OFF `false`), an `int` is whole bills (`500`), a `float` has cents (`45.50`), and a `string` is a written note (`\"Leon\"`).",
+        anatomy: [
+          { text: "<var " },
+          { t: 'cash="500"', exp: "Whole number → automatically typed as `int`." },
+          { text: " " },
+          { t: 'cover="45.50"', exp: "Decimal number → automatically typed as `float`." },
+          { text: " " },
+          { t: 'vip="true"', exp: "`true` or `false` → automatically typed as `bool` (a switch)." },
+          { text: " " },
+          { t: 'club="Velvet"', exp: "Words → automatically typed as `string`." },
+          { text: " />" }
+        ],
+        wrong: { code: "$vip: 500;", note: "You can't store a number inside a `bool` true/false switch." },
+        right: { code: "$vip: false;", note: "Booleans only accept `true` or `false` — predictable and bug-free." },
+        quiz: {
+          q: "What type does HoneyScript assign to <var price=\"19.99\" />?",
+          opts: ["string", "int", "float"],
+          ans: 2,
+          fb: "Correct! Decimal numbers like `19.99` are strictly typed as `float`."
+        },
+        mode: "web",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <!-- Declare cash (int), cover (float), and vip (bool) in <var> -->\n  <var cash="500" />\n\n  <p>Cash: \\$$cash | Cover: \\$$cover | VIP: $vip</p>\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 28px; }\n  </style>\n</body>\n</html>`,
+        tasks: [
+          { label: "Add a float cover=\"45.50\"", test: s => /cover=["']\d+\.\d+["']/.test(s), insert: `  <var cover="45.50" vip="true" />\n` },
+          { label: "Add a bool vip=\"true\"", test: s => /vip=["'](true|false)["']/.test(s), insert: `  <var vip="true" />\n` }
+        ]
+      },
+      {
+        id: "1.3", mod: "Module 1 · Memory & Data", time: "2 min",
+        title: "Constants (<const>): Locking Values Forever",
+        lead: "Some values should NEVER change while your app runs — like your brand name, a tax rate, or a max health limit. Declare those with <const> so HoneyScript protects them from accidental edits.",
+        analogy: "<var> is a whiteboard you can erase and rewrite. <const> is carved in stone — if you accidentally try to overwrite it later, HoneyScript immediately warns you.",
+        anatomy: [
+          { t: "<const", exp: "Creates locked, read-only constants (just like Go and C#)." },
+          { text: " " },
+          { t: 'brand="Underlisted X"', exp: "Locked string constant — readable everywhere as `$brand`." },
+          { text: " " },
+          { t: 'tax="1.08"', exp: "Locked float constant — safe to use inside `calc($price * $tax)`." },
+          { text: " />\n<h1>$brand</h1>" }
+        ],
+        wrong: { code: "<const tax=\"1.08\" />\n$tax: 2.0;", note: "Compile error! You cannot overwrite a `<const>`." },
+        right: { code: "<const tax=\"1.08\" />\n$total: calc($price * $tax);", note: "Read `<const>` inside math, store results in a `<var>`." },
+        quiz: {
+          q: "When should you choose <const> instead of <var>?",
+          opts: ["For a player's changing score", "For a fixed tax rate or brand name that should never change", "For user text input"],
+          ans: 1,
+          fb: "Exactly! Lock fixed values with `<const>` and use `<var>` for values that change."
+        },
+        mode: "web",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <!-- Declare <const brand="Underlisted X" max-seats="100" /> -->\n\n  <h1>$brand</h1>\n  <p>Venue Capacity: $max-seats guests</p>\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 28px; }\n  </style>\n</body>\n</html>`,
+        tasks: [
+          { label: "Declare <const brand=\"...\" />", test: s => /<const\b[^>]*\bbrand=/.test(s), insert: `  <const brand="Underlisted X" max-seats="100" />\n` },
+          { label: "Include max-seats in <const>", test: s => /<const\b[^>]*\bmax-seats=/.test(s), insert: `  <const max-seats="100" />\n` }
+        ]
+      },
+      {
+        id: "2.1", mod: "Module 2 · Making Things Happen", time: "4 min",
+        title: "Click Events (:click) & CSS Math (calc)",
+        lead: "Now your page comes alive! In HoneyScript, you don't write JavaScript event listeners. You just write `#button-id:click { ... }` right inside `<style>` and do math with CSS `calc()`.",
+        analogy: "Think of `#earn:click { ... }` like wiring a doorbell: 'Whenever someone presses `#earn`, run the instructions inside `{ ... }`.' Watch the Live Memory Box below when you click your button!",
+        anatomy: [
+          { text: "<style>\n  " },
+          { t: "#earn:click", exp: "Attaches a click event directly to `<button id=\"earn\">` using native CSS pseudo-class syntax." },
+          { text: " {\n    " },
+          { t: "$cash:", exp: "Updates the `$cash` variable (same `name: value;` format as every CSS rule!)." },
+          { text: " " },
+          { t: "calc($cash + 50);", exp: "Evaluates math (`+`, `-`, `*`, `/`) and saves the new number back into `$cash`." },
+          { text: "\n  }\n</style>" }
+        ],
+        wrong: { code: "#earn:click { cash += 50; }", note: "No JavaScript `+=` needed — keep it pure CSS." },
+        right: { code: "#earn:click { $cash: calc($cash + 50); }", note: "Pure CSS `property: value;` + `calc()` — zero JS." },
+        quiz: {
+          q: "What happens on screen the instant `#earn:click { $cash: calc($cash + 50); }` runs?",
+          opts: ["Nothing until you refresh the browser", "Every `$cash` in your HTML updates automatically", "You must call document.getElementById()"],
+          ans: 1,
+          fb: "Right! HoneyScript is reactive — updating `$cash` automatically refreshes every `$cash` on screen."
+        },
+        mode: "web",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <var cash="500" />\n  <h1 id="hud">Cash: \\$$cash</h1>\n  <button id="earn">Hustle +\\$50</button>\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 28px; }\n    #hud { color: #34e89e; }\n    button { background: #fff; color: #000; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 600; cursor: pointer; }\n    /* Wire #earn:click { $cash: calc($cash + 50); } below */\n  </style>\n</body>\n</html>`,
+        tasks: [
+          { label: "Add #earn:click { ... }", test: s => /#earn:click\s*\{/.test(s), insert: `    #earn:click { $cash: calc($cash + 50); }\n` },
+          { label: "Update $cash with calc()", test: s => /\$cash\s*:\s*calc\(/.test(s), insert: `    $cash: calc($cash + 50);\n` }
+        ]
+      },
+      {
+        id: "2.2", mod: "Module 2 · Making Things Happen", time: "4 min",
+        title: "Smart Decisions (@if / @else & content:)",
+        lead: "Real apps make choices: 'If the user has enough cash, sell the ticket — otherwise, show a red warning.' Use `@if (...) { ... } @else { ... }` and native CSS3 `content: \"text\";` right inside CSS (so `display: flex / grid / none` stays pure layout).",
+        analogy: "Think of `@if / @else` like a bouncer at a door: `@if ($cash >= 25)` lets you through; `@else` sends you to the backup message.",
+        anatomy: [
+          { t: "@if ($cash >= 25)", exp: "Checks whether `$cash` is 25 or more. Supports `==`, `!=`, `>`, `>=`, `<`, `<=`." },
+          { text: " {\n  $cash: calc($cash - 25);\n  #msg { " },
+          { t: "color: #4ade80;", exp: "Normal CSS — turns `#msg` text green." },
+          { text: " " },
+          { t: 'content: "Purchased!";', exp: "Native CSS3 `content:` updates the text inside `#msg` cleanly without ever clashing with `display: flex / grid / none`!" },
+          { text: " }\n} " },
+          { t: "@else", exp: "Runs ONLY if the `@if` check above was false." },
+          { text: " {\n  #msg { color: #f87171; content: \"Not enough cash.\"; }\n}" }
+        ],
+        wrong: { code: "@if ($cash = 25)", note: "Single `=` is not comparison — use `==` or `>=`." },
+        right: { code: "@if ($cash >= 25)", note: "Clear comparison: greater than or equal to 25." },
+        quiz: {
+          q: "Inside `#msg { content: \"Sold!\"; }`, what does `content:` do?",
+          opts: ["Hides #msg", "Replaces the text inside #msg with 'Sold!'", "Deletes #msg"],
+          ans: 1,
+          fb: "Yes! Native CSS3 `content: \"...\"` updates the element's text, leaving `display: flex/grid/none` 100% pure CSS layout."
+        },
+        mode: "web",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <var cash="30" />\n  <h2 id="hud">Cash: \\$$cash</h2>\n  <p id="msg">Ready to buy.</p>\n  <button id="buy">Buy Ticket (\\$25)</button>\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 28px; }\n    #hud { color: #34e89e; }\n    button { background: #fff; color: #000; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 600; cursor: pointer; }\n    #buy:click {\n      /* Add @if ($cash >= 25) { ... } @else { ... } here */\n    }\n  </style>\n</body>\n</html>`,
+        tasks: [
+          { label: "Check @if ($cash >= 25)", test: s => /@if\s*\([^)]*\$cash/.test(s), insert: `      @if ($cash >= 25) {\n        $cash: calc($cash - 25);\n        #msg { color: #4ade80; content: "Ticket purchased!"; }\n      } @else {\n        #msg { color: #f87171; content: "Not enough cash."; }\n      }\n` },
+          { label: "Add @else with content: \"...\"", test: s => /@else\s*\{[\s\S]*(?:content|display)\s*:\s*"/.test(s), insert: `      @else { #msg { color: #f87171; content: "Not enough cash."; } }\n` }
+        ]
+      },
+      {
+        id: "2.3", mod: "Module 2 · Making Things Happen", time: "3 min",
+        title: "Two-Way Forms (<input bind=\"$var\">)",
+        lead: "Want your app to react as someone types their name? Just add `bind=\"$username\"` to a normal HTML `<input>` tag — every keystroke updates `$username` live. One universal rule: declare without `$`, reference with `$` everywhere.",
+        analogy: "Think of `bind=\"$username\"` like connecting a microphone directly to a speaker: whatever you type into the box instantly echoes into `$username`.",
+        anatomy: [
+          { text: "<var username=\"\" />\n<input type=\"text\" " },
+          { t: 'bind="$username"', exp: "Links this text box directly to `<var username=\"\" />` — typing updates `$username` automatically." },
+          { text: " placeholder=\"Your name...\" />\n<p>Hello, " },
+          { t: "$username", exp: "Updates on every single keystroke in real time!" },
+          { text: "</p>" }
+        ],
+        wrong: { code: '<var $username="" />', note: "Declare without `$`; reference with `$` everywhere (`bind=\"$username\"`)." },
+        right: { code: '<var username="" />\n<input bind="$username" />', note: "One universal `$` rule across HTML and CSS." },
+        quiz: {
+          q: "What does `bind=\"$guest\"` on an `<input>` do?",
+          opts: ["Locks the input", "Syncs whatever the user types directly into `$guest`", "Submits a form"],
+          ans: 1,
+          fb: "Exact! Two-way binding keeps your `<input>` and `$guest` in sync with zero code."
+        },
+        mode: "web",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <var username="" />\n  <h2>Live Badge Maker</h2>\n  <!-- Add <input type="text" bind="$username" placeholder="Type your name..." /> -->\n  <p id="badge">VIP Guest: $username</p>\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 28px; }\n    input { padding: 10px 14px; border-radius: 8px; border: 1px solid #2a2a32; background: #0a0a0d; color: #fff; width: 240px; }\n    #badge { color: #34e89e; font-size: 18px; margin-top: 16px; }\n  </style>\n</body>\n</html>`,
+        tasks: [
+          { label: "Add <input bind=\"$username\" />", test: s => /<input\b[^>]*\bbind=["']\$?username["']/.test(s), insert: `  <input type="text" bind="$username" placeholder="Type your name..." />\n` }
+        ]
+      },
+      {
+        id: "3.1", mod: "Module 3 · Building Real Things", time: "4 min",
+        title: "Lists (<array>) & Repeating HTML (<each>)",
+        lead: "Never copy-paste 20 identical cards by hand. Store a list in `<array>`, and let `<each>` stamp out one HTML block for every item automatically.",
+        analogy: "Think of `<each>` like a cookie cutter: you give it a list of 3 names (`<array>`) and one card shape, and it stamps out 3 cards automatically.",
+        anatomy: [
+          { t: '<array crew="Veronica, Leon, Bryce" />', exp: "Creates a reactive list named `crew` with 3 items separated by commas." },
+          { text: "\n" },
+          { t: '<each item="member" in="$crew">', exp: "Loops over `$crew`, temporarily calling the current item `$member`." },
+          { text: "\n  <div class=\"card\">" },
+          { t: "$member", exp: "Prints 'Veronica' on the 1st card, 'Leon' on the 2nd, 'Bryce' on the 3rd." },
+          { text: "</div>\n" },
+          { t: "</each>", exp: "Ends the repeating template." }
+        ],
+        wrong: { code: '<each in="$crew"><p>$crew</p></each>', note: "Needs `item=\"member\"` and `$member` inside." },
+        right: { code: '<each item="member" in="$crew"><p>$member</p></each>', note: "Cleanly names each single item in the loop." },
+        quiz: {
+          q: "If `<array crew=\"Veronica, Leon, Bryce\" />` has 3 names, how many `<div>` cards does `<each>` render?",
+          opts: ["1", "3", "0"],
+          ans: 1,
+          fb: "Right — 3 cards! And if you later run `$crew: add(\"Dante\");`, a 4th card appears automatically."
+        },
+        mode: "web",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <!-- 1. Add <array crew="Veronica, Leon, Bryce" /> -->\n\n  <h2>VIP Guest List</h2>\n  <!-- 2. Loop with <each item="member" in="$crew"> -->\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 28px; }\n    .card { background: #0d0d11; border: 1px solid #222; padding: 10px 14px; border-radius: 9px; margin: 8px 0; }\n  </style>\n</body>\n</html>`,
+        tasks: [
+          { label: "Declare <array crew=\"...\" />", test: s => /<array\b[^>]*\bcrew=/.test(s), insert: `  <array crew="Veronica, Leon, Bryce" />\n` },
+          { label: "Render cards with <each>", test: s => /<each\b[^>]*\bin=["']\$?crew["']/.test(s), insert: `  <each item="member" in="$crew">\n    <div class="card">★ $member</div>\n  </each>\n` }
+        ]
+      },
+      {
+        id: "3.2", mod: "Module 3 · Building Real Things", time: "4 min",
+        title: "Reusable <function> & Real HTML Emails",
+        lead: "Wrap reusable actions inside `<function name=\"...\">` and invoke them with `call: name();`. Plus, the exact same `.hny` / `.htmp` language compiles to Gmail & Outlook table HTML emails with zero `<script>` tags!",
+        analogy: "A `<function>` is like saving a favorite recipe by name — instead of writing the steps 5 times, you just say `call: level-up();` whenever you need it.",
+        anatomy: [
+          { t: '<function name="level-up">', exp: "Declares a reusable named block of CSS logic." },
+          { text: "\n  $xp: calc($xp + 100);\n  #status { color: #4ade80; content: \"Leveled up!\"; }\n" },
+          { t: "</function>", exp: "Closes the function definition." },
+          { text: "\n\n<style>\n  #btn:click { " },
+          { t: "call: level-up();", exp: "Runs every step inside `<function name=\"level-up\">`." },
+          { text: " }\n</style>" }
+        ],
+        wrong: { code: "#btn:click { level-up; }", note: "Use `call: level-up();` to run a function in CSS." },
+        right: { code: "#btn:click { call: level-up(); }", note: "Explicit, readable CSS action syntax." },
+        quiz: {
+          q: "What makes HoneyScript (HTML+) unique when compiling to HTML Email (`--email`)?",
+          opts: ["It requires React", "It compiles the exact same `.hny` / `.htmp` into inline-CSS `<table>` HTML with zero `<script>` tags", "Emails can't use `<var>`"],
+          ans: 1,
+          fb: "Boom! You just mastered the full HoneyScript (HTML+) core — finish the final lab to graduate!"
+        },
+        mode: "web",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <var xp="0" />\n  <!-- 1. Add <function name="level-up"> ... </function> -->\n\n  <h2 id="hud">XP: $xp</h2>\n  <p id="status">Tap to train.</p>\n  <button id="train">Train (+100 XP)</button>\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 28px; }\n    #hud { color: #34e89e; }\n    button { background: #fff; color: #000; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 600; cursor: pointer; }\n    #train:click {\n      /* 2. Add call: level-up(); */\n    }\n  </style>\n</body>\n</html>`,
+        tasks: [
+          { label: "Declare <function name=\"level-up\">", test: s => /<(?:function|fn)\b[^>]*\bname=["']level-up["']/.test(s), insert: `  <function name="level-up">\n    $xp: calc($xp + 100);\n    #status { color: #4ade80; content: "Leveled up!"; }\n  </function>\n` },
+          { label: "Invoke with call: level-up();", test: s => /call\s*:\s*level-up\s*\(/.test(s), insert: `      call: level-up();\n` }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE & DOM REFS
+    // =========================================================================
+    const completed = new Set(JSON.parse(localStorage.getItem("hny_school_v2_done") || "[]"));
+    let curIdx = 0;
+    let curView = "learn"; // learn | lab
+    let prevMemJson = "";
+
+    const syllabusEl = document.getElementById("syllabus");
+    const sylListEl = document.getElementById("sylList");
+    const learnView = document.getElementById("learnView");
+    const labView = document.getElementById("labView");
+    const segLearn = document.getElementById("segLearn");
+    const segLab = document.getElementById("segLab");
+    const codeEl = document.getElementById("code");
+    const edHighlight = document.getElementById("edHighlight");
+    const gutterEl = document.getElementById("gutter");
+    const previewFrame = document.getElementById("previewFrame");
+    const memBoxes = document.getElementById("memBoxes");
+    const gradModal = document.getElementById("gradModal");
+
+    // =========================================================================
+    // RENDER SYLLABUS
+    // =========================================================================
+    function renderSyllabus() {
+      sylListEl.innerHTML = "";
+      let lastMod = "";
+      LESSONS.forEach((l, idx) => {
+        if (l.mod !== lastMod) {
+          lastMod = l.mod;
+          const modLessons = LESSONS.filter(x => x.mod === l.mod);
+          const modDone = modLessons.filter(x => completed.has(x.id)).length;
+          const h = document.createElement("div");
+          h.className = "mod-head";
+          h.innerHTML = `<span>${l.mod}</span><span>${modDone}/${modLessons.length}</span>`;
+          sylListEl.appendChild(h);
+        }
+        const done = completed.has(l.id);
+        const b = document.createElement("button");
+        b.className = "les-btn" + (idx === curIdx ? " active" : "");
+        b.innerHTML = `<span class="les-ring ${done ? "done" : ""}">${done ? "✓" : ""}</span><div class="les-meta"><div class="les-name">${l.id} ${l.title}</div><div class="les-time">${l.time} · Lecture + Lab</div></div>`;
+        b.onclick = () => { loadLesson(idx); setView("learn"); };
+        sylListEl.appendChild(b);
+      });
+      const pct = Math.round((completed.size / LESSONS.length) * 100);
+      document.getElementById("progPct").textContent = pct + "%";
+      document.getElementById("progFill").style.width = pct + "%";
+      document.getElementById("progCount").textContent = `${completed.size} of ${LESSONS.length} lessons`;
+    }
+
+    // =========================================================================
+    // RENDER LEARN VIEW (Analogy + Interactive Code Anatomy + Quiz)
+    // =========================================================================
+    function renderLearn(l) {
+      document.getElementById("lKicker").textContent = `${l.mod} · Lesson ${l.id} · ${l.time}`;
+      document.getElementById("lTitle").textContent = l.title;
+      document.getElementById("lLead").textContent = l.lead;
+      document.getElementById("lAnalogy").textContent = l.analogy;
+
+      // Interactive Code Anatomy
+      const codeBox = document.getElementById("lAnatomyCode");
+      const expBox = document.getElementById("lAnatomyExplain");
+      codeBox.innerHTML = "";
+      let firstTokBtn = null;
+      l.anatomy.forEach((part) => {
+        if (part.text !== undefined) {
+          codeBox.appendChild(document.createTextNode(part.text));
+        } else {
+          const sp = document.createElement("span");
+          sp.className = "tok";
+          sp.textContent = part.t;
+          sp.onclick = () => {
+            codeBox.querySelectorAll(".tok").forEach(x => x.classList.remove("active"));
+            sp.classList.add("active");
+            expBox.innerHTML = `<strong>${esc(part.t)}</strong> — ${esc(part.exp)}`;
+          };
+          if (!firstTokBtn) firstTokBtn = sp;
+          codeBox.appendChild(sp);
+        }
+      });
+      if (firstTokBtn) firstTokBtn.click();
+
+      // Wrong vs Right
+      document.getElementById("lWrongCode").textContent = l.wrong.code;
+      document.getElementById("lWrongNote").textContent = l.wrong.note;
+      document.getElementById("lRightCode").textContent = l.right.code;
+      document.getElementById("lRightNote").textContent = l.right.note;
+
+      // Quick Check Quiz
+      document.getElementById("lQuizQ").textContent = l.quiz.q;
+      const optsEl = document.getElementById("lQuizOpts");
+      const fbEl = document.getElementById("lQuizFb");
+      optsEl.innerHTML = "";
+      fbEl.textContent = "";
+      l.quiz.opts.forEach((optText, i) => {
+        const b = document.createElement("button");
+        b.className = "quiz-opt";
+        b.textContent = optText;
+        b.onclick = () => {
+          optsEl.querySelectorAll(".quiz-opt").forEach(x => x.classList.remove("correct", "wrong"));
+          if (i === l.quiz.ans) {
+            b.classList.add("correct");
+            fbEl.style.color = "#4ade80";
+            fbEl.textContent = "✓ " + l.quiz.fb;
+          } else {
+            b.classList.add("wrong");
+            fbEl.style.color = "#f87171";
+            fbEl.textContent = "Not quite — try another answer above!";
+          }
+        };
+        optsEl.appendChild(b);
+      });
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // =========================================================================
+    // SYNTAX HIGHLIGHTER FOR PRACTICE LAB EDITOR
+    // =========================================================================
+    function highlightHny(src) {
+      let html = esc(src);
+      html = html.replace(/(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/)/g, '<span class="hl-com">$1</span>');
+      html = html.replace(/(&lt;\/?(?:var|const|array|object|function|fn|define|each|link|style)\b)/gi, '<span class="hl-hplus">$1</span>');
+      html = html.replace(/(&lt;\/?(?:h[1-6]|p|div|button|input|section|header|footer|html|body|head|title)\b)/gi, '<span class="hl-tag">$1</span>');
+      html = html.replace(/(@(?:if|else|switch|case|default|for|while|after|every)\b|:(?:click|enter|input|load)\b)/g, '<span class="hl-at">$1</span>');
+      html = html.replace(/(&quot;[^&]*?&quot;)/g, '<span class="hl-str">$1</span>');
+      html = html.replace(/(\$[a-zA-Z_][a-zA-Z0-9_.-]*)/g, '<span class="hl-var">$1</span>');
+      return html + "\n";
+    }
+
+    // =========================================================================
+    // LIVE COMPILER WITH POSTMESSAGE MEMORY VISUALIZER
+    // =========================================================================
+    function compileLab(src) {
+      const state = {}, types = {};
+      for (const m of src.matchAll(/<(var|const)\b([^>]*?)\/?>/gi)) {
+        for (const a of m[2].matchAll(/\b([a-zA-Z_][a-zA-Z0-9_-]*)=["']([^"']*)["']/g)) {
+          const v = a[2].trim();
+          if (v === "true" || v === "false") { state[a[1]] = (v === "true"); types[a[1]] = "bool"; }
+          else if (/^-?\d+$/.test(v)) { state[a[1]] = parseInt(v, 10); types[a[1]] = "int"; }
+          else if (/^-?\d+\.\d+$/.test(v)) { state[a[1]] = parseFloat(v); types[a[1]] = "float"; }
+          else { state[a[1]] = a[2]; types[a[1]] = "string"; }
+        }
+      }
+      for (const m of src.matchAll(/<array\b([^>]*?)\/?>/gi)) {
+        for (const a of m[1].matchAll(/\b([a-zA-Z_][a-zA-Z0-9_-]*)=["']([^"']*)["']/g)) {
+          state[a[1]] = a[2].split(",").map(x => x.trim()).filter(Boolean);
+          types[a[1]] = "array";
+        }
+      }
+      renderMemoryBoxes(state, types);
+
+      const styles = [], events = [], fns = [];
+      let body = src.replace(/<(?:function|fn)\b([^>]*)>([\s\S]*?)<\/(?:function|fn)>/gi, (_, attrs, inner) => {
+        const nm = (attrs.match(/\bname=["']([^"']+)["']/) || [])[1];
+        if (nm) fns.push({ name: nm, body: inner });
+        return "";
+      }).replace(/<(style|rules)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, tag, css) => {
+        let rest = css; const re = /([#.\w-]+):(click|enter|submit)\s*\{/g; let m;
+        while ((m = re.exec(rest)) !== null) {
+          const start = m.index; let i = m.index + m[0].length, d = 1;
+          while (i < rest.length && d > 0) { if (rest[i] === "{") d++; else if (rest[i] === "}") d--; i++; }
+          events.push({ sel: m[1], ev: m[2], body: rest.slice(m.index + m[0].length, i - 1) });
+          rest = rest.slice(0, start) + rest.slice(i); re.lastIndex = start;
+        }
+        if (tag.toLowerCase() === "style") styles.push(rest);
+        return "";
+      }).replace(/<test\b[^>]*>[\s\S]*?<\/test>/gi, "").replace(/<!DOCTYPE\s+(?:html\+|honey)>/gi, "").replace(/<\/?(?:html|head|body)\b[^>]*>/gi, "").replace(/<(?:var|const|array)\b[^>]*\/?>/gi, "")
+        .replace(/<\s*(?:script|iframe|object|embed|base)\b[\s\S]*?(?:<\/\s*(?:script|iframe|object|embed)\s*>|\/>)/gi, "")
+        .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+        .replace(/\b(href|src|action)\s*=\s*(["'])\s*(?:javascript|vbscript|data)\s*:[\s\S]*?\2/gi, '$1="#"');
+
+      const escAttr = s => esc(s).replace(/"/g, "&quot;");
+      const escJson = o => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+      const interp = s => String(s).replace(/\\\$/g, "\u0000").replace(/\$([a-zA-Z_][a-zA-Z0-9_-]*)/g, (_, k) => state[k] !== undefined ? state[k] : "$" + k).replace(/\u0000/g, "$");
+      body = body.replace(/<each\b[^>]*\bitem=["']([^"']+)["'][^>]*\bin=["']\$?([^"']+)["'][^>]*>([\s\S]*?)<\/each>/gi, (_, iv, lv, tpl) =>
+        (Array.isArray(state[lv]) ? state[lv] : []).map(v => tpl.replace(new RegExp("\\$" + iv + "\\b", "g"), esc(v))).join("")
+      );
+      body = body.replace(/\bbind=["']\$?([^"']+)["']/g, 'data-hny-bind="$1"');
+      body = body.replace(/(<(?:p|h[1-6]|span|div)\b[^>]*>)([^<]*?\$[a-zA-Z_][^<]*)(<\/(?:p|h[1-6]|span|div)>)/gi,
+        (_, o, t, c) => o.replace(/>$/, ` data-hny-text="${escAttr(t)}">`) + esc(interp(t)) + c
+      );
+      const toJs = b => b.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<\/script/gi, "<\\/script").replace(/\bcalc\(([^)]+)\)/g, "($1)")
+        .replace(/\bcall\s*:\s*([a-zA-Z0-9_-]+)\s*\(\)\s*;/g, (_, fn) => `$F[${escJson(fn)}]();`)
+        .replace(/@if\s*\(/g, "if (").replace(/@else\s*\{/g, "else {")
+        .replace(/([#.][a-zA-Z0-9_-]+)\s*\{([^{}]+)\}/g, (_, sel, inn) => {
+          const ls = inn.split(";").map(d => {
+            const idx = d.indexOf(":"); if (idx === -1) return "";
+            const p = d.slice(0, idx).trim(), v = d.slice(idx + 1).trim();
+            return (p === "content" || p === "display") && /^["']/.test(v) ? `_el.removeAttribute('data-hny-text');_el.textContent=${v};` : `_el.style.setProperty(${escJson(p)},${/^["']/.test(v) ? v : escJson(v)});`;
+          }).join("");
+          return `document.querySelectorAll(${escJson(sel)}).forEach(_el=>{${ls}});`;
+        })
+        .replace(/\$([a-zA-Z_][a-zA-Z0-9_-]*)\s*:\s*([^;]+);/g, (_, k, v) => `$set(${escJson(k)},${v});`)
+        .replace(/\$([a-zA-Z_][a-zA-Z0-9_-]*)/g, (_, k) => `$S[${escJson(k)}]`);
+
+      const fnJs = fns.map(f => `$F[${escJson(f.name)}]=function(){${toJs(f.body)}};`).join("\n");
+      const evJs = events.map(e => `document.querySelectorAll(${escJson(e.sel)}).forEach(el=>el.addEventListener('${e.ev}',()=>{${toJs(e.body)}}));`).join("\n");
+      const safeCss = styles.join("\n").replace(/<\/style/gi, "<\\/style");
+      return `<!DOCTYPE html><html><head><style>${safeCss}</style></head><body>${body}<script>(function(){const $S=${escJson(state)};const $T=${escJson(types)};const $F={};function $sync(){try{parent.postMessage({hnyMem:$S,hnyTypes:$T},'*');}catch(_){}}function $set(k,v){$S[k]=v;$r();$sync();}function $i(s){return String(s).replace(/\\\\\\$/g,'\\u0000').replace(/\\$([a-zA-Z_][a-zA-Z0-9_-]*)/g,(_,k)=>$S[k]!==undefined?$S[k]:'$'+k).replace(/\\u0000/g,'$');}function $r(){document.querySelectorAll('[data-hny-text]').forEach(el=>{el.textContent=$i(el.getAttribute('data-hny-text'));});document.querySelectorAll('[data-hny-bind]').forEach(el=>{const k=el.getAttribute('data-hny-bind');if(document.activeElement!==el)el.value=$S[k]??'';});}document.querySelectorAll('[data-hny-bind]').forEach(el=>el.addEventListener('input',()=>$set(el.getAttribute('data-hny-bind'),el.value)));${fnJs}\n${evJs}\n$r();$sync();})();<\/script></body></html>`;
+    }
+
+    function renderMemoryBoxes(state, types) {
+      const keys = Object.keys(state);
+      const curJson = JSON.stringify(state);
+      const changed = curJson !== prevMemJson;
+      prevMemJson = curJson;
+      if (keys.length === 0) {
+        memBoxes.innerHTML = `<span style="font-size:12px;color:#52525b;">No &lt;var&gt; or &lt;const&gt; declared in this lesson yet.</span>`;
+        return;
+      }
+      memBoxes.innerHTML = "";
+      for (const k of keys) {
+        const box = document.createElement("div");
+        box.className = "mem-box" + (changed ? " pulse" : "");
+        const disp = Array.isArray(state[k]) ? `[${state[k].join(", ")}]` : String(state[k]);
+        box.innerHTML = `<span class="mem-name">$${esc(k)}</span><span class="mem-type">${esc(types[k] || "")}</span><span class="mem-val">${esc(disp)}</span>`;
+        memBoxes.appendChild(box);
+        if (changed) setTimeout(() => box.classList.remove("pulse"), 350);
+      }
+    }
+
+    window.addEventListener("message", (ev) => {
+      if (ev.source !== previewFrame.contentWindow) return;
+      if (ev.data && ev.data.hnyMem && typeof ev.data.hnyMem === "object") {
+        renderMemoryBoxes(ev.data.hnyMem, ev.data.hnyTypes || {});
+      }
+    });
+
+    // =========================================================================
+    // LAB AUTO-GRADER & COACH
+    // =========================================================================
+    function updateLab() {
+      const l = LESSONS[curIdx];
+      const src = codeEl.value;
+      edHighlight.innerHTML = highlightHny(src);
+      const lines = src.split("\n").length;
+      let g = ""; for (let i = 1; i <= lines; i++) g += i + (i < lines ? "\n" : "");
+      gutterEl.textContent = g;
+
+      const stepsEl = document.getElementById("labSteps");
+      stepsEl.innerHTML = "";
+      let passed = 0;
+      l.tasks.forEach((t, idx) => {
+        const ok = t.test(src);
+        if (ok) passed++;
+        const chip = document.createElement("button");
+        chip.className = "step-chip" + (ok ? " done" : "");
+        chip.innerHTML = `<span>${ok ? "✓" : idx + 1}</span><span>${t.label}</span>`;
+        chip.title = "Click to insert this step";
+        chip.onclick = () => {
+          if (ok) return;
+          const pos = codeEl.selectionStart || 0;
+          codeEl.value = codeEl.value.slice(0, pos) + t.insert + codeEl.value.slice(pos);
+          updateLab();
+        };
+        stepsEl.appendChild(chip);
+      });
+
+      const allDone = passed === l.tasks.length;
+      const gradeEl = document.getElementById("labGrade");
+      gradeEl.textContent = allDone ? "✓ Lesson Complete" : `${passed} / ${l.tasks.length} steps complete`;
+      gradeEl.style.color = allDone ? "#4ade80" : "#8a8a93";
+      if (allDone && !completed.has(l.id)) {
+        completed.add(l.id);
+        localStorage.setItem("hny_school_v2_done", JSON.stringify([...completed]));
+        renderSyllabus();
+        if (completed.size === LESSONS.length) {
+          setTimeout(() => gradModal.classList.add("open"), 400);
+        }
+      }
+      previewFrame.srcdoc = compileLab(src);
+      updateLineCoach();
+    }
+
+    function updateLineCoach() {
+      const pos = codeEl.selectionStart || 0;
+      const ln = codeEl.value.slice(0, pos).split("\n").length;
+      document.getElementById("cursorMeta").textContent = `Ln ${ln}`;
+      const line = (codeEl.value.split("\n")[ln - 1] || "").trim();
+      let tip = "Pure HTML + CSS";
+      if (line.startsWith("<var ")) tip = "Creates reactive memory box(es) readable via $name";
+      else if (line.startsWith("<const ")) tip = "Locks constant value(s) that can't be overwritten";
+      else if (line.startsWith("<array ")) tip = "Creates a list you can repeat with <each>";
+      else if (line.startsWith("<function ")) tip = "Defines a reusable CSS-logic function";
+      else if (line.includes(":click")) tip = "Runs whenever the user clicks this button";
+      else if (line.includes("@if")) tip = "Only runs the block when the rule is true";
+      else if (line.includes("content:") || line.includes("display:")) tip = "Updates the text shown inside the element";
+      else if (line.includes("calc(")) tip = "Calculates math and updates the $variable";
+      else if (line.includes("bind=")) tip = "Connects this input box directly to a $variable";
+      document.getElementById("lineCoach").textContent = tip;
+    }
+
+    function setView(v) {
+      curView = v;
+      segLearn.classList.toggle("active", v === "learn");
+      segLab.classList.toggle("active", v === "lab");
+      learnView.style.display = v === "learn" ? "block" : "none";
+      labView.classList.toggle("open", v === "lab");
+      if (v === "lab") updateLab();
+    }
+
+    function loadLesson(idx) {
+      curIdx = Math.max(0, Math.min(LESSONS.length - 1, idx));
+      const l = LESSONS[curIdx];
+      renderLearn(l);
+      document.getElementById("labFile").textContent = `lesson_${l.id.replace(".", "_")}.hny`;
+      codeEl.value = l.starter;
+      renderSyllabus();
+      if (curView === "lab") updateLab();
+    }
+
+    // Wire Controls
+    segLearn.onclick = () => setView("learn");
+    segLab.onclick = () => setView("lab");
+    document.getElementById("btnGoLab").onclick = () => setView("lab");
+    document.getElementById("btnPrevLesson").onclick = () => { loadLesson(curIdx - 1); setView("learn"); };
+    document.getElementById("btnLabReset").onclick = () => { codeEl.value = LESSONS[curIdx].starter; updateLab(); };
+    document.getElementById("btnLabNext").onclick = () => {
+      if (curIdx + 1 >= LESSONS.length) gradModal.classList.add("open");
+      else { loadLesson(curIdx + 1); setView("learn"); }
+    };
+    document.getElementById("btnLabHint").onclick = () => {
+      const next = LESSONS[curIdx].tasks.find(t => !t.test(codeEl.value));
+      if (!next) return;
+      const pos = codeEl.selectionStart || 0;
+      codeEl.value = codeEl.value.slice(0, pos) + next.insert + codeEl.value.slice(pos);
+      updateLab();
+    };
+    document.getElementById("btnToggleSyl").onclick = () => syllabusEl.classList.toggle("hidden");
+    document.getElementById("btnCloseModal").onclick = () => gradModal.classList.remove("open");
+
+    codeEl.addEventListener("input", updateLab);
+    codeEl.addEventListener("keyup", updateLineCoach);
+    codeEl.addEventListener("click", updateLineCoach);
+    codeEl.addEventListener("scroll", () => {
+      edHighlight.scrollTop = codeEl.scrollTop;
+      edHighlight.scrollLeft = codeEl.scrollLeft;
+      gutterEl.scrollTop = codeEl.scrollTop;
+    });
+
+    if (window.innerWidth <= 860) syllabusEl.classList.add("hidden");
+    loadLesson(0);
+    setView("learn");
+  </script>
+</body>
+</html>

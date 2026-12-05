@@ -1,0 +1,109 @@
+<!DOCTYPE html+>
+<html lang="en">
+  <head>
+    <title>Invoice &amp; Receipt Studio — One File, Four Targets</title>
+    <link rel="include" href="./invoice-sheet.htmp" integrity="sha256-Qp3A/XY/2EjDn/4EPnYjS52bckgu2ArK+YfkKzeO8UI=" />
+  </head>
+  <body>
+    <!-- Swap src=":memory:" to src="./invoices.hdb" for atomic crash-safe disk storage -->
+    <db id="invoices" src=":memory:" />
+
+    <const tax-rate="0.08" />
+    <var client="Acme Studio" email="billing@acme.dev" item="HTML+ Architecture Audit" amount="1200" />
+    <var subtotal="1200" tax="96" total="1296" invoice-count="1" db-ready="false" last-id="0" status-msg="Ready to issue invoice." />
+    <array ledger="INV-1001 · Acme Studio — $1296" />
+
+    <route path="/api/invoices" id="invoices-api" />
+
+    <fn name="calc-tax" args="$sub">
+      return: round(calc($sub * $tax-rate));
+    </fn>
+
+    <main class="studio-shell">
+      <p class="kicker">SHOWCASE 01 · ONE SOURCE · WEB APP + ACID DB + GMAIL EMAIL + JSON API</p>
+      <h1>Invoice &amp; Receipt Studio</h1>
+      <p id="studio-status">$status-msg</p>
+
+      <form id="invoice-form" class="panel">
+        <input id="client-in" name="client" type="text" bind="$client" required="true" minlength="2" placeholder="Client name..." />
+        <input id="email-in" name="email" type="email" bind="$email" required="true" placeholder="billing@client.com" />
+        <input id="item-in" name="item" type="text" bind="$item" required="true" minlength="3" placeholder="Line item description..." />
+        <input id="amt-in" name="amount" type="number" bind="$amount" required="true" min="10" max="100000" placeholder="Subtotal ($)" />
+        <button id="issue-btn" type="submit">Issue Invoice + Save to &lt;db&gt;</button>
+      </form>
+
+      <invoice-sheet number="INV-1001" client="$client" email="$email" subtotal="$subtotal" tax="$tax" total="$total" status="ISSUED">
+        <p class="note">Compiled from the exact same hash-pinned &lt;define&gt; used for Gmail/Outlook email export.</p>
+      </invoice-sheet>
+
+      <section class="panel">
+        <h2>Issued Ledger ($invoice-count)</h2>
+        <each item="inv" in="$ledger">
+          <div class="ledger-row">✓ $inv</div>
+        </each>
+      </section>
+    </main>
+
+    <style>
+      body { margin: 0; padding: 28px; background: #020504; color: #f4f7f5; font-family: Inter, system-ui, sans-serif; }
+      .studio-shell { max-width: 780px; margin: 0 auto; }
+      .kicker { font-family: monospace; font-size: 11px; letter-spacing: 0.16em; color: #34e89e; }
+      .panel, .invoice-card { margin: 16px 0; padding: 20px; background: #08100c; border: 1px solid rgba(52, 232, 158, 0.25); }
+      .eyebrow { font-family: monospace; font-size: 11px; letter-spacing: 0.16em; color: #34e89e; margin: 0 0 6px; }
+      .grand { font-size: 20px; font-weight: 700; color: #68f7b8; }
+      input { display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; margin-bottom: 10px; background: #030705; border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; }
+      button { padding: 10px 16px; border: 1px solid #34e89e; background: rgba(52, 232, 158, 0.16); color: #fff; cursor: pointer; font-weight: 600; }
+      .ledger-row { padding: 8px 10px; margin-bottom: 6px; background: #030705; font-family: monospace; font-size: 13px; }
+      #studio-status { font-family: monospace; color: #68f7b8; font-size: 13px; }
+    </style>
+
+    <rules>
+      body:load {
+        $db-ready: db-create($invoices, "invoices", "client, email, item, subtotal, tax, total");
+        $last-id: db-insert($invoices, "invoices", "Acme Studio", "billing@acme.dev", "HTML+ Architecture Audit", 1200, 96, 1296);
+        $invoice-count: db-count($invoices, "invoices");
+      }
+
+      #invoice-form:submit {
+        @if (valid-form("#invoice-form")) {
+          $subtotal: $amount;
+          $tax: call(calc-tax, $subtotal);
+          $total: calc($subtotal + $tax);
+          $last-id: db-insert($invoices, "invoices", trim($client), lower(trim($email)), trim($item), $subtotal, $tax, $total);
+          $invoice-count: db-count($invoices, "invoices");
+          $ledger: add(concat("INV-100", $last-id, " · ", trim($client), " — $", $total));
+          $status-msg: concat("Issued INV-100", $last-id, " for ", trim($client), " (Total: $", $total, ")");
+        } @else {
+          $status-msg: form-error("#invoice-form");
+        }
+      }
+
+      #invoices-api:request {
+        reply-json: { count: $invoice-count, last_client: $client, subtotal: $subtotal, tax: $tax, total: $total };
+      }
+    </rules>
+
+    <test name="rejects invalid client email before inserting">
+      set: $client = "Nova Labs";
+      set: $email = "invalid-email";
+      set: $item = "Consulting";
+      set: $amount = 500;
+      trigger: #invoice-form:submit;
+      assert-invalid: "#invoice-form";
+      assert: $invoice-count == 1;
+    </test>
+
+    <test name="calculates 8% tax, persists invoice to <db>, and updates status">
+      set: $client = "Nova Labs";
+      set: $email = "finance@novalabs.io";
+      set: $item = "Zero-JS Migration";
+      set: $amount = 2000;
+      trigger: #invoice-form:submit;
+      assert-valid: "#invoice-form";
+      assert: $tax == 160;
+      assert: $total == 2160;
+      assert: $invoice-count == 2;
+      assert-contains: #studio-status "Issued INV-1002 for Nova Labs (Total: $2160)";
+    </test>
+  </body>
+</html>

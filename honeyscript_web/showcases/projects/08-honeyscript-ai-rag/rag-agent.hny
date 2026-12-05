@@ -1,0 +1,65 @@
+<!DOCTYPE honey>
+<html lang="en">
+<head>
+  <title>HoneyScript AI/ML — Tensors, Local Vector RAG &amp; Agent Eval</title>
+</head>
+<body>
+  <!-- HoneyScript (.hny): First-Class Superset Language of HTML+ for AI/ML Systems -->
+  <db id="kb" src=":memory:" />
+  <model id="llm" provider="local" name="honey-nano-v1" max-tokens="1024" />
+  <tool name="rag-lookup" fn="search-kb" desc="Zero-dependency local cosine-similarity RAG" />
+  <agent id="analyst" model="$llm" tools="rag-lookup" max-turns="4" system="Answer concisely from local knowledge." />
+
+  <tensor id="x" shape="1,2" values="1.0, 2.0" />
+  <tensor id="w" shape="2,2" values="0.5, -0.5, 1.0, 0.25" />
+  <tensor id="target" shape="1,2" values="2.5, 0.0" />
+  <tensor id="pred" shape="1,2" />
+  <tensor id="probs" shape="1,2" />
+
+  <array rag-hits="" />
+  <var doc-id="0" top-class="0" prob-sum="0.0" loss="0.0" sim-match="0.0" sim-unrelated="0.0" agent-reply="" />
+
+  <fn name="search-kb" args="$query">
+    $rag-hits: db-vec-search($kb, "docs", $query, 1);
+    return: concat("matched=", len($rag-hits));
+  </fn>
+
+  <main class="ml-shell">
+    <p class="kicker">HONEYSCRIPT (.HNY) · AI &amp; MACHINE LEARNING SYSTEMS</p>
+    <h1>Zero-Dependency Tensors, Vector RAG &amp; Agents</h1>
+    <p id="ml-hud">Top Class: $top-class · Softmax Sum: $prob-sum · MSE Loss: $loss</p>
+    <p id="rag-hud">Agent Output: $agent-reply</p>
+  </main>
+
+  <style>
+    body { margin: 0; padding: 28px; background: #020504; color: #f4f7f5; font-family: Inter, system-ui, sans-serif; }
+    .ml-shell { max-width: 780px; margin: 0 auto; }
+    .kicker { font-family: monospace; font-size: 11px; letter-spacing: 0.16em; color: #34e89e; }
+    #ml-hud, #rag-hud { padding: 12px 14px; background: #08100c; border: 1px solid rgba(52, 232, 158, 0.25); font-family: monospace; color: #68f7b8; }
+  </style>
+
+  <rules>
+    body:load {
+      $pred: matmul($x, $w);
+      $probs: softmax($pred);
+      $top-class: argmax($probs);
+      $prob-sum: sum($probs);
+      $loss: mse-loss($pred, $target);
+      $doc-id: db-vec-insert($kb, "docs", "WGSL Shaders", "Hardware WebGPU fragment shaders and PBR lighting");
+      $doc-id: db-vec-insert($kb, "docs", "HTML Emails", "Zero-JS inline table email compilation for Gmail");
+      $sim-match: cosine-sim(embed("WebGPU WGSL fragment shader"), embed("Hardware WebGPU fragment shaders lighting"));
+      $sim-unrelated: cosine-sim(embed("WebGPU WGSL fragment shader"), embed("strawberry pancake breakfast recipe"));
+      $agent-reply: agent-run($analyst, "WGSL shaders");
+    }
+  </rules>
+
+  <eval name="verifies tensor forward pass, softmax, MSE loss, vector RAG, and agent tool call">
+    assert: $top-class == 0;
+    assert-close: $prob-sum 1.0 0.0001;
+    assert-close: $loss 0.0 0.0001;
+    assert-gt: $sim-match $sim-unrelated;
+    assert-gt: $sim-match 0.35;
+    assert: contains($agent-reply, "rag-lookup=>matched=1");
+  </eval>
+</body>
+</html>

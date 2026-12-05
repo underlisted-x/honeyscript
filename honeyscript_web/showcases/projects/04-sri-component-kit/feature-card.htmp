@@ -1,0 +1,9 @@
+<!-- Hash-Pinned Reusable Feature Card Component -->
+<define tag="feature-card" badge="01" title="Feature" desc="Description">
+  <article class="kit-card">
+    <span class="card-badge">$badge</span>
+    <h3>$title</h3>
+    <p>$desc</p>
+    <slot />
+  </article>
+</define>

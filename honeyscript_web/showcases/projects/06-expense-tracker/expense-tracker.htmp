@@ -1,0 +1,106 @@
+<!DOCTYPE html+>
+<html lang="en">
+  <head>
+    <title>HoneyLedger — Local-First Expense &amp; Budget Tracker</title>
+  </head>
+  <body>
+    <!-- Swap src=":memory:" to src="./ledger.hdb" for private local disk persistence -->
+    <db id="ledger" src=":memory:" />
+    <file id="csv-out" path="./expenses-export.csv" />
+
+    <const monthly-budget="2500" />
+    <var label="" category="Infra" amount="0" total-spent="620" remaining="1880" used-pct="25" />
+    <var infra-total="420" tools-total="200" entry-count="2" db-ready="false" last-id="0" msg="100% local. Zero cloud." />
+    <array entries="VPS Hosting (Infra) — $420, Design Tools (Tools) — $200" />
+
+    <fn name="budget-pct" args="$spent, $cap">
+      return: clamp(round(calc(($spent * 100) / $cap)), 0, 100);
+    </fn>
+
+    <main class="ledger-shell">
+      <p class="kicker">SHOWCASE 06 · LOCAL-FIRST PRIVATE EXPENSE TRACKER</p>
+      <h1>HoneyLedger</h1>
+      <p id="summary">Spent: \$$total-spent / \$$monthly-budget ($used-pct%) · Remaining: \$$remaining</p>
+
+      <div class="bar-track">
+        <div id="budget-bar" class="bar-fill">Used: $used-pct%</div>
+      </div>
+
+      <form id="expense-form" class="card">
+        <input id="lbl-in" name="label" type="text" bind="$label" required="true" minlength="2" placeholder="Expense name..." />
+        <input id="cat-in" name="category" type="text" bind="$category" required="true" placeholder="Infra / Tools / Travel" />
+        <input id="amt-in" name="amount" type="number" bind="$amount" required="true" min="1" max="50000" placeholder="Amount ($)" />
+        <button id="add-exp-btn" type="submit">Log Expense</button>
+      </form>
+
+      <p id="ledger-msg">$msg</p>
+
+      <section class="card">
+        <h2>Recent Entries ($entry-count)</h2>
+        <each item="row" in="$entries">
+          <div class="exp-row">• $row</div>
+        </each>
+      </section>
+    </main>
+
+    <style>
+      body { margin: 0; padding: 28px; background: #020504; color: #f4f7f5; font-family: Inter, system-ui, sans-serif; }
+      .ledger-shell { max-width: 720px; margin: 0 auto; }
+      .kicker { font-family: monospace; font-size: 11px; letter-spacing: 0.16em; color: #34e89e; }
+      .bar-track { height: 28px; background: #08100c; border: 1px solid rgba(52, 232, 158, 0.28); margin: 14px 0; overflow: hidden; }
+      .bar-fill { height: 100%; background: rgba(52, 232, 158, 0.3); color: #68f7b8; font-family: monospace; font-size: 12px; line-height: 28px; padding-left: 10px; }
+      .card { margin: 16px 0; padding: 18px; background: #08100c; border: 1px solid rgba(52, 232, 158, 0.22); }
+      input { display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; margin-bottom: 10px; background: #030705; border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; }
+      button { padding: 10px 16px; border: 1px solid #34e89e; background: rgba(52, 232, 158, 0.16); color: #fff; cursor: pointer; font-weight: 600; }
+      .exp-row { padding: 8px 10px; margin-bottom: 6px; background: #030705; font-family: monospace; font-size: 13px; }
+      #ledger-msg { font-family: monospace; color: #68f7b8; font-size: 13px; }
+    </style>
+
+    <rules>
+      body:load {
+        $db-ready: db-create($ledger, "expenses", "label, category, amount");
+        $last-id: db-insert($ledger, "expenses", "VPS Hosting", "Infra", 420);
+        $last-id: db-insert($ledger, "expenses", "Design Tools", "Tools", 200);
+        $entry-count: db-count($ledger, "expenses");
+        $used-pct: call(budget-pct, $total-spent, $monthly-budget);
+      }
+
+      #expense-form:submit {
+        @if (valid-form("#expense-form")) {
+          $last-id: db-insert($ledger, "expenses", trim($label), trim($category), $amount);
+          $total-spent: calc($total-spent + $amount);
+          $remaining: calc($monthly-budget - $total-spent);
+          $used-pct: call(budget-pct, $total-spent, $monthly-budget);
+          $entry-count: db-count($ledger, "expenses");
+          $entries: add(concat(trim($label), " (", trim($category), ") — $", $amount));
+          $msg: concat("Recorded #", $last-id, " — ", $used-pct, "% of monthly budget used.");
+          $label: "";
+          $amount: 0;
+        } @else {
+          $msg: form-error("#expense-form");
+        }
+      }
+    </rules>
+
+    <test name="blocks zero or negative amounts via HTML5 min validation">
+      set: $label = "Coffee";
+      set: $category = "Travel";
+      set: $amount = 0;
+      trigger: #expense-form:submit;
+      assert-invalid: "#expense-form";
+      assert: $total-spent == 620;
+    </test>
+
+    <test name="logs expense and computes clamped budget percentage">
+      set: $label = "GPU Cloud";
+      set: $category = "Infra";
+      set: $amount = 380;
+      assert-valid: "#expense-form";
+      trigger: #expense-form:submit;
+      assert: $total-spent == 1000;
+      assert: $remaining == 1500;
+      assert: $used-pct == 40;
+      assert: $entry-count == 3;
+    </test>
+  </body>
+</html>

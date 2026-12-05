@@ -1,0 +1,251 @@
+{
+  "name": "honeyscript",
+  "displayName": "HTML+ & HoneyScript (Underlisted X)",
+  "description": "Don't break the internet or workflows. Extend it. — 100% Open-Source (MIT) HTML+ (.htmp) & HoneyScript (.hny) v2.5.0 extension powered by native Rust `honey lsp` (diagnostics, Teacher IntelliSense, Quick-Fixes, cross-file Definition/References/Rename, formatting) with full highlighting for v2.5 concurrency (@spawn, <channel>, <supervisor>), RFC 6455 WebSockets/SSE, union/generic <type>, <import>/<import-wasm>, Redis/PostgreSQL, JSON/JWT/Regex, AI/ML, and GPU <compute>.",
+  "version": "2.3.0",
+  "license": "MIT",
+  "publisher": "underlistedx",
+  "homepage": "https://underlisted-x.com/honeyscript/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Underlisted-X/honeyscript.git"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Snippets",
+    "Linters"
+  ],
+  "keywords": [
+    "honeyscript",
+    "html+",
+    "htmlplus",
+    "hny",
+    "htmp",
+    "html",
+    "css",
+    "underlisted-x"
+  ],
+  "activationEvents": [
+    "onLanguage:honeyscript",
+    "onCommand:honeyscript.runFile",
+    "onCommand:honeyscript.checkFile",
+    "onCommand:honeyscript.formatFile",
+    "onCommand:honeyscript.testFile",
+    "onCommand:honeyscript.evalFile",
+    "onCommand:honeyscript.hashFile",
+    "onCommand:honeyscript.buildWeb",
+    "onCommand:honeyscript.buildZeroJs",
+    "onCommand:honeyscript.buildEmail",
+    "onCommand:honeyscript.buildExe",
+    "onCommand:honeyscript.buildNative",
+    "onCommand:honeyscript.serveApp",
+    "onCommand:honeyscript.serveWatch",
+    "onCommand:honeyscript.restartLsp"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "honeyscript",
+        "aliases": [
+          "HoneyScript",
+          "HTML+",
+          "honeyscript",
+          "html+"
+        ],
+        "extensions": [
+          ".hny",
+          ".htmp",
+          ".honey"
+        ],
+        "firstLine": "^<!DOCTYPE\\s+(?:html\\+|honey)>",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "honeyscript",
+        "scopeName": "source.honeyscript",
+        "path": "./syntaxes/honeyscript.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "honeyscript",
+        "path": "./snippets/honeyscript.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "honeyscript.runFile",
+        "title": "HoneyScript: Run File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "honeyscript.checkFile",
+        "title": "HoneyScript: Check File (Diagnostics)",
+        "icon": "$(check)"
+      },
+      {
+        "command": "honeyscript.formatFile",
+        "title": "HoneyScript: Format Document (honey fmt)",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "honeyscript.testFile",
+        "title": "HTML+ / HoneyScript: Run <test> Suite (honey test)",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "honeyscript.evalFile",
+        "title": "HoneyScript: Run AI/ML & GPU <eval> Suite (honey eval)",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "honeyscript.hashFile",
+        "title": "HoneyScript: Copy SRI Integrity Hash (honey hash)",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "honeyscript.buildWeb",
+        "title": "HoneyScript: Build Web App (--web)",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "honeyscript.buildZeroJs",
+        "title": "HoneyScript: Build Zero-JS Static Site (--web --zero-js)",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "honeyscript.buildEmail",
+        "title": "HoneyScript: Build HTML Email (--email)",
+        "icon": "$(mail)"
+      },
+      {
+        "command": "honeyscript.buildExe",
+        "title": "HoneyScript: Build Standalone Executable (--exe)",
+        "icon": "$(package)"
+      },
+      {
+        "command": "honeyscript.buildNative",
+        "title": "HoneyScript: Build Native Binary (--native)",
+        "icon": "$(chip)"
+      },
+      {
+        "command": "honeyscript.serveApp",
+        "title": "HoneyScript: Start Zero-JS Server (honey serve)",
+        "icon": "$(radio-tower)"
+      },
+      {
+        "command": "honeyscript.serveWatch",
+        "title": "HoneyScript: Start Dev Server with Hot Reload (honey serve --watch)",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "honeyscript.restartLsp",
+        "title": "HoneyScript: Restart Language Server (honey lsp)",
+        "icon": "$(debug-restart)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.serveWatch",
+          "group": "navigation@1"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.testFile",
+          "group": "navigation@2"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.formatFile",
+          "group": "honeyscript@1"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.buildZeroJs",
+          "group": "honeyscript@2"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.buildEmail",
+          "group": "honeyscript@3"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.buildWeb",
+          "group": "honeyscript@4"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.buildExe",
+          "group": "honeyscript@5"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.hashFile",
+          "group": "honeyscript@6"
+        }
+      ],
+      "editor/context": [
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.serveWatch",
+          "group": "honeyscript@1"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.testFile",
+          "group": "honeyscript@2"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.formatFile",
+          "group": "honeyscript@3"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.buildEmail",
+          "group": "honeyscript@4"
+        },
+        {
+          "when": "resourceLangId == honeyscript",
+          "command": "honeyscript.hashFile",
+          "group": "honeyscript@5"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "HoneyScript (HTML+)",
+      "properties": {
+        "honeyscript.cliPath": {
+          "type": "string",
+          "default": "honey",
+          "description": "Path to the honey CLI binary (defaults to `honey` on PATH, `%LOCALAPPDATA%/HoneyScript/bin/honey.exe`, or `~/.honey/bin/honey`)."
+        },
+        "honeyscript.useLsp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use the native Rust `honey lsp` Language Server over stdio for live diagnostics, Teacher IntelliSense, hover docs, auto-fix code actions, and formatting."
+        },
+        "honeyscript.checkOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically run `honey check` diagnostics whenever a .hny, .htmp, or .honey file is saved."
+        },
+        "honeyscript.servePort": {
+          "type": "number",
+          "default": 8080,
+          "description": "Default port for `HoneyScript: Start Live Server`."
+        }
+      }
+    }
+  }
+}

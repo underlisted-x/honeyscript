@@ -1,0 +1,321 @@
+name: Release HTML+ & HoneyScript + Visual Honey Desktop IDE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (without leading v)"
+        required: true
+        default: "2.5.0"
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Rust Release Test Suite (38 tests + LSP + SCRAM-SHA-256)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run honeyscript_core release tests
+        working-directory: honeyscript_core
+        run: cargo test --release
+
+  build-windows:
+    name: Build Windows x64 (CLI + Visual Honey IDE + Setup)
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = if ("${{ inputs.version }}" -ne "") { "${{ inputs.version }}" } else { "${{ github.ref_name }}".TrimStart("v") }
+          if (-not $v) { $v = "2.3.0" }
+          echo "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build honey.exe & visual-honey.exe
+        working-directory: honeyscript_core
+        run: cargo build --release --bin honey --bin visual-honey
+
+      - name: Stage Windows binaries into downloads dir
+        shell: pwsh
+        run: |
+          $v = "${{ steps.ver.outputs.version }}"
+          New-Item -ItemType Directory -Force -Path honeyscript_web/downloads | Out-Null
+          Copy-Item honeyscript_core/target/release/honey.exe honeyscript_web/downloads/honey-windows-x64.exe -Force
+          Copy-Item honeyscript_core/target/release/visual-honey.exe "honeyscript_web/downloads/VisualHoney-$v-windows-x64.exe" -Force
+          Copy-Item honeyscript_core/target/release/visual-honey.exe honeyscript_web/downloads/VisualHoney-2.3.0-windows-x64.exe -Force
+
+      - name: Package VS Code Extension (.vsix)
+        shell: pwsh
+        run: |
+          python -c "
+          import json, os, shutil, zipfile
+          from xml.sax.saxutils import escape
+          root = 'vscode-honeyscript'
+          pkg = json.load(open(os.path.join(root, 'package.json'), encoding='utf-8'))
+          ct = '<?xml version=\"1.0\" encoding=\"utf-8\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\".json\" ContentType=\"application/json\"/><Default Extension=\".js\" ContentType=\"application/javascript\"/><Default Extension=\".md\" ContentType=\"text/markdown\"/><Default Extension=\".vsixmanifest\" ContentType=\"text/xml\"/></Types>'
+          mf = f'<?xml version=\"1.0\" encoding=\"utf-8\"?><PackageManifest Version=\"2.0.0\" xmlns=\"http://schemas.microsoft.com/developer/vsx-schema/2011\"><Metadata><Identity Language=\"en-US\" Id=\"{escape(pkg[\"name\"])}\" Version=\"{escape(pkg[\"version\"])}\" Publisher=\"{escape(pkg[\"publisher\"])}\"/><DisplayName>{escape(pkg[\"displayName\"])}</DisplayName><Description xml:space=\"preserve\">{escape(pkg[\"description\"])}</Description></Metadata><Installation><InstallationTarget Id=\"Microsoft.VisualStudio.Code\"/></Installation><Dependencies/><Assets><Asset Type=\"Microsoft.VisualStudio.Code.Manifest\" Path=\"extension/package.json\" Addressable=\"true\"/></Assets></PackageManifest>'
+          out = f'honeyscript_web/downloads/honeyscript-{pkg[\"version\"]}.vsix'
+          with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+              z.writestr('extension.vsixmanifest', mf.encode())
+              z.writestr('[Content_Types].xml', ct.encode())
+              for rel in ['extension.js','language-configuration.json','package.json','README.md','snippets/honeyscript.json','syntaxes/honeyscript.tmLanguage.json']:
+                  z.write(os.path.join(root, rel), 'extension/' + rel)
+          v = '${{ steps.ver.outputs.version }}'
+          v_out = f'honeyscript_web/downloads/honeyscript-{v}.vsix'
+          if os.path.abspath(out) != os.path.abspath(v_out):
+              shutil.copy2(out, v_out)
+          print('Built', out, 'and', v_out)
+          "
+
+      - name: Build Windows Workload Installer (HoneyScript-Setup.exe)
+        working-directory: honey_installer
+        run: cargo build --release
+
+      - name: Collect Windows release artifacts
+        shell: pwsh
+        run: |
+          $v = "${{ steps.ver.outputs.version }}"
+          New-Item -ItemType Directory -Force -Path dist-win | Out-Null
+          Copy-Item honeyscript_web/downloads/honey-windows-x64.exe dist-win/ -Force
+          Copy-Item "honeyscript_web/downloads/VisualHoney-$v-windows-x64.exe" dist-win/ -Force
+          Copy-Item "honeyscript_web/downloads/honeyscript-$v.vsix" dist-win/ -Force
+          Copy-Item honey_installer/target/release/HoneyScript-Setup.exe "dist-win/HoneyScript-Setup-$v-x64.exe" -Force
+
+      # -----------------------------------------------------------------------
+      # OPTIONAL: Windows Authenticode Code-Signing (eliminates SmartScreen warning)
+      # Add repository secrets:
+      #   WINDOWS_SIGN_CERT_PFX_B64  (base64-encoded .pfx EV/OV Authenticode cert)
+      #   WINDOWS_SIGN_CERT_PASSWORD (certificate password)
+      # -----------------------------------------------------------------------
+      # - name: Sign Windows Executables (Authenticode)
+      #   if: env.WINDOWS_SIGN_CERT_PFX_B64 != ''
+      #   shell: pwsh
+      #   env:
+      #     WINDOWS_SIGN_CERT_PFX_B64: ${{ secrets.WINDOWS_SIGN_CERT_PFX_B64 }}
+      #     WINDOWS_SIGN_CERT_PASSWORD: ${{ secrets.WINDOWS_SIGN_CERT_PASSWORD }}
+      #   run: |
+      #     [IO.File]::WriteAllBytes("cert.pfx", [Convert]::FromBase64String($env:WINDOWS_SIGN_CERT_PFX_B64))
+      #     $signtool = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1).FullName
+      #     Get-ChildItem dist-win\*.exe | ForEach-Object {
+      #       & $signtool sign /fd SHA256 /f cert.pfx /p $env:WINDOWS_SIGN_CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 $_.FullName
+      #     }
+      #     Remove-Item cert.pfx -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artifacts-windows
+          path: dist-win/*
+
+  build-linux:
+    name: Build Linux x64 Static musl + .deb Packages
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+      - name: Install musl-tools & dpkg-deb
+        run: sudo apt-get update && sudo apt-get install -y musl-tools dpkg
+
+      - name: Resolve version
+        id: ver
+        run: |
+          V="${{ inputs.version }}"
+          [ -z "$V" ] && V="${GITHUB_REF_NAME#v}"
+          [ -z "$V" ] && V="2.3.0"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Build static Linux musl binaries
+        working-directory: honeyscript_core
+        run: cargo build --release --target x86_64-unknown-linux-musl --bin honey --bin visual-honey
+
+      - name: Package Linux static binaries & .deb installers
+        run: |
+          V="${{ steps.ver.outputs.version }}"
+          mkdir -p dist-linux
+          cp honeyscript_core/target/x86_64-unknown-linux-musl/release/honey dist-linux/honey-linux-x64
+          cp honeyscript_core/target/x86_64-unknown-linux-musl/release/visual-honey "dist-linux/VisualHoney-${V}-linux-x64"
+          chmod 755 dist-linux/honey-linux-x64 "dist-linux/VisualHoney-${V}-linux-x64"
+
+          # Build visual-honey .deb
+          mkdir -p pkg-vh/DEBIAN pkg-vh/usr/local/bin pkg-vh/usr/share/applications pkg-vh/usr/share/pixmaps
+          cp "dist-linux/VisualHoney-${V}-linux-x64" pkg-vh/usr/local/bin/visual-honey
+          cp honeyscript_web/honey-icon.png pkg-vh/usr/share/pixmaps/visual-honey.png
+          cat > pkg-vh/usr/share/applications/visual-honey.desktop <<EOF
+          [Desktop Entry]
+          Version=1.0
+          Type=Application
+          Name=Visual Honey
+          GenericName=HTML+ & HoneyScript IDE
+          Exec=/usr/local/bin/visual-honey
+          Icon=/usr/share/pixmaps/visual-honey.png
+          Terminal=false
+          Categories=Development;IDE;WebDevelopment;
+          EOF
+          cat > pkg-vh/DEBIAN/control <<EOF
+          Package: visual-honey
+          Version: ${V}
+          Section: devel
+          Priority: optional
+          Architecture: amd64
+          Maintainer: Underlisted X <support@underlisted-x.com>
+          Homepage: https://underlisted-x.com/honeyscript/studio/
+          Description: Visual Honey Desktop IDE for HTML+ & HoneyScript
+          EOF
+          dpkg-deb --build pkg-vh "dist-linux/visual-honey_${V}_amd64.deb"
+
+          # Build honeyscript CLI .deb
+          mkdir -p pkg-cli/DEBIAN pkg-cli/usr/local/bin
+          cp dist-linux/honey-linux-x64 pkg-cli/usr/local/bin/honey
+          cat > pkg-cli/DEBIAN/control <<EOF
+          Package: honeyscript
+          Version: ${V}
+          Section: devel
+          Priority: optional
+          Architecture: amd64
+          Maintainer: Underlisted X <support@underlisted-x.com>
+          Homepage: https://underlisted-x.com/honeyscript/
+          Description: HTML+ (.htmp) & HoneyScript (.hny) Compiler, Runtime & LSP Server
+          EOF
+          dpkg-deb --build pkg-cli "dist-linux/honeyscript_${V}_amd64.deb"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artifacts-linux
+          path: dist-linux/*
+
+  build-macos:
+    name: Build Native macOS (${{ matrix.arch }}) .dmg + CLI
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-14
+            arch: arm64
+            target: aarch64-apple-darwin
+          - runner: macos-13
+            arch: x64
+            target: x86_64-apple-darwin
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Resolve version
+        id: ver
+        run: |
+          V="${{ inputs.version }}"
+          [ -z "$V" ] && V="${GITHUB_REF_NAME#v}"
+          [ -z "$V" ] && V="2.3.0"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Build native macOS honey & visual-honey binaries
+        working-directory: honeyscript_core
+        run: cargo build --release --target ${{ matrix.target }} --bin honey --bin visual-honey
+
+      - name: Assemble VisualHoney.app & native .dmg
+        run: |
+          V="${{ steps.ver.outputs.version }}"
+          ARCH="${{ matrix.arch }}"
+          BIN_DIR="honeyscript_core/target/${{ matrix.target }}/release"
+          mkdir -p dist-mac dmg_stage/VisualHoney.app/Contents/MacOS dmg_stage/VisualHoney.app/Contents/Resources
+
+          cp "$BIN_DIR/visual-honey" dmg_stage/VisualHoney.app/Contents/MacOS/VisualHoney
+          chmod 755 dmg_stage/VisualHoney.app/Contents/MacOS/VisualHoney
+          cp honeyscript_web/honey-icon.png dmg_stage/VisualHoney.app/Contents/Resources/honey-icon.png
+
+          cat > dmg_stage/VisualHoney.app/Contents/Info.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleDisplayName</key><string>Visual Honey</string>
+            <key>CFBundleExecutable</key><string>VisualHoney</string>
+            <key>CFBundleIconFile</key><string>honey-icon.png</string>
+            <key>CFBundleIdentifier</key><string>com.underlistedx.visualhoney</string>
+            <key>CFBundleName</key><string>Visual Honey</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>${V}</string>
+            <key>CFBundleVersion</key><string>${V}</string>
+            <key>LSMinimumSystemVersion</key><string>11.0</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+
+          ln -s /Applications dmg_stage/Applications
+          hdiutil create -volname "Visual Honey ${V}" -srcfolder dmg_stage -ov -format UDZO "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg"
+          cp "$BIN_DIR/honey" "dist-mac/honey-macos-${ARCH}"
+          chmod 755 "dist-mac/honey-macos-${ARCH}"
+
+      # -----------------------------------------------------------------------
+      # OPTIONAL: Apple Developer ID Signing & Notarization (eliminates Gatekeeper warning)
+      # Add repository secrets:
+      #   APPLE_CERT_P12_B64, APPLE_CERT_PASSWORD, APPLE_SIGN_IDENTITY,
+      #   APPLE_ID, APPLE_APP_PASSWORD, APPLE_TEAM_ID
+      # -----------------------------------------------------------------------
+      # - name: Sign & Notarize VisualHoney.app and .dmg
+      #   if: env.APPLE_CERT_P12_B64 != ''
+      #   env:
+      #     APPLE_CERT_P12_B64: ${{ secrets.APPLE_CERT_P12_B64 }}
+      #     APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
+      #     APPLE_SIGN_IDENTITY: ${{ secrets.APPLE_SIGN_IDENTITY }}
+      #     APPLE_ID: ${{ secrets.APPLE_ID }}
+      #     APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+      #     APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      #   run: |
+      #     V="${{ steps.ver.outputs.version }}"
+      #     ARCH="${{ matrix.arch }}"
+      #     echo "$APPLE_CERT_P12_B64" | base64 --decode > cert.p12
+      #     security create-keychain -p ci build.keychain
+      #     security default-keychain -s build.keychain
+      #     security unlock-keychain -p ci build.keychain
+      #     security import cert.p12 -k build.keychain -P "$APPLE_CERT_PASSWORD" -T /usr/bin/codesign
+      #     security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k ci build.keychain
+      #     codesign --deep --force --verify --verbose --options runtime --sign "$APPLE_SIGN_IDENTITY" dmg_stage/VisualHoney.app
+      #     hdiutil create -volname "Visual Honey ${V}" -srcfolder dmg_stage -ov -format UDZO "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg"
+      #     codesign --force --verify --sign "$APPLE_SIGN_IDENTITY" "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg"
+      #     xcrun notarytool submit "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
+      #     xcrun stapler staple "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artifacts-macos-${{ matrix.arch }}
+          path: dist-mac/*
+
+  publish-release:
+    name: Generate SHA256SUMS & Publish GitHub Release
+    needs: [build-windows, build-linux, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Compute SHA256SUMS.txt
+        working-directory: release-assets
+        run: |
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true

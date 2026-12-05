@@ -1,0 +1,19 @@
+[package]
+name = "honey_installer"
+version = "2.5.0"
+edition = "2021"
+license = "MIT"
+authors = ["Underlisted X <hello@underlisted-x.com>"]
+homepage = "https://underlisted-x.com/honeyscript/"
+repository = "https://github.com/Underlisted-X/honeyscript"
+description = "One-Click Native Windows GUI Setup Wizard for HTML+ (.htmp) & HoneyScript (.hny) v2.5.0 — Open Source (MIT) by Underlisted X"
+
+[[bin]]
+name = "HoneyScript-Setup"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

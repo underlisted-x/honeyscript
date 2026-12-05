@@ -1,0 +1,23 @@
+<!DOCTYPE html+>
+<html lang="en">
+<head>
+  <title>Invoice #INV-1002 — Nova Labs</title>
+  <link rel="include" href="./invoice-sheet.htmp" integrity="sha256-Qp3A/XY/2EjDn/4EPnYjS52bckgu2ArK+YfkKzeO8UI=" />
+</head>
+<body>
+  <invoice-sheet number="INV-1002" client="Nova Labs" email="finance@novalabs.io" subtotal="2000" tax="160" total="2160" status="DUE ON RECEIPT">
+    <p class="row">Line Item: Zero-JS Migration · Net 15</p>
+    <a id="pay-cta" href="https://underlisted-x.com/honeyscript/showcases/">Pay Invoice Online</a>
+  </invoice-sheet>
+
+  <style>
+    body { background: #020504; color: #f4f7f5; font-family: Arial, sans-serif; }
+    .invoice-card { background: #08100c; border: 1px solid #34e89e; padding: 28px; }
+    .eyebrow { color: #34e89e; font-family: monospace; font-size: 12px; letter-spacing: 2px; }
+    .meta { color: #a7b8af; font-size: 14px; }
+    .row { color: #dce7e1; font-size: 14px; padding: 4px 0; }
+    .grand { color: #68f7b8; font-size: 20px; font-weight: bold; }
+    #pay-cta { background: #34e89e; color: #020504; padding: 12px 20px; font-weight: bold; text-decoration: none; }
+  </style>
+</body>
+</html>

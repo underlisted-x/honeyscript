@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020504" />
+  <link rel="icon" type="image/png" href="/honeyscript/honey-icon.png" />
+  <title>Downloads &amp; CLI (v2.5.0) — HTML+ &amp; HoneyScript</title>
+  <meta name="description" content="Install HTML+ & HoneyScript v2.5.0 — Go-style concurrency/channels, RFC 6455 WebSockets & SSE, flat Bytecode VM, TypeScript/C# union & generic types, cross-file LSP rename, Redis & PostgreSQL wire drivers, honey.toml package manager, WASM module imports, GPU compute, and Visual Honey Desktop IDE. Don't break the internet or workflows. Extend it." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://underlisted-x.com/honeyscript/downloads/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HoneyScript (HTML+)" />
+  <meta property="og:title" content="Downloads &amp; Visual Honey Desktop IDE (v2.3.0) — HTML+ &amp; HoneyScript" />
+  <meta property="og:description" content="Download Visual Honey Desktop IDE for Windows, Linux & macOS, Visual Studio-style Workload Installers, honey v2.3.0 CLI, VS Code Extension v2.3.0 (.vsix), and HoneyCode Mobile APK." />
+  <meta property="og:url" content="https://underlisted-x.com/honeyscript/downloads/" />
+  <meta property="og:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Downloads &amp; Visual Honey Desktop IDE (v2.3.0) — HTML+ &amp; HoneyScript" />
+  <meta name="twitter:description" content="Standalone Visual Honey Desktop IDE for Windows, Linux & macOS, Workload Installers, VS Code v2.3.0 (.vsix), and SHA-256 verified CLI binaries." />
+  <meta name="twitter:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <link rel="stylesheet" href="/honeyscript/assets/htmlplus.css" />
+  <style>
+    .vh-gallery {
+      margin-top: 18px;
+      padding: 16px;
+      background: rgba(2, 6, 4, 0.92);
+      border: 1px solid rgba(52, 232, 158, 0.28);
+    }
+    .vh-gal-top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+    }
+    .vh-gal-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .vh-step-btn {
+      padding: 6px 11px; border: 1px solid rgba(52, 232, 158, 0.24);
+      background: #060e0a; color: #9eb3a8; font-family: var(--mono);
+      font-size: .74rem; cursor: pointer; transition: all .15s ease;
+    }
+    .vh-step-btn:hover { border-color: #34e89e; color: #fff; }
+    .vh-step-btn.active {
+      background: #34e89e; border-color: #34e89e; color: #020504; font-weight: 700;
+    }
+    .vh-stage {
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(52, 232, 158, 0.38);
+      background: #020504; cursor: zoom-in;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+    }
+    .vh-stage img {
+      display: block; width: 100%; height: auto;
+    }
+    .vh-zoom-pill {
+      position: absolute; right: 12px; bottom: 12px;
+      padding: 5px 10px; background: rgba(2, 5, 4, 0.86);
+      border: 1px solid rgba(52, 232, 158, 0.45); color: #68f7b8;
+      font-family: var(--mono); font-size: .72rem; pointer-events: none;
+    }
+    .vh-caption {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-top: 10px;
+      padding: 10px 12px; background: #060f0b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .vh-caption strong { color: #68f7b8; font-size: .88rem; }
+    .vh-caption span { color: #a7bdb2; font-size: .80rem; }
+    .vh-thumbs {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px; margin-top: 10px;
+    }
+    .vh-thumb {
+      padding: 0; border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #030705; cursor: pointer; overflow: hidden; text-align: left;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .vh-thumb:hover { border-color: #68f7b8; transform: translateY(-1px); }
+    .vh-thumb.active { border-color: #34e89e; box-shadow: 0 0 0 1px #34e89e; }
+    .vh-thumb img { display: block; width: 100%; height: auto; }
+    .vh-thumb small {
+      display: block; padding: 5px 6px; font-family: var(--mono);
+      font-size: .66rem; color: #c8dfd4; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .vh-lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(1, 4, 3, 0.94); padding: 20px;
+      align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+    }
+    .vh-lightbox.open { display: flex; }
+    .vh-lightbox img {
+      max-width: min(1440px, 96vw); max-height: 82vh; width: auto; height: auto;
+      border: 1px solid #34e89e; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+    }
+    .vh-lb-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; width: min(1280px, 96vw); flex-wrap: wrap;
+      font-family: var(--mono); font-size: .78rem; color: #c8dfd4;
+    }
+    @media (max-width: 780px) {
+      .vh-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="world-grid" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="particle-layer" id="particles" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/honeyscript/">
+        <img class="brand-icon" src="/honeyscript/honey-icon.png" alt="Honey AI" width="34" height="34" />
+        <div class="brand-text">
+          <strong>HONEYSCRIPT <b>HTML+</b></strong>
+          <span>.HNY / .HTMP · UNDERLISTED <i>X</i></span>
+        </div>
+      </a>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/honeyscript/">Home</a>
+        <a href="/honeyscript/showcases/">Showcases</a>
+        <a href="/honeyscript/sandbox/">Sandbox</a>
+        <a href="/honeyscript/ecosystem/">Ecosystem</a>
+        <a href="/honeyscript/game/">3D Showcase</a>
+        <a href="/honeyscript/docs/">Docs</a>
+        <a href="/honeyscript/school/">School</a>
+        <a class="active" href="/honeyscript/downloads/" aria-current="page">Downloads</a>
+        <a class="nav-cta" href="/honeyscript/studio/">Visual Honey IDE</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <div class="mobile-nav-inner">
+        <a href="/honeyscript/"><span>01</span>Home</a>
+        <a href="/honeyscript/showcases/"><span>02</span>7 Real Showcases</a>
+        <a href="/honeyscript/sandbox/"><span>03</span>Live Sandbox</a>
+        <a href="/honeyscript/ecosystem/"><span>03</span>Ecosystem &amp; Workflow</a>
+        <a href="/honeyscript/game/"><span>04</span>3D Showcase</a>
+        <a href="/honeyscript/docs/"><span>05</span>Documentation</a>
+        <a href="/honeyscript/school/"><span>06</span>School Mode</a>
+        <a class="active" href="/honeyscript/downloads/"><span>07</span>Downloads &amp; CLI</a>
+        <a href="/honeyscript/studio/"><span>08</span>Visual Honey IDE</a>
+        <a href="/"><span>09</span>Underlisted X</a>
+      </div>
+    </nav>
+
+    <main class="page-main">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">100% Open Source (MIT) · Underlisted X · v2.5.0</div>
+          <h1>One binary. <em>HTML+ &amp; HoneyScript.</em></h1>
+        </div>
+        <p>
+          Install the zero-dependency <code>honey</code> v2.5.0 CLI in one command on Windows or Linux —
+          powering both <strong>HTML+ (<code>.htmp</code>)</strong> web/email/DB apps and the full general-purpose <strong>HoneyScript (<code>.hny</code>)</strong> runtime: Go-style <code>@spawn</code> &amp; <code>&lt;channel&gt;</code>, Elixir <code>&lt;supervisor&gt;</code>, native RFC 6455 WebSockets &amp; SSE, flat Bytecode VM, union/generic types + cross-file LSP rename, native Redis &amp; PostgreSQL drivers, <code>honey.toml</code> package manager, <code>&lt;import-wasm&gt;</code>, GPU <code>&lt;compute&gt;</code>, JSON/CSV/Regex/JWT/HTTP, and a real Rust VM Step Debugger.
+        </p>
+      </div>
+
+      <!-- VISUAL HONEY DESKTOP IDE (WINDOWS · LINUX · MACOS) -->
+      <section id="visual-honey-desktop" class="workflow-compare" aria-label="Visual Honey Desktop IDE for Windows, Linux and macOS" style="border-color:rgba(52,232,158,.52);background:linear-gradient(135deg,rgba(52,232,158,.15),rgba(6,13,10,.98));margin-bottom:22px;">
+        <div class="wf-top" style="align-items:center;">
+          <div>
+            <div class="dl-meta" style="margin-bottom:6px;">NEW · Standalone Visual Studio Clone · Windows · Linux · macOS · Engine v2.5.0</div>
+            <div style="font-size:1.45rem;font-weight:600;color:#fff;">Visual Honey Desktop IDE (Underlisted X)</div>
+            <p style="margin:6px 0 0;color:#a8beb3;font-size:.87rem;max-width:68ch;">
+              A real, double-clickable Visual Studio-style desktop app powered directly by the embedded Rust <code>honeyscript_core</code> v2.5.0 engine (~2.8 MB — zero Electron bloat). Features VS Code Dark Modern + Honey AI Dark &amp; Daylight Light themes, full HTML5 + CSS3 + HTML+ IntelliSense, Undo/Redo &amp; auto-closing tags/brackets, red wavy error squiggles, clickable breakpoints with a <strong>Real Rust VM Line-by-Line Step Debugger</strong> (<code>Step Over</code> / <code>Continue</code> / live <code>$var</code> diffs), Find &amp; Replace, Open Any Disk Folder, Live State / <code>&lt;db&gt;</code> / <code>&lt;tensor&gt;</code> / <code>&lt;shader&gt;</code> Inspector, 5 Rust-graded <strong>Learn Quests</strong>, and 1-click <strong>Publish .exe</strong> / Web / Zero-JS / Gmail Email / WASM builds across all 6 templates.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+            <a class="btn primary" href="/honeyscript/downloads/VisualHoney-2.3.0-windows-x64.exe" download style="padding:12px 20px;font-size:.9rem;">⬇ Download for Windows (.exe · 2.8 MB)</a>
+            <a class="mini-btn" href="/honeyscript/studio/">Or Launch Web Edition →</a>
+          </div>
+        </div>
+        <div class="dl-grid" style="margin-top:16px;margin-bottom:0;">
+          <div class="dl-card" style="background:rgba(4,9,7,.92);">
+            <div>
+              <div class="dl-meta">Windows 10 / 11 (x64) · 2.3 MB · Standalone App</div>
+              <h3>Visual Honey for Windows (.exe)</h3>
+              <p>Zero console window, native frameless desktop app window, Dark/Light mode, Teacher IntelliSense, Publish <code>.exe</code>, and local disk workspaces.</p>
+            </div>
+            <a class="btn primary" href="/honeyscript/downloads/VisualHoney-2.3.0-windows-x64.exe" download>Download VisualHoney-2.3.0-windows-x64.exe</a>
+          </div>
+
+          <div class="dl-card" style="background:rgba(4,9,7,.92);">
+            <div>
+              <div class="dl-meta">Ubuntu · Debian · Mint · Pop!_OS (amd64) · 1.2 MB</div>
+              <h3>Visual Honey for Linux (.deb)</h3>
+              <p>Installs <code>/usr/local/bin/visual-honey</code> plus desktop launcher icon (<code>visual-honey.desktop</code>) right into your Applications menu.</p>
+            </div>
+            <a class="btn primary" href="/honeyscript/downloads/visual-honey_2.3.0_amd64.deb" download>Download visual-honey_2.3.0_amd64.deb</a>
+          </div>
+
+          <div class="dl-card" style="background:rgba(4,9,7,.92);">
+            <div>
+              <div class="dl-meta">Fedora · Arch · Alpine · SteamOS (x86_64) · 2.8 MB</div>
+              <h3>Visual Honey Linux Binary</h3>
+              <p>100% statically linked musl ELF executable with embedded Rust engine &amp; Desktop UI — runs anywhere with zero libc dependencies.</p>
+            </div>
+            <a class="btn primary" href="/honeyscript/downloads/VisualHoney-2.3.0-linux-x64" download>Download VisualHoney-2.3.0-linux-x64</a>
+          </div>
+
+          <div class="dl-card" style="background:rgba(4,9,7,.92);">
+            <div>
+              <div class="dl-meta">macOS 11+ (Apple Silicon &amp; Intel) · .app Bundle</div>
+              <h3>Visual Honey for macOS (.zip)</h3>
+              <p>Drag <code>VisualHoney.app</code> into <code>/Applications</code> for a frameless macOS desktop IDE window (auto-detects local Cargo-built Rust engine when installed).</p>
+            </div>
+            <a class="btn primary" href="/honeyscript/downloads/VisualHoney-2.3.0-macos.zip" download>Download VisualHoney-2.3.0-macos.zip</a>
+          </div>
+        </div>
+
+        <!-- LIVE DESKTOP WORKFLOW SCREENSHOTS GALLERY -->
+        <div class="vh-gallery" id="workflow-screenshots" aria-label="Visual Honey Desktop IDE Workflow Screenshots">
+          <div class="vh-gal-top">
+            <div>
+              <div class="dl-meta" style="margin-bottom:3px;">Real Desktop Captures · 1440×900 · Local Rust Engine v2.3.0</div>
+              <div style="font-size:1.05rem;font-weight:600;color:#fff;">Visual Honey Desktop Workflow Walkthrough</div>
+            </div>
+            <div class="vh-gal-tabs" id="vhStepTabs" role="tablist" aria-label="Desktop workflow steps">
+              <button class="vh-step-btn active" data-shot="0" type="button">01 · Guided IntelliSense</button>
+              <button class="vh-step-btn" data-shot="1" type="button">02 · Project Wizard</button>
+              <button class="vh-step-btn" data-shot="2" type="button">03 · Color Syntax &amp; Build</button>
+              <button class="vh-step-btn" data-shot="3" type="button">04 · Light Mode</button>
+              <button class="vh-step-btn" data-shot="4" type="button">05 · AI/ML &amp; &lt;eval&gt;</button>
+              <button class="vh-step-btn" data-shot="5" type="button">06 · 3D WGSL Shader</button>
+              <button class="vh-step-btn" data-shot="6" type="button">07 · Mobile / DeX</button>
+            </div>
+          </div>
+
+          <div class="vh-stage" id="vhMainStage" title="Click to inspect full 1440×900 desktop screenshot">
+            <img id="vhMainImg" src="/honeyscript/assets/screenshots/vh-07-guided-intellisense.png?v=233" alt="Visual Honey Desktop Teacher-Grade Guided IntelliSense and Color Syntax" width="1440" height="900" loading="eager" />
+            <span class="vh-zoom-pill">🔍 Click for Full Resolution (1440×900)</span>
+          </div>
+
+          <div class="vh-caption">
+            <div>
+              <strong id="vhCapTitle">Step 1 — Teacher-Grade Guided IntelliSense &amp; Live Code Coach</strong><br />
+              <span id="vhCapDesc">Press Ctrl+Space or click any tag, $variable, or rule to see plain-English mentor explanations, color-coded examples, and 1-click Auto-Fix tips.</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="mini-btn" id="vhPrevBtn" type="button">← Prev</button>
+              <button class="mini-btn active" id="vhNextBtn" type="button">Next →</button>
+            </div>
+          </div>
+
+          <div class="vh-thumbs" id="vhThumbs">
+            <button class="vh-thumb active" data-shot="0" type="button">
+              <img src="/honeyscript/assets/screenshots/vh-07-guided-intellisense.png?v=233" alt="Teacher IntelliSense" loading="lazy" />
+              <small>01 · IntelliSense</small>
+            </button>
+            <button class="vh-thumb" data-shot="1" type="button">
+              <img src="/honeyscript/assets/screenshots/vh-01-new-project-wizard.png?v=233" alt="Project Wizard" loading="lazy" />
+              <small>02 · Wizard</small>
+            </button>
+            <button class="vh-thumb" data-shot="2" type="button">
+              <img src="/honeyscript/assets/screenshots/vh-02-winforms-build.png?v=233" alt="Color Syntax and WinForms Build" loading="lazy" />
+              <small>03 · Color Syntax</small>
+            </button>
+            <button class="vh-thumb" data-shot="3" type="button">
+              <img src="/honeyscript/assets/screenshots/vh-06-light-mode.png?v=233" alt="Sleek Light Mode" loading="lazy" />
+              <small>04 · Light Mode</small>
+            </button>
+            <button class="vh-thumb" data-shot="4" type="button">
+              <img src="/honeyscript/assets/screenshots/vh-03-ai-ml-eval.png?v=233" alt="AI ML Tensor Eval" loading="lazy" />
+              <small>05 · AI/ML</small>
+            </button>
+            <button class="vh-thumb" data-shot="5" type="button">
+              <img src="/honeyscript/assets/screenshots/vh-04-game-gpu-shader.png?v=233" alt="3D WGSL GPU Shader" loading="lazy" />
+              <small>06 · 3D WGSL</small>
+            </button>
+            <button class="vh-thumb" data-shot="6" type="button">
+              <img src="/honeyscript/assets/screenshots/vh-05-mobile-dex-preview.png?v=233" alt="Mobile and Samsung DeX" loading="lazy" />
+              <small>07 · Mobile</small>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FULL-SCREEN SCREENSHOT LIGHTBOX -->
+      <div class="vh-lightbox" id="vhLightbox" role="dialog" aria-modal="true" aria-label="Full resolution desktop screenshot">
+        <img id="vhLbImg" src="" alt="" />
+        <div class="vh-lb-bar">
+          <span id="vhLbCap"></span>
+          <div style="display:flex;gap:8px;">
+            <button class="mini-btn" id="vhLbPrev" type="button">← Prev</button>
+            <button class="mini-btn" id="vhLbNext" type="button">Next →</button>
+            <button class="mini-btn active" id="vhLbClose" type="button">✕ Close (Esc)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SMART OS AUTO-DETECT VISUAL STUDIO-STYLE WORKLOAD INSTALLER HERO -->
+      <section class="workflow-compare" aria-label="Visual Studio-style workload installers" style="border-color:rgba(52,232,158,.42);background:linear-gradient(135deg,rgba(52,232,158,.12),rgba(8,16,12,.96));">
+        <div class="wf-top" style="align-items:center;">
+          <div>
+            <div class="dl-meta" style="margin-bottom:6px;">Visual Studio-Style Workload Installer · v2.3.0 · Zero Terminal Required</div>
+            <div style="font-size:1.35rem;font-weight:600;color:#fff;" id="autoHeroTitle">Download for Windows (Workload Installer Hub)</div>
+            <p style="margin:6px 0 0;color:#9eb3a8;font-size:.86rem;max-width:64ch;" id="autoHeroDesc">
+              Pick the exact workloads you want — <strong>Visual Honey Desktop IDE</strong> (with Start Menu &amp; <code>.htmp</code>/<code>.hny</code> open), <strong>CLI + native <code>honey lsp</code></strong>, <strong>HTML Email &amp; Static</strong>, <strong>AI &amp; ML</strong>, <strong>3D GPU Shaders</strong>, and <strong>VS Code + LSP</strong> — zero admin UAC.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+            <a class="btn primary" id="autoHeroBtn" href="/honeyscript/downloads/HoneyScript-Setup-2.3.0-x64.exe" download style="padding:13px 22px;font-size:.92rem;">Download HoneyScript-Setup-2.3.0-x64.exe</a>
+            <span style="font-family:var(--mono);font-size:.70rem;color:#68f7b8;" id="autoHeroMeta">4.9 MB · Includes Visual Honey Desktop IDE + CLI + LSP · SHA-256 Verified</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONE-CLICK MULTI-PLATFORM INSTALLERS GRID -->
+      <section class="dl-grid" aria-label="One-Click Multi-Platform Installers" style="margin-bottom:22px;">
+        <div class="dl-card">
+          <div>
+            <div class="dl-meta">Windows 10 / 11 (x64) · All-in-One Setup · 4.9 MB</div>
+            <h3>Windows Workload Installer (.exe)</h3>
+            <p>Visual Studio-style dark-mode GUI hub bundling <strong>Visual Honey Desktop IDE</strong> (Start Menu + <code>.htmp</code>/<code>.hny</code> double-click), <code>honey.exe</code> + <code>honey lsp</code>, <strong>Email+Static</strong>, <strong>AI/ML</strong>, <strong>GPU/3D</strong>, and <strong>VS Code + LSP</strong>. Supports <code>--silent --workloads all</code>.</p>
+          </div>
+          <a class="btn primary" href="/honeyscript/downloads/HoneyScript-Setup-2.3.0-x64.exe" download>Download Workload Installer (.exe)</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-meta">Ubuntu · Debian · Mint · Pop!_OS (amd64) · 1.0 MB</div>
+            <h3>Debian / Ubuntu Package (.deb)</h3>
+            <p>Native Linux package — double-click in Software Center or run <code>sudo apt install ./honeyscript_2.3.0_amd64.deb</code>. Installs <code>/usr/local/bin/honey</code> + MIME types for <code>.htmp</code> &amp; <code>.hny</code>.</p>
+          </div>
+          <a class="btn primary" href="/honeyscript/downloads/honeyscript_2.3.0_amd64.deb" download>Download Package (.deb)</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-meta">Fedora · Arch · Alpine · SteamOS (x86_64) · 1.0 MB</div>
+            <h3>Linux Workload Installer (.run)</h3>
+            <p>Self-extracting GUI checklist (<code>zenity</code>) + CLI (<code>--workloads email,ai,gpu,vscode</code>) installer with embedded static musl binary, verified workload templates &amp; VS Code <code>.vsix</code>. Zero <code>sudo</code> required.</p>
+          </div>
+          <a class="btn primary" href="/honeyscript/downloads/HoneyScript-Installer-2.3.0-linux-x64.run" download>Download Workload Installer (.run)</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-meta">macOS (Apple Silicon &amp; Intel) · Double-Click</div>
+            <h3>macOS Setup (.command)</h3>
+            <p>Double-click Finder setup script that installs VS Code Extension v2.3.0, creates <code>~/HoneyScript-Starter</code>, and launches the instant Web IDE workflow.</p>
+          </div>
+          <a class="btn" href="/honeyscript/downloads/HoneyScript-Installer-2.3.0-macos.command" download>Download Setup (.command)</a>
+        </div>
+      </section>
+
+      <!-- 1-LINE QUICK INSTALLER BAR (TERMINAL ALTERNATIVE) -->
+      <section class="workflow-compare" aria-label="One-line CLI installers">
+        <div class="wf-top">
+          <div>
+            <div class="dl-meta" style="margin-bottom:4px;">Prefer the Terminal? · 1-Line SHA-256 Verified</div>
+            <div style="font-size:1.05rem;font-weight:500;">Install <code>honey</code> v2.3.0 via Shell (Zero Node · Zero npm · Zero Dependencies)</div>
+          </div>
+          <div class="wf-switch" role="tablist" aria-label="Choose operating system">
+            <button class="wf-tab active" data-os="win" type="button">Windows (PowerShell)</button>
+            <button class="wf-tab" data-os="linux" type="button">Linux x64 (curl | sh)</button>
+          </div>
+        </div>
+        <div class="hub-widget" style="margin-top:0;">
+          <div class="hub-widget-bar">
+            <span id="osLabel">WINDOWS x64 · POWERSHELL</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a class="mini-btn" id="osDirectLink" href="/honeyscript/downloads/honey-windows-x64.exe" download>Direct Binary</a>
+              <a class="mini-btn" href="/honeyscript/downloads/SHA256SUMS.txt">SHA256SUMS</a>
+              <button class="mini-btn active" id="copyInstallBtn" type="button">Copy Install Command</button>
+            </div>
+          </div>
+          <pre class="hub-code" id="installCmdText" style="border-bottom:0;color:#fff;">irm https://underlisted-x.com/honeyscript/downloads/install.ps1 | iex</pre>
+        </div>
+      </section>
+
+      <!-- DIRECT BINARY & IDE DOWNLOADS -->
+      <section class="dl-grid" aria-label="HoneyScript Downloads">
+        <div class="dl-card">
+          <div>
+            <div class="dl-meta">Windows x64 · v2.3.0 · 2.2 MB</div>
+            <h3>Honey CLI + LSP (Windows)</h3>
+            <p>Self-contained <code>honey.exe</code> powering <code>honey lsp</code>, HTML+ (<code>serve --watch</code>, <code>&lt;db&gt;</code>, <code>fmt</code>, <code>test</code>, <code>hash</code>, <code>--email</code>, <code>--exe</code>) + HoneyScript AI/ML, Vector RAG, GPU shaders &amp; <code>eval</code>.</p>
+          </div>
+          <a class="btn primary" href="/honeyscript/downloads/honey-windows-x64.exe" download>Download honey-windows-x64.exe</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-meta">Linux x86_64 Static · v2.3.0 · 2.6 MB</div>
+            <h3>Honey CLI + LSP (Linux)</h3>
+            <p>100% statically linked musl ELF binary with built-in <code>honey lsp</code> — runs on Ubuntu, Debian, Alpine, RHEL, and cloud containers with zero libc dependencies.</p>
+          </div>
+          <a class="btn primary" href="/honeyscript/downloads/honey-linux-x64" download>Download honey-linux-x64</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-meta">Visual Studio-Style IDE · Zero Install / Desktop PWA</div>
+            <h3>Visual Honey IDE</h3>
+            <p>Full Visual Studio-style workbench with 6 project templates (Windows Forms, Web Apps, 3D Games &amp; WGSL, Mobile/DeX, AI/ML, HTML Emails), Toolbox, Solution Explorer, Properties &amp; Test/Eval Explorer.</p>
+          </div>
+          <a class="btn primary" href="/honeyscript/studio/">Launch Visual Honey IDE →</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-meta">Android ARM64 &amp; DeX · Native Zero-JS</div>
+            <h3>HoneyCode Mobile</h3>
+            <p>Offline native IDE powered by the embedded Rust engine with a native Android DOM renderer, thumb symbol bar, and DeX split-screen.</p>
+          </div>
+          <a class="btn" href="/honey-code.apk">Download APK (v2.1.2)</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-meta">Desktop · v2.3.0 (.htmp &amp; .hny · Native Rust LSP)</div>
+            <h3>VS Code Extension + LSP</h3>
+            <p>Powered by the native Rust <code>honey lsp</code> Language Server (live diagnostics, Teacher IntelliSense, Quick-Fixes, <code>honey fmt</code>) + full HTML+ &amp; HoneyScript v2.3 highlighting and Watch/Test/Eval/Build commands.</p>
+          </div>
+          <a class="btn" href="/honeyscript/downloads/honeyscript-2.3.0.vsix">Download .VSIX (v2.3.0)</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-meta">Supply-Chain Verification</div>
+            <h3>SHA-256 Checksums</h3>
+            <p>Every prebuilt binary and installer is verified against published SHA-256 digests so you can trust every download.</p>
+          </div>
+          <a class="btn" href="/honeyscript/downloads/SHA256SUMS.txt">Inspect SHA256SUMS.txt</a>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE RUST CLI EXPLORER + MACHINE-READABLE AI SPECS -->
+      <section class="cli-grid" id="cli" aria-label="Rust CLI Explorer and AI Specs">
+        <div class="cli-panel">
+          <div class="dl-meta">Honey CLI v2.3.0 · All Commands</div>
+          <h2 style="margin:0 0 10px;font-size:1.45rem;font-weight:400;letter-spacing:-.025em;">Interactive CLI Command Deck</h2>
+          <p style="margin:0 0 16px;color:#8e9b94;font-size:.82rem;line-height:1.6;">
+            Click any v2.2 command below to preview the exact output and copy it to your clipboard.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+            <button class="mini-btn active" data-cli="watch" type="button">serve --watch</button>
+            <button class="mini-btn" data-cli="lsp" type="button">honey lsp</button>
+            <button class="mini-btn" data-cli="test" type="button">honey test</button>
+            <button class="mini-btn" data-cli="fmt" type="button">honey fmt</button>
+            <button class="mini-btn" data-cli="hash" type="button">honey hash</button>
+            <button class="mini-btn" data-cli="zerojs" type="button">build --zero-js</button>
+            <button class="mini-btn" data-cli="email" type="button">build --email</button>
+            <button class="mini-btn" data-cli="exe" type="button">build --exe</button>
+          </div>
+          <div class="hub-widget" style="margin-top:0;">
+            <div class="hub-widget-bar">
+              <span id="cliCmdLabel">honey serve app.hny --port 8080 --watch</span>
+              <button class="mini-btn" id="copyCliBtn" type="button">Copy</button>
+            </div>
+            <pre class="term-out" id="cliTermOut">$ honey serve app.hny --port 8080 --watch
+HoneyScript (HTML+ v2.2) Live Server running at http://127.0.0.1:8080
+Mode: Dev Watch Hot-Reload active (3 watched file(s)) · Sandboxed
+[watch] Reloaded app.hny (v2, 3 file(s) watched)</pre>
+          </div>
+        </div>
+
+        <div class="cli-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+          <div>
+            <div class="dl-meta">AI Agents &amp; Search Engines</div>
+            <h2 style="margin:0 0 10px;font-size:1.45rem;font-weight:400;letter-spacing:-.025em;">Machine-Readable Specifications</h2>
+            <p style="margin:0 0 16px;color:#8e9b94;font-size:.82rem;line-height:1.65;">
+              Give your AI coding assistant, IDE agent, or documentation crawler instant mastery of HTML+ v2.2 syntax, embedded <code>&lt;db&gt;</code>, forms, testing, and security guarantees with one link.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <a class="portal-card" style="padding:14px 16px;" href="/honeyscript/llms-full.txt">
+                <div class="portal-foot"><span>llms-full.txt — Complete Markdown Spec (v2.2)</span><span>↗</span></div>
+              </a>
+              <a class="portal-card" style="padding:14px 16px;" href="/honeyscript/llms.txt">
+                <div class="portal-foot"><span>llms.txt — Concise Directory Index</span><span>↗</span></div>
+              </a>
+              <a class="portal-card" style="padding:14px 16px;" href="/honeyscript/sitemap.xml">
+                <div class="portal-foot"><span>sitemap.xml — Crawl Map</span><span>↗</span></div>
+              </a>
+            </div>
+          </div>
+          <a class="btn" href="/honeyscript/docs/">Read Full Static Documentation</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>HoneyScript (HTML+) v2.3.0 · Don't break the internet or workflows. Extend it. · Underlisted X</span>
+      <span>
+        <a href="/honeyscript/">Home</a> ·
+        <a href="/honeyscript/sandbox/">Sandbox</a> ·
+        <a href="/honeyscript/ecosystem/">Ecosystem</a> ·
+        <a href="/honeyscript/docs/">Docs</a> ·
+        <a href="/honeyscript/game/">3D Showcase</a> ·
+        <a href="/">Underlisted X</a>
+      </span>
+    </footer>
+  </div>
+
+  <script src="/honeyscript/assets/htmlplus.js"></script>
+  <script>
+    (function () {
+      const AUTO_OS = {
+        win: {
+          title: "Download for Windows (All-in-One Workload Installer)",
+          desc: "Native dark-mode Windows GUI installer bundling Visual Honey Desktop IDE (Start Menu + .htmp/.hny double-click), honey.exe v2.3.0 (+ honey lsp), Starter Workspaces, and VS Code Extension + LSP — zero admin UAC.",
+          btn: "Download HoneyScript-Setup-2.3.0-x64.exe",
+          href: "/honeyscript/downloads/HoneyScript-Setup-2.3.0-x64.exe",
+          meta: "4.9 MB · Includes Visual Honey Desktop IDE + CLI + LSP · SHA-256 Verified"
+        },
+        linux: {
+          title: "Download for Linux (Ubuntu/Debian .deb or Universal .run)",
+          desc: "Native .deb package for Software Center / apt, plus a universal self-extracting .run GUI/TUI installer with embedded static musl binary and VS Code v2.3.0.",
+          btn: "Download honeyscript_2.3.0_amd64.deb",
+          href: "/honeyscript/downloads/honeyscript_2.3.0_amd64.deb",
+          meta: "1.0 MB · Static musl ELF · SHA-256 Verified"
+        },
+        mac: {
+          title: "Download for macOS (Double-Click .command Setup)",
+          desc: "Double-click Finder setup script installing VS Code Extension v2.3.0, creating ~/HoneyScript-Starter, and opening the zero-install Web IDE.",
+          btn: "Download HoneyScript-Installer-2.3.0-macos.command",
+          href: "/honeyscript/downloads/HoneyScript-Installer-2.3.0-macos.command",
+          meta: "Apple Silicon & Intel · Includes VS Code v2.3.0 + Starter Project"
+        },
+        android: {
+          title: "Download HoneyCode for Android & Samsung DeX",
+          desc: "Offline native ARM64 Rust IDE with zero-JS native Android DOM rendering, thumb symbol bar, and DeX split-screen support.",
+          btn: "Download HoneyCode APK (v2.1.2)",
+          href: "/honey-code.apk",
+          meta: "Android ARM64 & DeX · Zero WebView · Native Rust JNI"
+        }
+      };
+      (function detectOsHero() {
+        const ua = (navigator.userAgent || "").toLowerCase();
+        let key = "win";
+        if (ua.includes("android")) key = "android";
+        else if (ua.includes("mac os") || ua.includes("macintosh")) key = "mac";
+        else if (ua.includes("linux")) key = "linux";
+        const cfg = AUTO_OS[key];
+        const t = document.getElementById("autoHeroTitle");
+        const d = document.getElementById("autoHeroDesc");
+        const b = document.getElementById("autoHeroBtn");
+        const m = document.getElementById("autoHeroMeta");
+        if (t && d && b && m) {
+          t.textContent = cfg.title;
+          d.textContent = cfg.desc;
+          b.textContent = cfg.btn;
+          b.href = cfg.href;
+          m.textContent = cfg.meta;
+        }
+      })();
+
+      const INSTALLERS = {
+        win: {
+          label: "WINDOWS x64 · POWERSHELL",
+          cmd: "irm https://underlisted-x.com/honeyscript/downloads/install.ps1 | iex",
+          direct: "/honeyscript/downloads/honey-windows-x64.exe"
+        },
+        linux: {
+          label: "LINUX x86_64 · STATIC MUSL BINARY",
+          cmd: "curl -fsSL https://underlisted-x.com/honeyscript/downloads/install.sh | sh",
+          direct: "/honeyscript/downloads/honey-linux-x64"
+        }
+      };
+      let activeOs = "win";
+      const osLabel = document.getElementById("osLabel");
+      const installCmdText = document.getElementById("installCmdText");
+      const osDirectLink = document.getElementById("osDirectLink");
+      const copyInstallBtn = document.getElementById("copyInstallBtn");
+
+      document.querySelectorAll("[data-os]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeOs = btn.dataset.os;
+          document.querySelectorAll("[data-os]").forEach((b) => b.classList.toggle("active", b === btn));
+          osLabel.textContent = INSTALLERS[activeOs].label;
+          installCmdText.textContent = INSTALLERS[activeOs].cmd;
+          osDirectLink.href = INSTALLERS[activeOs].direct;
+        });
+      });
+      copyInstallBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(INSTALLERS[activeOs].cmd).then(() => {
+          copyInstallBtn.textContent = "Copied!";
+          setTimeout(() => { copyInstallBtn.textContent = "Copy Install Command"; }, 1300);
+        }).catch(() => {});
+      });
+
+      const CLI_MODES = {
+        watch: {
+          cmd: "honey serve app.hny --port 8080 --watch",
+          out: "$ honey serve app.hny --port 8080 --watch\nHoneyScript (HTML+ v2.3) Live Server running at http://127.0.0.1:8080\nMode: Dev Watch Hot-Reload active (3 watched file(s)) · Sandboxed\n[watch] Reloaded app.hny (v2, 3 file(s) watched)"
+        },
+        lsp: {
+          cmd: "honey lsp",
+          out: "$ honey lsp\n→ JSON-RPC 2.0 Language Server ready on stdio (honey-lsp v2.3.0)\n→ Capabilities: publishDiagnostics, Teacher IntelliSense completion, hover, Quick-Fix codeAction, formatting\n→ Works out of the box with VS Code Extension v2.3.0, Neovim, Helix & Zed"
+        },
+        test: {
+          cmd: "honey test ./app.hny",
+          out: "$ honey test ./app.hny\nFile: ./app.hny\n  [PASS] signup form rejects invalid email (0 ms)\n  [PASS] valid submission persists row into <db> (1 ms)\nSummary: 2 passed, 0 failed"
+        },
+        fmt: {
+          cmd: "honey fmt app.hny --check",
+          out: "$ honey fmt app.hny --check\nOK: 'app.hny' is formatted cleanly."
+        },
+        hash: {
+          cmd: "honey hash ./components/navbar.htmp",
+          out: "$ honey hash ./components/navbar.htmp\nintegrity=\"sha256-4hbTTkchsBd8aec4PeyUnBZp+8aTmZLPcn3xyHqjAW4=\"\nsha256-hex: e216d34e4721b0177c69e7383dec949c1669fbc6939992cf727df1c87aa3016e"
+        },
+        zerojs: {
+          cmd: "honey build --web --zero-js index.htmp -o dist/index.html",
+          out: "$ honey build --web --zero-js index.htmp -o dist/index.html\n→ Resolved <link rel=\"include\"> partials & <each> loops at build time\n→ Wrote dist/index.html (4.2 KB · 0 <script> tags · 100% static HTML5)"
+        },
+        email: {
+          cmd: "honey build --email promo.htmp -o promo_email.html",
+          out: "$ honey build --email promo.htmp -o promo_email.html\n→ Inlined all CSS rules into XHTML 600px presentation <table> layout\n→ Verified Gmail, Apple Mail & Outlook safe · 0 <script> tags"
+        },
+        exe: {
+          cmd: "honey build --exe app.hny -o app.exe",
+          out: "$ honey build --exe app.hny -o app.exe\n→ Bundled HTML+ payload into self-contained native executable\n→ Zero Node.js · Zero runtime install · Ready to ship"
+        }
+      };
+
+      let activeCli = "watch";
+      const cliTermOut = document.getElementById("cliTermOut");
+      const cliCmdLabel = document.getElementById("cliCmdLabel");
+      const copyCliBtn = document.getElementById("copyCliBtn");
+
+      document.querySelectorAll("[data-cli]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCli = btn.dataset.cli;
+          document.querySelectorAll("[data-cli]").forEach((b) => b.classList.toggle("active", b === btn));
+          cliCmdLabel.textContent = CLI_MODES[activeCli].cmd;
+          cliTermOut.textContent = CLI_MODES[activeCli].out;
+        });
+      });
+
+      copyCliBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(CLI_MODES[activeCli].cmd).then(() => {
+          copyCliBtn.textContent = "Copied!";
+          setTimeout(() => { copyCliBtn.textContent = "Copy"; }, 1300);
+        }).catch(() => {});
+      });
+
+      // VISUAL HONEY DESKTOP WORKFLOW GALLERY & LIGHTBOX
+      const VH_SHOTS = [
+        {
+          src: "/honeyscript/assets/screenshots/vh-07-guided-intellisense.png?v=233",
+          title: "Step 1 — Teacher-Grade Guided IntelliSense & Live Code Coach",
+          desc: "Press Ctrl+Space or click any tag, $variable, or rule to see plain-English mentor explanations, color-coded examples, and 1-click Auto-Fix tips."
+        },
+        {
+          src: "/honeyscript/assets/screenshots/vh-01-new-project-wizard.png?v=233",
+          title: "Step 2 — Create a New Project Template Wizard",
+          desc: "Pick from 6 sleek HTML+ (.htmp) & HoneyScript (.hny) templates and scaffold a real project folder straight into your local disk workspace."
+        },
+        {
+          src: "/honeyscript/assets/screenshots/vh-02-winforms-build.png?v=233",
+          title: "Step 3 — Color-Coded Syntax, Live Designer & Real Rust Build",
+          desc: "Every tag, attribute, string, and reactive $variable is color-coded while F5 builds dist/app.html directly from the local Rust engine."
+        },
+        {
+          src: "/honeyscript/assets/screenshots/vh-06-light-mode.png?v=233",
+          title: "Step 4 — Daylight Light Mode & Color-Coded Syntax",
+          desc: "Switch anytime between Obsidian Dark Mode and crisp Daylight Light Mode with harmonious light-mode syntax colors saved across sessions."
+        },
+        {
+          src: "/honeyscript/assets/screenshots/vh-03-ai-ml-eval.png?v=233",
+          title: "Step 5 — HoneyScript (.hny) AI/ML Tensors, Vector RAG & <eval>",
+          desc: "Live Code Coach explains <tensor>, <model>, and <agent> in plain English while the local Rust VM runs real <eval> checks in 0 ms."
+        },
+        {
+          src: "/honeyscript/assets/screenshots/vh-04-game-gpu-shader.png?v=233",
+          title: "Step 6 — 3D Game & WGSL GPU Shader Validation",
+          desc: "Color-coded WGSL fragment <shader> blocks with Live Code Coach tips, shader-valid() checks, and physics <eval> verification."
+        },
+        {
+          src: "/honeyscript/assets/screenshots/vh-05-mobile-dex-preview.png?v=233",
+          title: "Step 7 — Mobile & Samsung DeX Live Device Frame + <test>",
+          desc: "Design touch-first Pulse Wallet screens inside the sleek Mobile / DeX viewport and run real Rust <test> assertions."
+        }
+      ];
+      let vhIdx = 0;
+      const vhMainImg = document.getElementById("vhMainImg");
+      const vhCapTitle = document.getElementById("vhCapTitle");
+      const vhCapDesc = document.getElementById("vhCapDesc");
+      const vhLightbox = document.getElementById("vhLightbox");
+      const vhLbImg = document.getElementById("vhLbImg");
+      const vhLbCap = document.getElementById("vhLbCap");
+
+      function showShot(i) {
+        vhIdx = (i + VH_SHOTS.length) % VH_SHOTS.length;
+        const s = VH_SHOTS[vhIdx];
+        if (vhMainImg) { vhMainImg.src = s.src; vhMainImg.alt = s.title; }
+        if (vhCapTitle) vhCapTitle.textContent = s.title;
+        if (vhCapDesc) vhCapDesc.textContent = s.desc;
+        if (vhLbImg) { vhLbImg.src = s.src; vhLbImg.alt = s.title; }
+        if (vhLbCap) vhLbCap.textContent = s.title + " — " + s.desc;
+        document.querySelectorAll("[data-shot]").forEach((el) => {
+          el.classList.toggle("active", Number(el.dataset.shot) === vhIdx);
+        });
+      }
+      document.querySelectorAll("[data-shot]").forEach((el) => {
+        el.addEventListener("click", () => showShot(Number(el.dataset.shot)));
+      });
+      const prevBtn = document.getElementById("vhPrevBtn");
+      const nextBtn = document.getElementById("vhNextBtn");
+      const lbPrev = document.getElementById("vhLbPrev");
+      const lbNext = document.getElementById("vhLbNext");
+      const lbClose = document.getElementById("vhLbClose");
+      const mainStage = document.getElementById("vhMainStage");
+      if (prevBtn) prevBtn.addEventListener("click", () => showShot(vhIdx - 1));
+      if (nextBtn) nextBtn.addEventListener("click", () => showShot(vhIdx + 1));
+      if (lbPrev) lbPrev.addEventListener("click", () => showShot(vhIdx - 1));
+      if (lbNext) lbNext.addEventListener("click", () => showShot(vhIdx + 1));
+      if (mainStage && vhLightbox) {
+        mainStage.addEventListener("click", () => { showShot(vhIdx); vhLightbox.classList.add("open"); });
+      }
+      if (lbClose && vhLightbox) lbClose.addEventListener("click", () => vhLightbox.classList.remove("open"));
+      if (vhLightbox) {
+        vhLightbox.addEventListener("click", (e) => { if (e.target === vhLightbox) vhLightbox.classList.remove("open"); });
+        window.addEventListener("keydown", (e) => {
+          if (!vhLightbox.classList.contains("open")) return;
+          if (e.key === "Escape") vhLightbox.classList.remove("open");
+          else if (e.key === "ArrowLeft") showShot(vhIdx - 1);
+          else if (e.key === "ArrowRight") showShot(vhIdx + 1);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

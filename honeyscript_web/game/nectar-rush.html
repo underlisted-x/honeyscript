@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nectar Rush — Pure HoneyScript (HTML+) Mini-Game</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    body { margin: 0; min-height: 100vh; background: #000000; color: #fafafa; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    #shell { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 12px; }
+    #hud { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .stat { background: #0a0a0c; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .lbl { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #71717a; margin-bottom: 2px; }
+    .val { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .gold { color: #e5b84b; }
+    .ruby { color: #f87171; }
+    .muted { color: #a1a1aa; }
+    #time-track { width: 100%; height: 6px; border-radius: 999px; overflow: hidden; background: #141418; border: 1px solid rgba(255, 255, 255, 0.06); }
+    #time-fill { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e5b84b, #f59e0b); transition: width 0.35s ease, background 0.25s ease; }
+    #arena { position: relative; width: 100%; height: 400px; overflow: hidden; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.12); background: radial-gradient(circle at 50% 45%, rgba(229, 184, 75, 0.11), #060608 70%); box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85); transition: border-color 0.2s ease; }
+    .overlay { position: absolute; inset: 0; padding: 28px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(4, 4, 6, 0.86); backdrop-filter: blur(8px); z-index: 10; }
+    .badge { padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #e5b84b; background: rgba(229, 184, 75, 0.12); border: 1px solid rgba(229, 184, 75, 0.32); }
+    h1 { margin: 0; font-size: 36px; letter-spacing: -0.04em; line-height: 1.05; }
+    .sub { margin: 0; font-size: 13.5px; color: #a1a1aa; line-height: 1.6; max-width: 380px; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 380px; margin: 6px 0; }
+    .summary div { background: #0d0d10; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 8px; }
+    .big { font-size: 22px; font-weight: 700; }
+    .cta { margin-top: 4px; padding: 12px 28px; border-radius: 999px; border: none; background: linear-gradient(135deg, #f5cf6b, #d99b26); color: #000000; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; box-shadow: 0 0 28px rgba(229, 184, 75, 0.35); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .cta:hover { transform: scale(1.05); box-shadow: 0 0 38px rgba(229, 184, 75, 0.55); }
+    #orb, #royal, #hornet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; border: none; cursor: pointer; font-weight: 800; display: flex; align-items: center; justify-content: center; transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.12s ease; }
+    #orb { width: 66px; height: 66px; font-size: 24px; color: #181000; z-index: 4; background: radial-gradient(circle at 32% 30%, #fff4c2, #f5c542 48%, #b4690e 100%); box-shadow: 0 0 0 6px rgba(245, 197, 66, 0.16), 0 0 32px rgba(245, 197, 66, 0.72); animation: orb-glow 1.5s ease-in-out infinite; }
+    #orb:hover { transform: translate(-50%, -50%) scale(1.1); }
+    #royal { width: 56px; height: 56px; font-size: 22px; color: #022c16; z-index: 5; background: radial-gradient(circle at 32% 30%, #dcfce7, #4ade80 50%, #15803d 100%); box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.2), 0 0 30px rgba(74, 222, 128, 0.8); animation: royal-spin 1.1s ease-in-out infinite; }
+    #royal:hover { transform: translate(-50%, -50%) scale(1.12); }
+    #hornet { width: 48px; height: 48px; font-size: 18px; color: #fff1f2; z-index: 3; background: radial-gradient(circle at 32% 30%, #fca5a5, #ef4444 52%, #7f1d1d 100%); box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.18), 0 0 24px rgba(239, 68, 68, 0.65); }
+    #hornet:hover { transform: translate(-50%, -50%) scale(1.08); }
+    #feed { margin: 0; text-align: center; font-size: 13px; color: #a1a1aa; min-height: 20px; letter-spacing: 0.01em; }
+    @keyframes orb-glow {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(245, 197, 66, 0.16), 0 0 28px rgba(245, 197, 66, 0.65); }
+      50%      { box-shadow: 0 0 0 11px rgba(245, 197, 66, 0.24), 0 0 42px rgba(245, 197, 66, 0.92); }
+    }
+    @keyframes royal-spin {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50%      { transform: translate(-50%, -50%) scale(1.12); }
+    }
+  </style>
+</head>
+<body>
+  <main id="shell">
+    <header id="hud">
+      <div class="stat">
+        <span class="lbl">SCORE</span>
+        <strong class="val gold" id="score-val" data-hny-text="$score">0</strong>
+      </div>
+      <div class="stat">
+        <span class="lbl">COMBO</span>
+        <strong class="val" data-hny-text="x$combo">x0</strong>
+      </div>
+      <div class="stat">
+        <span class="lbl">TIME</span>
+        <strong class="val" id="time-val" data-hny-text="{$time}s">30s</strong>
+      </div>
+      <div class="stat">
+        <span class="lbl">HEARTS</span>
+        <strong class="val ruby" data-hny-text="$hearts">3</strong>
+      </div>
+      <div class="stat">
+        <span class="lbl">BEST</span>
+        <strong class="val muted" data-hny-text="$best">0</strong>
+      </div>
+    </header>
+    <div id="time-track">
+      <div id="time-fill"></div>
+    </div>
+    <section id="arena">
+      <div class="overlay" id="title-overlay" data-hny-if="0">
+        <span class="badge">PURE HONEYSCRIPT · HTML+</span>
+        <h1>NECTAR RUSH</h1>
+        <p class="sub">Tap glowing golden nectar orbs to stack combo multipliers.
+          Every 5x streak spawns emerald Royal Jelly (+100 pts and +3s).
+          Avoid the roaming crimson hornet!</p>
+        <button class="cta" id="start-btn">PLAY NOW</button>
+      </div>
+      <button aria-label="Golden Nectar Orb" id="orb" data-hny-if="1" style="display: none">✦</button>
+      <button aria-label="Royal Jelly Bonus" id="royal" data-hny-if="2" style="display: none">★</button>
+      <button aria-label="Danger Hornet" id="hornet" data-hny-if="3" style="display: none">✕</button>
+      <div class="overlay" id="over-overlay" data-hny-if="4" style="display: none">
+        <span class="badge" data-hny-text="$rank">WORKER BEE</span>
+        <h1>RUN COMPLETE</h1>
+        <div class="summary">
+          <div>
+            <span class="lbl">FINAL SCORE</span>
+            <strong class="big gold" data-hny-text="$score">0</strong>
+          </div>
+          <div>
+            <span class="lbl">BEST STREAK</span>
+            <strong class="big" data-hny-text="x$max-combo">x0</strong>
+          </div>
+          <div>
+            <span class="lbl">ORBS HIT</span>
+            <strong class="big" data-hny-text="$hits">0</strong>
+          </div>
+        </div>
+        <button class="cta" id="retry-btn">PLAY AGAIN</button>
+      </div>
+    </section>
+    <p id="feed">Ready in the hive — press PLAY NOW.</p>
+  </main>
+
+<script>
+// HoneyScript (HTML+) v2.1 Compiled Reactive Runtime (zero dependencies)
+(function(){
+  const $S = {"base-pts":15.0,"best":0.0,"bonus":false,"combo":0.0,"hearts":3.0,"hits":0.0,"hx":24.0,"hy":28.0,"last-pts":0.0,"max-combo":0.0,"ox":50.0,"oy":50.0,"phase":"title","rank":"WORKER BEE","round-time":30.0,"rx":74.0,"ry":66.0,"score":0.0,"time":30.0};
+  const $C = new Set(["base-pts","round-time"]);
+  function $get(k){ if(k.includes('.')){ const [a,b]=k.split('.'); return ($S[a]&&$S[a][b]!==undefined)?$S[a][b]:''; } return $S[k]; }
+  function $set(k,v){ const root=k.split('.')[0]; if($C.has(root)) throw new Error('Cannot reassign constant $'+root); if(k.includes('.')){ const [a,b]=k.split('.'); if(!$S[a]||typeof $S[a]!=='object') $S[a]={}; $S[a][b]=v; } else { $S[k]=v; } $refresh(); }
+  function $interp(s){ return String(s).replace(/\\\$/g,'\u0000').replace(/\{\$?([a-zA-Z0-9_.-]+(?:\([^}]*\))?)\}/g,(_,expr)=>{ if(expr.startsWith('len(')){ const v=expr.slice(4,-1).replace(/^\$/,'').trim(); const x=$get(v); return x?x.length:0; } const val=$get(expr); return val!==undefined?val:''; }).replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)/g,(_,k)=>{ const val=$get(k); return val!==undefined?val:'$'+k; }).replace(/\u0000/g,'$'); }
+  function len(x){ return x ? x.length : 0; }
+  function round(x){ return Math.round(Number(x)||0); }
+  function floor(x){ return Math.floor(Number(x)||0); }
+  function ceil(x){ return Math.ceil(Number(x)||0); }
+  function abs(x){ return Math.abs(Number(x)||0); }
+  function min(a,b){ return Math.min(Number(a)||0, Number(b)||0); }
+  function max(a,b){ return Math.max(Number(a)||0, Number(b)||0); }
+  function random(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+  function lowercase(s){ return String(s).toLowerCase(); }
+  function uppercase(s){ return String(s).toUpperCase(); }
+  function trim(s){ return String(s??'').trim(); }
+  function concat(){ return Array.prototype.slice.call(arguments).map(x=>x===undefined||x===null?'':String(x)).join(''); }
+  function contains(a,b){ return Array.isArray(a)?a.includes(b):String(a??'').includes(String(b??'')); }
+  const $IF = [
+    function(){ try{ return Boolean(($get("phase") == "title")); }catch(_){ return false; } },
+    function(){ try{ return Boolean(($get("phase") == "play")); }catch(_){ return false; } },
+    function(){ try{ return Boolean((($get("phase") == "play") && ($get("bonus") == true))); }catch(_){ return false; } },
+    function(){ try{ return Boolean(($get("phase") == "play")); }catch(_){ return false; } },
+    function(){ try{ return Boolean(($get("phase") == "over")); }catch(_){ return false; } },
+  ];
+  function $refresh(){
+    document.querySelectorAll('[data-hny-text]').forEach(el=>{ el.textContent = $interp(el.getAttribute('data-hny-text')); });
+    document.querySelectorAll('[data-hny-bind]').forEach(el=>{ const k=el.getAttribute('data-hny-bind'); if(document.activeElement!==el) el.value = $get(k)??''; });
+    document.querySelectorAll('[data-hny-if]').forEach(el=>{ const idx=Number(el.getAttribute('data-hny-if')); const fn=$IF[idx]; if(fn) el.style.display = fn()?'':'none'; });
+  }
+  const $F = {};
+  $F["calc-points"] = function(_p_streak) {
+    return ($get("base-pts") + (min(_p_streak, 10) * 5));
+  };
+  $F["rank-for"] = function(_p_pts) {
+    if ((_p_pts >= 750)) {
+      return "GOLDEN QUEEN";
+} else if ((_p_pts >= 450)) {
+      return "MASTER HARVESTER";
+} else if ((_p_pts >= 220)) {
+      return "HIVE RUNNER";
+    } else {
+      return "WORKER BEE";
+    }
+  };
+  $F["place-entities"] = function() {
+    $set("ox", random(14, 86));
+    $set("oy", random(18, 82));
+    $set("hx", random(14, 86));
+    $set("hy", random(18, 82));
+    if ((abs(($get("hx") - $get("ox"))) < 18)) {
+      if (($get("ox") > 50)) {
+        $set("hx", ($get("ox") - 24));
+      } else {
+        $set("hx", ($get("ox") + 24));
+      }
+    }
+    document.querySelectorAll("#orb").forEach(_el => {
+      _el.style.setProperty("left", String(concat($get("ox"), "%")));
+      _el.style.setProperty("top", String(concat($get("oy"), "%")));
+    });
+    document.querySelectorAll("#hornet").forEach(_el => {
+      _el.style.setProperty("left", String(concat($get("hx"), "%")));
+      _el.style.setProperty("top", String(concat($get("hy"), "%")));
+    });
+  };
+  $F["sync-bar"] = function() {
+    document.querySelectorAll("#time-fill").forEach(_el => {
+      _el.style.setProperty("width", String(concat(round((($get("time") * 100) / $get("round-time"))), "%")));
+    });
+    if (($get("time") <= 8)) {
+      document.querySelectorAll("#time-fill").forEach(_el => {
+        _el.style.setProperty("background", String("linear-gradient(90deg, #ef4444, #f97316)"));
+      });
+      document.querySelectorAll("#time-val").forEach(_el => {
+        _el.style.setProperty("color", String("#f87171"));
+      });
+    } else {
+      document.querySelectorAll("#time-fill").forEach(_el => {
+        _el.style.setProperty("background", String("linear-gradient(90deg, #e5b84b, #f59e0b)"));
+      });
+      document.querySelectorAll("#time-val").forEach(_el => {
+        _el.style.setProperty("color", String("#fafafa"));
+      });
+    }
+  };
+  $F["start-game"] = function() {
+    $set("phase", "play");
+    $set("score", 0);
+    $set("combo", 0);
+    $set("max-combo", 0);
+    $set("hits", 0);
+    $set("hearts", 3);
+    $set("time", $get("round-time"));
+    $set("bonus", false);
+    if($F["place-entities"]) $F["place-entities"]();
+    if($F["sync-bar"]) $F["sync-bar"]();
+    document.querySelectorAll("#feed").forEach(_el => {
+      _el.style.setProperty("color", String("#e5b84b"));
+      _el.removeAttribute('data-hny-text'); _el.textContent = $interp("Harvest golden nectar orbs — avoid red hornets!");
+    });
+  };
+  $F["end-game"] = function() {
+    $set("phase", "over");
+    $set("bonus", false);
+    $set("rank", ($F["rank-for"]?$F["rank-for"]($get("score")):null));
+    if (($get("score") > $get("best"))) {
+      $set("best", $get("score"));
+    }
+    try{ localStorage.setItem('hny:' + "nectar-rush-best", JSON.stringify($S)); }catch(_){}
+  };
+  $F["hit-orb"] = function() {
+    if (($get("phase") == "play")) {
+      $set("combo", ($get("combo") + 1));
+      $set("hits", ($get("hits") + 1));
+      $set("last-pts", ($F["calc-points"]?$F["calc-points"]($get("combo")):null));
+      $set("score", ($get("score") + $get("last-pts")));
+      if (($get("combo") > $get("max-combo"))) {
+        $set("max-combo", $get("combo"));
+      }
+      if (($get("score") > $get("best"))) {
+        $set("best", $get("score"));
+      }
+      if ((($get("combo") % 5) == 0)) {
+        $set("bonus", true);
+        $set("rx", random(16, 84));
+        $set("ry", random(20, 80));
+        document.querySelectorAll("#royal").forEach(_el => {
+          _el.style.setProperty("left", String(concat($get("rx"), "%")));
+          _el.style.setProperty("top", String(concat($get("ry"), "%")));
+        });
+        document.querySelectorAll("#feed").forEach(_el => {
+          _el.style.setProperty("color", String("#4ade80"));
+          _el.removeAttribute('data-hny-text'); _el.textContent = $interp("STREAK x$combo! Royal Jelly spawned (+100 \u0026 +3s)!");
+        });
+      } else {
+        document.querySelectorAll("#feed").forEach(_el => {
+          _el.style.setProperty("color", String("#e5b84b"));
+          _el.removeAttribute('data-hny-text'); _el.textContent = $interp("GOLDEN HIT! +$last-pts pts (Combo x$combo)");
+        });
+      }
+      document.querySelectorAll("#arena").forEach(_el => {
+        _el.style.setProperty("border-color", String("rgba(229, 184, 75, 0.65)"));
+      });
+      setTimeout(()=> {
+        document.querySelectorAll("#arena").forEach(_el => {
+          _el.style.setProperty("border-color", String("rgba(255, 255, 255, 0.12)"));
+        });
+      }, 180);
+      if($F["place-entities"]) $F["place-entities"]();
+    }
+  };
+  $F["hit-royal"] = function() {
+    if ((($get("phase") == "play") && ($get("bonus") == true))) {
+      $set("bonus", false);
+      $set("score", ($get("score") + 100));
+      $set("combo", ($get("combo") + 2));
+      $set("time", min($get("round-time"), ($get("time") + 3)));
+      if (($get("combo") > $get("max-combo"))) {
+        $set("max-combo", $get("combo"));
+      }
+      if (($get("score") > $get("best"))) {
+        $set("best", $get("score"));
+      }
+      if($F["sync-bar"]) $F["sync-bar"]();
+      document.querySelectorAll("#feed").forEach(_el => {
+        _el.style.setProperty("color", String("#4ade80"));
+        _el.removeAttribute('data-hny-text'); _el.textContent = $interp("ROYAL JELLY! +100 pts \u0026 +3s Bonus Time!");
+      });
+      document.querySelectorAll("#arena").forEach(_el => {
+        _el.style.setProperty("border-color", String("rgba(74, 222, 128, 0.75)"));
+      });
+      setTimeout(()=> {
+        document.querySelectorAll("#arena").forEach(_el => {
+          _el.style.setProperty("border-color", String("rgba(255, 255, 255, 0.12)"));
+        });
+      }, 260);
+    }
+  };
+  $F["hit-hornet"] = function() {
+    if (($get("phase") == "play")) {
+      $set("hearts", ($get("hearts") - 1));
+      $set("combo", 0);
+      document.querySelectorAll("#feed").forEach(_el => {
+        _el.style.setProperty("color", String("#f87171"));
+        _el.removeAttribute('data-hny-text'); _el.textContent = $interp("STUNG BY HORNET! Combo reset ($hearts hearts left)");
+      });
+      document.querySelectorAll("#arena").forEach(_el => {
+        _el.style.setProperty("border-color", String("rgba(248, 113, 113, 0.85)"));
+      });
+      setTimeout(()=> {
+        document.querySelectorAll("#arena").forEach(_el => {
+          _el.style.setProperty("border-color", String("rgba(255, 255, 255, 0.12)"));
+        });
+      }, 260);
+      if (($get("hearts") <= 0)) {
+        if($F["end-game"]) $F["end-game"]();
+      } else {
+        if($F["place-entities"]) $F["place-entities"]();
+      }
+    }
+  };
+  $F["game-tick"] = function() {
+    if (($get("phase") == "play")) {
+      $set("time", ($get("time") - 1));
+      if($F["sync-bar"]) $F["sync-bar"]();
+      if (($get("time") <= 0)) {
+        if($F["end-game"]) $F["end-game"]();
+} else if ((($get("time") % 2) == 0)) {
+        $set("hx", random(14, 86));
+        $set("hy", random(18, 82));
+        document.querySelectorAll("#hornet").forEach(_el => {
+          _el.style.setProperty("left", String(concat($get("hx"), "%")));
+          _el.style.setProperty("top", String(concat($get("hy"), "%")));
+        });
+      }
+    }
+  };
+  document.querySelectorAll('[data-hny-bind]').forEach(el=>{
+    el.addEventListener('input', ()=>{ $set(el.getAttribute('data-hny-bind'), el.value); });
+  });
+  try{
+      try {
+        { let _raw = null; try{ _raw = localStorage.getItem('hny:' + "nectar-rush-best"); }catch(_){} if(!_raw) throw new Error('Save slot not found'); Object.assign($S, JSON.parse(_raw)); $refresh(); }
+        $set("phase", "title");
+        $set("score", 0);
+        $set("combo", 0);
+        $set("hits", 0);
+        $set("hearts", 3);
+        $set("time", $get("round-time"));
+        $set("bonus", false);
+      } catch (_p_err) { $S["err"] = String(_p_err.message || _p_err);
+        $set("best", 0);
+      }
+}catch(e){ console.error(e); }
+  document.querySelectorAll("#start-btn").forEach(el=>el.addEventListener('click', ()=> {
+      if($F["start-game"]) $F["start-game"]();
+  }));
+  document.querySelectorAll("#retry-btn").forEach(el=>el.addEventListener('click', ()=> {
+      if($F["start-game"]) $F["start-game"]();
+  }));
+  document.querySelectorAll("#orb").forEach(el=>el.addEventListener('click', ()=> {
+      if($F["hit-orb"]) $F["hit-orb"]();
+  }));
+  document.querySelectorAll("#royal").forEach(el=>el.addEventListener('click', ()=> {
+      if($F["hit-royal"]) $F["hit-royal"]();
+  }));
+  document.querySelectorAll("#hornet").forEach(el=>el.addEventListener('click', ()=> {
+      if($F["hit-hornet"]) $F["hit-hornet"]();
+  }));
+  setInterval(()=> {
+    if($F["game-tick"]) $F["game-tick"]();
+  }, 1000);
+  $refresh();
+})();
+</script>
+</body>
+</html>

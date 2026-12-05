@@ -1,0 +1,14 @@
+<!-- Shared Invoice Sheet Component (Hash-Pinned via W3C SRI) -->
+<define tag="invoice-sheet" number="INV-2026-001" client="Acme Studio" email="billing@acme.dev" subtotal="1200" tax="96" total="1296" status="UNPAID">
+  <section class="invoice-card">
+    <p class="eyebrow">UNDERLISTED X · HTML+ INVOICE</p>
+    <h2>Invoice #$number</h2>
+    <p class="meta">Bill To: $client ($email) · Status: $status</p>
+    <div class="totals">
+      <p class="row">Subtotal: \$$subtotal</p>
+      <p class="row">Tax (8%): \$$tax</p>
+      <p class="grand">Total Due: \$$total</p>
+    </div>
+    <slot />
+  </section>
+</define>

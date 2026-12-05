@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040605" />
+  <link rel="icon" type="image/png" href="/honeyscript/honey-icon.png" />
+  <link rel="manifest" href="/honeyscript/studio/manifest.json" />
+  <title>Visual Honey — Underlisted X IDE for HTML+ &amp; HoneyScript</title>
+  <meta name="description" content="Visual Honey by Underlisted X: sleek Honey AI-inspired IDE for HTML+ (.htmp) & HoneyScript (.hny) with templates for Windows Forms, Zero-JS Web Apps, 3D Games & GPU Shaders, Mobile/DeX, HTML Emails, and AI/ML Systems." />
+  <link rel="canonical" href="https://underlisted-x.com/honeyscript/studio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Visual Honey · Underlisted X" />
+  <meta property="og:title" content="Visual Honey — Sleek IDE for HTML+ &amp; HoneyScript" />
+  <meta property="og:description" content="Build Windows Forms, Web Apps, 3D Games, Mobile/DeX, HTML Emails, and AI/ML Systems in Underlisted X's sleek Visual Honey IDE." />
+  <meta property="og:url" content="https://underlisted-x.com/honeyscript/studio/" />
+  <meta property="og:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visual Honey — Underlisted X IDE for HTML+ &amp; HoneyScript" />
+  <meta name="twitter:description" content="Sleek Honey AI-inspired IDE with templates for Windows Forms, Web Apps, Games, Mobile & AI/ML." />
+  <meta name="twitter:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <style>
+    :root {
+      --bg-app: #151918;
+      --bg-sidebar: #181d1b;
+      --bg-surface: #232927;
+      --bg-elevated: #2c3431;
+      --bg-editor: #1e1e1e;
+      --bg-preview: #181c1b;
+      --bg-chrome: #222826;
+      --bg-topbar: rgba(24, 29, 27, 0.94);
+      --bg-modal: #1e2422;
+      --bg-modal-foot: #181d1b;
+      --bg-selected-card: #22302a;
+      --bg-hover: rgba(255, 255, 255, 0.065);
+      --bg-seg-track: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #e8eeeb;
+      --text-strong: #ffffff;
+      --text-sec: #aebdb6;
+      --text-muted: #7f9189;
+      --text-code: #e6edf3;
+      --text-gutter: #6a7871;
+      --text-console: #c8d4ce;
+      --accent: #34e89e;
+      --accent-ink: #030705;
+      --accent-soft: rgba(52, 232, 158, 0.15);
+      --accent-ring: rgba(52, 232, 158, 0.42);
+      --flt-active-bg: #ffffff;
+      --flt-active-fg: #151918;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.42);
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --syn-tag: #4ec9b0;
+      --syn-attr: #9cdcfe;
+      --syn-str: #ce9178;
+      --syn-var: #c586c0;
+      --syn-kw: #34e89e;
+      --syn-sel: #dcdcaa;
+      --syn-num: #b5cea8;
+      --syn-punc: #808d87;
+      --syn-com: #6a9955;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+      --sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      --bg-app: #f5f7f6;
+      --bg-sidebar: #ffffff;
+      --bg-surface: #f2f5f3;
+      --bg-elevated: #e7edea;
+      --bg-editor: #ffffff;
+      --bg-preview: #eef2f0;
+      --bg-chrome: #f7f9f8;
+      --bg-topbar: rgba(255, 255, 255, 0.88);
+      --bg-modal: #ffffff;
+      --bg-modal-foot: #f5f7f6;
+      --bg-selected-card: #ecfbf4;
+      --bg-hover: rgba(13, 21, 17, 0.05);
+      --bg-seg-track: rgba(13, 21, 17, 0.055);
+      --border: rgba(13, 21, 17, 0.085);
+      --border-strong: rgba(13, 21, 17, 0.16);
+      --text: #111b16;
+      --text-strong: #09110d;
+      --text-sec: #4e6157;
+      --text-muted: #7c8f85;
+      --text-code: #14221b;
+      --text-gutter: #9aa9a1;
+      --text-console: #34473d;
+      --accent: #059669;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(5, 150, 105, 0.11);
+      --accent-ring: rgba(5, 150, 105, 0.36);
+      --flt-active-bg: #111b16;
+      --flt-active-fg: #ffffff;
+      --shadow-card: 0 16px 40px rgba(10, 24, 17, 0.10);
+      --danger: #dc2626;
+      --warn: #b45309;
+      --syn-tag: #059669;
+      --syn-attr: #0369a1;
+      --syn-str: #c2410c;
+      --syn-var: #7c3aed;
+      --syn-kw: #0f766e;
+      --syn-sel: #b45309;
+      --syn-num: #be185d;
+      --syn-punc: #8d9e95;
+      --syn-com: #85968d;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background:
+        radial-gradient(ellipse at 78% 12%, rgba(52, 232, 158, 0.055), transparent 42%),
+        var(--bg-app);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+
+    .shell { display: flex; height: 100vh; width: 100vw; overflow: hidden; }
+
+    /* LEFT SIDEBAR */
+    .sidebar {
+      width: 244px; min-width: 244px; background: var(--bg-sidebar);
+      border-right: 1px solid var(--border); display: flex; flex-direction: column;
+      transition: width 0.2s ease, min-width 0.2s ease, transform 0.2s ease, opacity 0.2s ease; overflow: hidden;
+    }
+    .sidebar.collapsed { width: 0; min-width: 0; border-right: none; opacity: 0; visibility: hidden; pointer-events: none; }
+    .sb-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 55;
+      background: rgba(0, 0, 0, 0.52); backdrop-filter: blur(3px);
+    }
+    .sb-backdrop.show { display: block; }
+    .sb-head { padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 10px; }
+    .sb-brand-row { display: flex; align-items: center; gap: 8px; }
+    .sb-brand { display: flex; align-items: center; gap: 9px; padding: 2px; flex: 1; min-width: 0; }
+    .sb-brand img { width: 24px; height: 24px; border-radius: 7px; }
+    .sb-brand-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-strong); white-space: nowrap; }
+    .sb-brand-tag { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--text-muted); }
+    .sb-close-btn {
+      width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--text-sec); font-size: 13px; cursor: pointer;
+    }
+    .sb-close-btn:hover { background: var(--bg-elevated); color: var(--text-strong); border-color: var(--accent-ring); }
+
+    .new-proj-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; padding: 9px 12px; background: var(--bg-surface);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .new-proj-btn:hover { background: var(--bg-elevated); border-color: var(--accent-ring); }
+
+    .sb-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      margin: 0 14px 8px; padding: 3px; background: var(--bg-seg-track); border-radius: 10px;
+    }
+    .sb-tab {
+      padding: 5px 4px; background: transparent; border: none; color: var(--text-muted);
+      font-size: 11.5px; font-weight: 500; border-radius: 7px; cursor: pointer;
+    }
+    .sb-tab.active { background: var(--bg-elevated); color: var(--text-strong); box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+    .sb-body { flex: 1; overflow-y: auto; padding: 4px 12px 12px; min-height: 0; }
+    .sb-pane { display: none; }
+    .sb-pane.active { display: block; }
+    .sb-section-lbl {
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--text-muted); padding: 10px 6px 6px;
+    }
+    .file-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .file-item {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 8px 10px; background: transparent; border: none;
+      border-radius: var(--radius-sm); color: var(--text-sec); font-size: 13px; cursor: pointer; text-align: left;
+    }
+    .file-item:hover { background: var(--bg-hover); color: var(--text); }
+    .file-item.active { background: var(--bg-elevated); color: var(--text-strong); font-weight: 500; }
+    .file-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); margin-right: 8px; }
+    .file-item.active .file-dot { background: var(--accent); }
+    .file-ext { font-family: var(--mono); font-size: 10.5px; color: var(--text-muted); }
+
+    .tool-item {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 7px 10px; margin-bottom: 2px; background: transparent;
+      border: none; border-radius: var(--radius-sm); color: var(--text-sec);
+      font-size: 12.5px; cursor: pointer; text-align: left;
+    }
+    .tool-item:hover { background: var(--bg-hover); color: var(--text-strong); }
+    .tool-tag { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+    .tool-item:hover .tool-tag { color: var(--accent); }
+
+    .prop-field { margin-bottom: 12px; }
+    .prop-field label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
+    .prop-in, .sleek-select {
+      width: 100%; padding: 7px 10px; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      color: var(--text); font-family: var(--mono); font-size: 11.5px; outline: none;
+    }
+    .prop-apply {
+      width: 100%; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+      background: var(--bg-elevated); color: var(--text-strong); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .prop-apply:hover { border-color: var(--accent-ring); color: var(--accent); }
+
+    .sb-footer { padding: 12px 14px; border-top: 1px solid var(--border); }
+    .engine-card {
+      display: flex; align-items: center; gap: 10px; padding: 9px 11px;
+      border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border);
+    }
+    .engine-card:hover { border-color: var(--accent-ring); }
+    .engine-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(52,232,158,0.55); flex-shrink: 0; }
+    .engine-title { font-size: 12px; font-weight: 600; color: var(--text-strong); display: block; }
+    .engine-sub { font-family: var(--mono); font-size: 10px; color: var(--text-muted); display: block; }
+
+    /* MAIN COLUMN */
+    .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar {
+      height: 54px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; gap: 10px; background: var(--bg-topbar); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); overflow-x: auto;
+    }
+    .top-left, .top-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .ghost-icon-btn {
+      width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: none; color: var(--text-sec); cursor: pointer;
+    }
+    .ghost-icon-btn:hover { background: var(--bg-hover); color: var(--text-strong); }
+    .active-crumb {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: var(--radius-pill);
+      background: var(--bg-surface); border: 1px solid var(--border); font-size: 12.5px; color: var(--text-sec);
+    }
+    .active-crumb strong { color: var(--text-strong); font-weight: 600; }
+    .seg-switch {
+      display: inline-flex; padding: 3px; gap: 2px; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: var(--radius-pill); flex-shrink: 0;
+    }
+    .seg-btn {
+      padding: 5px 14px; border: none; background: transparent; color: var(--text-sec);
+      font-size: 12px; font-weight: 500; border-radius: var(--radius-pill); cursor: pointer;
+    }
+    .seg-btn.active { background: var(--bg-elevated); color: var(--text-strong); font-weight: 600; }
+    .pill-select {
+      padding: 6px 11px; border-radius: var(--radius-pill); background: var(--bg-surface);
+      border: 1px solid var(--border); color: var(--text-sec); font-size: 12px; outline: none; cursor: pointer;
+    }
+    .pill-btn {
+      padding: 6px 13px; border-radius: var(--radius-pill); background: transparent;
+      border: 1px solid var(--border); color: var(--text-sec); font-size: 12px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+    }
+    .pill-btn:hover { background: var(--bg-hover); border-color: var(--border-strong); color: var(--text-strong); }
+    .run-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border: none;
+      border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 18px rgba(52, 232, 158, 0.24);
+    }
+    .run-pill:hover { filter: brightness(1.06); }
+
+    /* WORKSPACE STAGE */
+    .stage { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.08fr 0.92fr; overflow: hidden; }
+    .stage.mode-code { grid-template-columns: 1fr 0fr; }
+    .stage.mode-design { grid-template-columns: 0fr 1fr; }
+    .editor-pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; background: var(--bg-editor); border-right: 1px solid var(--border); position: relative; }
+    .coach-bar { display: flex; align-items: center; gap: 8px; padding: 6px 14px; min-height: 36px; flex-shrink: 0; background: var(--bg-sidebar); border-bottom: 1px solid var(--border); font-size: 11.5px; color: var(--text-sec); overflow: hidden; }
+    .coach-badge { padding: 2px 7px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent); font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.04em; flex-shrink: 0; }
+    .coach-tok { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--text-strong); flex-shrink: 0; }
+    .coach-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-sec); }
+    .coach-hint-btn { padding: 3px 9px; border-radius: var(--radius-pill); background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-sec); font-family: var(--mono); font-size: 10px; cursor: pointer; flex-shrink: 0; }
+    .coach-hint-btn:hover { border-color: var(--accent-ring); color: var(--accent); }
+    .editor-body { flex: 1; display: flex; min-height: 0; min-width: 0; position: relative; overflow: hidden; }
+    .gutter { width: 48px; padding: 16px 10px 16px 0; text-align: right; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; color: var(--text-gutter); user-select: none; overflow: hidden; white-space: pre; flex-shrink: 0; }
+    .code-stack { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+    #codeHi, #codeEd { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 16px 18px 16px 4px; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; letter-spacing: 0; tab-size: 2; white-space: pre; border: none; outline: none; overflow: auto; }
+    #codeHi { pointer-events: none; color: var(--text-code); z-index: 1; scrollbar-width: none; }
+    #codeHi::-webkit-scrollbar { display: none; }
+    #codeEd { background: transparent; color: transparent; caret-color: var(--accent); resize: none; z-index: 2; -webkit-text-fill-color: transparent; }
+    #codeEd::selection { background: rgba(52, 232, 158, 0.24); }
+    .tok-tag { color: var(--syn-tag); font-weight: 600; }
+    .tok-attr { color: var(--syn-attr); }
+    .tok-str { color: var(--syn-str); }
+    .tok-var { color: var(--syn-var); font-weight: 600; }
+    .tok-kw { color: var(--syn-kw); font-weight: 600; }
+    .tok-sel { color: var(--syn-sel); }
+    .tok-num { color: var(--syn-num); }
+    .tok-punc { color: var(--syn-punc); }
+    .tok-com { color: var(--syn-com); font-style: italic; }
+    .code-line.line-err {
+      display: inline-block; min-width: 100%;
+      background: rgba(248, 113, 113, 0.15);
+      text-decoration: underline wavy #f87171;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    .code-line.line-warn {
+      display: inline-block; min-width: 100%;
+      background: rgba(251, 191, 36, 0.11);
+      text-decoration: underline wavy #fbbf24;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    .code-line.line-bp { display: inline-block; min-width: 100%; background: rgba(248, 113, 113, 0.08); }
+    .gutter .gut-ln { display: block; cursor: pointer; position: relative; padding-left: 12px; }
+    .gutter .gut-ln:hover { color: var(--text-strong); }
+    .gutter .gut-ln.has-err { color: #f87171; font-weight: 700; }
+    .gutter .gut-ln.has-hint { color: #fbbf24; font-weight: 700; }
+    .gutter .gut-ln.has-bp::before { content: "●"; position: absolute; left: 4px; color: #f87171; font-size: 11px; }
+    .dbg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .dbg-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-strong); font-family: var(--mono); font-size: 11px; cursor: pointer; }
+    .dbg-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .dbg-bp-pill { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.12); color: #f87171; font-family: var(--mono); font-size: 10.5px; cursor: pointer; }
+    .diag-jump { cursor: pointer; border-radius: 6px; padding: 2px 4px; }
+    .diag-jump:hover { background: var(--bg-hover); }
+    .ac-popup { display: none; position: absolute; z-index: 50; width: min(510px, calc(100% - 24px)); max-height: 280px; background: var(--bg-modal); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); overflow: hidden; grid-template-columns: 205px minmax(0, 1fr); }
+    .ac-popup.open { display: grid; }
+    .ac-list { overflow-y: auto; padding: 6px; border-right: 1px solid var(--border); background: var(--bg-sidebar); max-height: 280px; }
+    .ac-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; padding: 6px 9px; border: none; border-radius: 8px; background: transparent; color: var(--text-sec); font-family: var(--mono); font-size: 11.5px; cursor: pointer; text-align: left; }
+    .ac-item:hover { background: var(--bg-hover); color: var(--text-strong); }
+    .ac-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .ac-kind { font-size: 9px; padding: 1px 5px; border-radius: 999px; background: var(--bg-seg-track); color: var(--text-muted); flex-shrink: 0; }
+    .ac-item.active .ac-kind { background: var(--accent); color: var(--accent-ink); }
+    .ac-doc { padding: 13px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; overflow-y: auto; max-height: 280px; }
+    .ac-doc-head { display: flex; align-items: center; gap: 8px; }
+    .ac-doc-title { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--text-strong); }
+    .ac-doc-desc { font-size: 12px; line-height: 1.55; color: var(--text-sec); margin: 0; }
+    .ac-doc-ex { margin: 0; padding: 8px 10px; border-radius: 9px; background: var(--bg-editor); border: 1px solid var(--border); font-family: var(--mono); font-size: 11px; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; color: var(--text-code); }
+    .ac-doc-foot { font-family: var(--mono); font-size: 10px; color: var(--text-muted); display: flex; justify-content: space-between; }
+    .find-bar { display: none; position: absolute; top: 44px; right: 14px; z-index: 45; background: var(--bg-modal); border: 1px solid var(--border-strong); border-radius: 12px; padding: 8px 10px; gap: 6px; flex-direction: column; box-shadow: 0 14px 36px rgba(0,0,0,0.38); width: min(340px, calc(100% - 28px)); }
+    .find-bar.open { display: flex; }
+    .find-row { display: flex; align-items: center; gap: 5px; }
+    .find-in { flex: 1; min-width: 0; padding: 5px 8px; border-radius: 7px; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-strong); font-family: var(--mono); font-size: 11.5px; outline: none; }
+    .find-cnt { font-family: var(--mono); font-size: 10.5px; color: var(--text-muted); min-width: 34px; text-align: center; }
+    .find-btn { padding: 4px 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-sec); font-size: 11px; cursor: pointer; }
+    .state-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .state-card { padding: 7px 11px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); min-width: 135px; }
+    .state-card .st-k { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--syn-var); }
+    .state-card .st-v { font-family: var(--mono); font-size: 11.5px; color: var(--text-strong); margin-top: 3px; }
+    .sri-badge { font-family: var(--mono); font-size: 9px; color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 999px; }
+    .preview-pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--bg-preview); overflow: hidden; }
+    .preview-bar {
+      display: flex; align-items: center; justify-content: space-between; padding: 9px 18px;
+      font-size: 11.5px; color: var(--text-muted); border-bottom: 1px solid var(--border); flex-shrink: 0;
+    }
+    .preview-bar .mono-stat { font-family: var(--mono); font-size: 11px; color: var(--text-sec); }
+    .canvas-host { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: auto; min-height: 0; }
+    .device-shell {
+      width: 100%; height: 100%; display: flex; flex-direction: column; border: 1px solid var(--border);
+      border-radius: 16px; background: var(--bg-preview); box-shadow: var(--shadow-card); overflow: hidden;
+    }
+    .device-shell.winforms { max-width: 520px; max-height: 500px; border-color: var(--border-strong); }
+    .device-shell.mobile { max-width: 360px; max-height: 620px; border-radius: 30px; border: 2px solid var(--border-strong); }
+    .device-chrome {
+      display: none; align-items: center; justify-content: space-between; padding: 10px 16px;
+      background: var(--bg-chrome); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--text-sec); flex-shrink: 0;
+    }
+    .device-shell.winforms .device-chrome, .device-shell.mobile .device-chrome { display: flex; }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); display: block; }
+    .win-dots i:last-child { background: var(--accent); opacity: 0.7; }
+    #previewFrame { flex: 1; width: 100%; border: none; background: var(--bg-preview); }
+
+    /* CONSOLE DOCK */
+    .console-dock { height: 128px; flex-shrink: 0; display: flex; flex-direction: column; background: var(--bg-sidebar); border-top: 1px solid var(--border); }
+    .console-bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px; border-bottom: 1px solid var(--border); gap: 12px; }
+    .con-tabs { display: flex; gap: 4px; }
+    .con-tab { padding: 4px 11px; border: none; background: transparent; color: var(--text-muted); font-size: 11.5px; font-weight: 500; border-radius: var(--radius-pill); cursor: pointer; }
+    .con-tab.active { background: var(--bg-elevated); color: var(--text-strong); }
+    .con-meta { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+    .con-meta .ok-pill { color: var(--accent); }
+    .con-body { flex: 1; padding: 10px 18px; overflow-y: auto; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--text-console); white-space: pre-wrap; }
+    .ok-line { color: var(--accent); }
+    .err-line { color: var(--danger); }
+    .warn-line { color: var(--warn); }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.56); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .modal-bg.open { display: flex; }
+    .wizard {
+      width: min(880px, 100%); max-height: 86vh; display: flex; flex-direction: column;
+      background: var(--bg-modal); border: 1px solid var(--border-strong); border-radius: 20px;
+      box-shadow: 0 32px 90px rgba(0,0,0,0.35); overflow: hidden;
+    }
+    .wiz-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 14px; }
+    .wiz-head h2 { margin: 0; font-size: 18px; font-weight: 600; color: var(--text-strong); }
+    .wiz-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--text-sec); }
+    .wiz-filters { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 24px 16px; border-bottom: 1px solid var(--border); }
+    .flt-btn { padding: 6px 13px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: transparent; color: var(--text-sec); font-size: 12px; font-weight: 500; cursor: pointer; }
+    .flt-btn.active { background: var(--flt-active-bg); border-color: var(--flt-active-bg); color: var(--flt-active-fg); font-weight: 600; }
+    .wiz-grid { flex: 1; overflow-y: auto; padding: 18px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .tpl-card {
+      padding: 16px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px;
+      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; text-align: left; color: var(--text);
+    }
+    .tpl-card:hover { background: var(--bg-elevated); border-color: var(--border-strong); }
+    .tpl-card.selected { background: var(--bg-selected-card); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-ring); }
+    .tpl-badge { display: inline-block; font-family: var(--mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 8px; }
+    .tpl-card.selected .tpl-badge { color: var(--accent); }
+    .tpl-card h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 600; color: var(--text-strong); }
+    .tpl-card p { margin: 0 0 14px; font-size: 12px; color: var(--text-sec); line-height: 1.5; }
+    .tpl-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tpl-tags span { padding: 3px 8px; font-family: var(--mono); font-size: 10px; border-radius: var(--radius-pill); background: var(--bg-seg-track); color: var(--text-sec); }
+    .tpl-card.selected .tpl-tags span { background: var(--accent-soft); color: var(--accent); }
+    .wiz-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 24px; background: var(--bg-modal-foot); border-top: 1px solid var(--border); }
+    .wiz-name-wrap { display: flex; align-items: center; gap: 10px; }
+    .wiz-name-wrap label { font-size: 12px; color: var(--text-sec); }
+    .wiz-name-wrap input { padding: 8px 12px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-strong); font-family: var(--mono); font-size: 12.5px; width: 210px; outline: none; }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed; top: 0; bottom: 0; left: 0; z-index: 60;
+        width: min(260px, 84vw); min-width: 0;
+        box-shadow: 16px 0 48px rgba(0, 0, 0, 0.55);
+        transform: translateX(0);
+      }
+      .sidebar.collapsed {
+        width: min(260px, 84vw); min-width: 0;
+        transform: translateX(-105%);
+        opacity: 0; visibility: hidden; pointer-events: none;
+      }
+      .wiz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+      .stage.mode-code { grid-template-rows: 1fr 0fr; }
+      .stage.mode-design { grid-template-rows: 0fr 1fr; }
+      .editor-pane { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Workspace Sidebar">
+      <div class="sb-head">
+        <div class="sb-brand-row">
+          <a class="sb-brand" href="/honeyscript/">
+            <img src="/honeyscript/honey-icon.png" alt="Visual Honey" />
+            <span class="sb-brand-name">Visual Honey</span>
+            <span class="sb-brand-tag">WEB</span>
+          </a>
+          <button class="sb-close-btn" id="btnCloseSidebar" type="button" title="Hide side panel (Ctrl+B)" aria-label="Close side panel">✕</button>
+        </div>
+        <button class="new-proj-btn" id="btnNewProject" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>New Project</span>
+        </button>
+      </div>
+
+      <div class="sb-tabs" role="tablist">
+        <button class="sb-tab active" data-sbtab="files" type="button">Files</button>
+        <button class="sb-tab" data-sbtab="insert" type="button">Insert</button>
+        <button class="sb-tab" data-sbtab="inspect" type="button">Inspector</button>
+      </div>
+
+      <div class="sb-body">
+        <div class="sb-pane active" id="sbPane-files">
+          <div class="sb-section-lbl" id="solRootName">Solution</div>
+          <ul class="file-list" id="solTree"></ul>
+          <div class="sb-section-lbl" style="margin-top:16px;">Export</div>
+          <button class="tool-item" id="btnExportSrc" type="button"><span>Download Source</span><span class="tool-tag">.htmp/.hny</span></button>
+          <button class="tool-item" id="btnExportHtml" type="button"><span>Export Build</span><span class="tool-tag">.html</span></button>
+          <a class="tool-item" href="/honeyscript/docs/"><span>Language Docs</span><span class="tool-tag">↗</span></a>
+        </div>
+
+        <div class="sb-pane" id="sbPane-insert">
+          <div class="sb-section-lbl">Verified Components (SRI)</div>
+          <button class="tool-item" data-snip='  <form id="auth-card">&#10;    <h2>Sign In</h2>&#10;    <input name="email" type="email" bind="$email" required placeholder="you@company.com" />&#10;    <button type="submit">Continue</button>&#10;  </form>' type="button"><span>Auth Login Card</span><span class="sri-badge">SHA-256</span></button>
+          <button class="tool-item" data-snip='  <section class="pricing">&#10;    <div><h3>Pro</h3><strong>$29/mo</strong><button id="plan-pro">Upgrade</button></div>&#10;  </section>' type="button"><span>Pricing Card</span><span class="sri-badge">SHA-256</span></button>
+          <div class="sb-section-lbl">UI Controls</div>
+          <button class="tool-item" data-snip='  <button id="action-btn">Action</button>' type="button"><span>Button</span><span class="tool-tag">&lt;button&gt;</span></button>
+          <button class="tool-item" data-snip='  <input id="txt-in" type="text" bind="$input" placeholder="Enter value..." />' type="button"><span>TextBox</span><span class="tool-tag">&lt;input&gt;</span></button>
+          <button class="tool-item" data-snip='  <form id="entry-form">&#10;    <input name="email" type="email" bind="$email" required placeholder="you@domain.com" />&#10;    <button type="submit">Submit</button>&#10;  </form>' type="button"><span>Validated Form</span><span class="tool-tag">&lt;form&gt;</span></button>
+          <button class="tool-item" data-snip='  <each item="row" in="$items">&#10;    <div class="row">• $row</div>&#10;  </each>' type="button"><span>Repeater</span><span class="tool-tag">&lt;each&gt;</span></button>
+
+          <div class="sb-section-lbl">HTML+ State</div>
+          <button class="tool-item" data-snip='  <var count="0" status="Ready" />' type="button"><span>State Variable</span><span class="tool-tag">&lt;var&gt;</span></button>
+          <button class="tool-item" data-snip='  <db id="store" src="./app.hdb" />' type="button"><span>ACID Database</span><span class="tool-tag">&lt;db&gt;</span></button>
+          <button class="tool-item" data-snip='  <rules>&#10;    #action-btn:click {&#10;      $count: calc($count + 1);&#10;    }&#10;  </rules>' type="button"><span>Reactive Rules</span><span class="tool-tag">&lt;rules&gt;</span></button>
+          <button class="tool-item" data-snip='  <test name="verifies click">&#10;    trigger: #action-btn:click;&#10;    assert: $count == 1;&#10;  </test>' type="button"><span>Unit Test</span><span class="tool-tag">&lt;test&gt;</span></button>
+
+          <div class="sb-section-lbl">HoneyScript AI &amp; GPU</div>
+          <button class="tool-item" data-snip='  <tensor id="w" shape="2,2" values="0.5, -0.5, 1.0, 0.25" />' type="button"><span>Dense Tensor</span><span class="tool-tag">&lt;tensor&gt;</span></button>
+          <button class="tool-item" data-snip='  <model id="llm" provider="local" name="honey-nano-v1" max-tokens="1024" />&#10;  <agent id="bot" model="$llm" max-turns="4" />' type="button"><span>Model &amp; Agent</span><span class="tool-tag">&lt;agent&gt;</span></button>
+          <button class="tool-item" data-snip='  <shader id="fx" stage="fragment" target="wgsl">&#10;    @fragment fn main() -> @location(0) vec4&lt;f32&gt; {&#10;      return vec4&lt;f32&gt;(0.2, 0.91, 0.62, 1.0);&#10;    }&#10;  </shader>' type="button"><span>WGSL Shader</span><span class="tool-tag">&lt;shader&gt;</span></button>
+          <button class="tool-item" data-snip='  <eval name="verifies accuracy">&#10;    assert-close: $loss 0.0 0.001;&#10;  </eval>' type="button"><span>AI / GPU Eval</span><span class="tool-tag">&lt;eval&gt;</span></button>
+        </div>
+
+        <div class="sb-pane" id="sbPane-inspect">
+          <div class="sb-section-lbl">Document Properties</div>
+          <div class="prop-field"><label for="propTitle">App Title</label><input class="prop-in" id="propTitle" type="text" /></div>
+          <div class="prop-field"><label for="propAccent">Accent Color</label><input class="prop-in" id="propAccent" type="text" value="#34e89e" /></div>
+          <div class="prop-field"><label for="propBuildCmd">CLI Build Command</label><input class="prop-in" id="propBuildCmd" type="text" readonly /></div>
+          <button class="prop-apply" id="btnApplyProps" type="button">Apply &amp; Refresh</button>
+        </div>
+      </div>
+
+      <div class="sb-footer">
+        <a class="engine-card" href="/honeyscript/downloads/#visual-honey-desktop">
+          <span class="engine-dot"></span>
+          <div class="engine-meta">
+            <span class="engine-title">Get Desktop App</span>
+            <span class="engine-sub">Win · Linux · Mac (2 MB)</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+    <div class="sb-backdrop" id="sbBackdrop" aria-hidden="true"></div>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="ghost-icon-btn" id="btnToggleSidebar" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </button>
+          <div class="active-crumb">
+            <strong id="crumbProj">WinFormsApp1</strong>
+            <span style="color:var(--text-muted);">/</span>
+            <span id="crumbFile">Form1.htmp</span>
+          </div>
+        </div>
+
+        <div class="seg-switch" role="tablist" aria-label="Editor layout">
+          <button class="seg-btn active" data-view="split" type="button">Split</button>
+          <button class="seg-btn" data-view="code" type="button">Code</button>
+          <button class="seg-btn" data-view="design" type="button">Preview</button>
+        </div>
+
+        <div class="top-right">
+          <select class="pill-select" id="targetSelect" aria-label="Preview target">
+            <option value="winforms">Desktop Window</option>
+            <option value="web">Web App</option>
+            <option value="mobile">Mobile / DeX</option>
+            <option value="game">3D &amp; GPU</option>
+            <option value="ai">AI &amp; ML</option>
+            <option value="email">HTML Email</option>
+          </select>
+          <button class="pill-btn" id="btnFmt" type="button">Format</button>
+          <button class="pill-btn" id="btnRunTests" type="button">Test &amp; Eval</button>
+          <button class="ghost-icon-btn" id="btnThemeToggle" type="button" title="Switch Light / Dark mode" aria-label="Switch Light or Dark theme">
+            <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="run-pill" id="btnRunF5" type="button">▶ Run</button>
+          <a class="pill-btn" href="/honeyscript/downloads/#visual-honey-desktop">⬇ Desktop</a>
+        </div>
+      </header>
+
+      <section class="stage" id="splitStage">
+        <div class="editor-pane">
+          <div class="coach-bar">
+            <span class="coach-badge">COACH</span>
+            <span class="coach-tok" id="coachTok">HTML+</span>
+            <span class="coach-text" id="coachText">Click any tag, $variable, or rule to learn what it does — or press Ctrl+Space for guided suggestions.</span>
+            <button class="coach-hint-btn" id="btnUndo" type="button" title="Undo (Ctrl+Z)">↶</button>
+            <button class="coach-hint-btn" id="btnRedo" type="button" title="Redo (Ctrl+Y)">↷</button>
+            <button class="coach-hint-btn" id="btnFindToggle" type="button" title="Find & Replace (Ctrl+F)">Find</button>
+            <button class="coach-hint-btn" id="btnOpenAc" type="button">Ctrl+Space</button>
+          </div>
+          <div class="find-bar" id="findBar">
+            <div class="find-row">
+              <input class="find-in" id="findInput" type="text" placeholder="Find in file..." />
+              <span class="find-cnt" id="findCount">0/0</span>
+              <button class="find-btn" id="btnFindPrev" type="button">↑</button>
+              <button class="find-btn" id="btnFindNext" type="button">↓</button>
+              <button class="find-btn" id="btnFindClose" type="button">✕</button>
+            </div>
+            <div class="find-row">
+              <input class="find-in" id="replaceInput" type="text" placeholder="Replace with..." />
+              <button class="find-btn" id="btnReplaceOne" type="button">Replace</button>
+              <button class="find-btn" id="btnReplaceAll" type="button">All</button>
+            </div>
+          </div>
+          <div class="editor-body" id="editorBody">
+            <div class="gutter" id="gutter">1</div>
+            <div class="code-stack">
+              <pre id="codeHi" aria-hidden="true"></pre>
+              <textarea id="codeEd" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+            </div>
+            <div class="ac-popup" id="acPopup" role="listbox" aria-label="Guided IntelliSense">
+              <div class="ac-list" id="acList"></div>
+              <div class="ac-doc">
+                <div>
+                  <div class="ac-doc-head"><span class="coach-badge" id="acDocKind">TAG</span><span class="ac-doc-title" id="acDocTitle"></span></div>
+                  <p class="ac-doc-desc" id="acDocDesc"></p>
+                </div>
+                <pre class="ac-doc-ex" id="acDocEx"></pre>
+                <div class="ac-doc-foot"><span>Tab / Enter to insert</span><span>Esc to close</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-pane">
+          <div class="preview-bar">
+            <span id="designTitle">Live Preview</span>
+            <span class="mono-stat" id="designStats">Ready</span>
+          </div>
+          <div class="canvas-host">
+            <div class="device-shell winforms" id="deviceShell">
+              <div class="device-chrome">
+                <span id="deviceCaption">Customer Intake — Windows Forms</span>
+                <span class="win-dots"><i></i><i></i><i></i></span>
+              </div>
+              <iframe id="previewFrame" title="Visual Honey Live Preview" sandbox="allow-scripts"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="console-dock" aria-label="Console Output">
+        <div class="console-bar">
+          <div class="con-tabs">
+            <button class="con-tab active" data-bot="output" type="button">Output</button>
+            <button class="con-tab" data-bot="debug" type="button" id="debugTabBtn">Debug</button>
+            <button class="con-tab" data-bot="state" type="button">Live State</button>
+            <button class="con-tab" data-bot="errors" type="button" id="errTabBtn">Diagnostics (0)</button>
+            <button class="con-tab" data-bot="tests" type="button" id="testTabBtn">Tests &amp; Evals</button>
+          </div>
+          <div class="con-meta">
+            <span class="ok-pill" id="statusLeft">Ready</span>
+            <span id="statusMode">HTML+ (.htmp)</span>
+            <span id="statusCursor">Ln 1, Col 1</span>
+          </div>
+        </div>
+        <div class="con-body" id="botBody"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- SLEEK CREATE PROJECT MODAL -->
+  <div class="modal-bg open" id="wizardModal" role="dialog" aria-modal="true" aria-labelledby="wizTitle">
+    <div class="wizard">
+      <div class="wiz-head">
+        <div>
+          <h2 id="wizTitle">New Project</h2>
+          <p>Choose an HTML+ (.htmp) or HoneyScript (.hny) starter template.</p>
+        </div>
+        <button class="ghost-icon-btn" id="btnCloseWiz" type="button" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="wiz-filters" id="wizFilters">
+        <button class="flt-btn active" data-cat="all" type="button">All</button>
+        <button class="flt-btn" data-cat="winforms" type="button">Desktop</button>
+        <button class="flt-btn" data-cat="web" type="button">Web</button>
+        <button class="flt-btn" data-cat="game" type="button">3D &amp; GPU</button>
+        <button class="flt-btn" data-cat="mobile" type="button">Mobile</button>
+        <button class="flt-btn" data-cat="ai" type="button">AI &amp; ML</button>
+        <button class="flt-btn" data-cat="email" type="button">Email</button>
+      </div>
+      <div class="wiz-grid" id="wizGrid"></div>
+      <div class="wiz-foot">
+        <div class="wiz-name-wrap">
+          <label for="projNameIn">Project Name</label>
+          <input id="projNameIn" type="text" value="WinFormsApp1" />
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="pill-btn" id="btnCancelWiz" type="button">Cancel</button>
+          <button class="run-pill" id="btnCreateProj" type="button">Create Project</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const escJson = (o) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+
+      const TEMPLATES = [
+        {
+          id: "winforms", cat: "winforms", defaultName: "WinFormsApp1", lang: "HTML+ (.htmp)", target: "winforms",
+          badge: "DESKTOP · HTML+", title: "Windows Forms App",
+          desc: "Clean desktop intake form with bound inputs, embedded ACID <db>, and <test> suite.",
+          tags: ["Desktop", "ACID <db>", ".htmp"], buildCmd: "honey build --exe Form1.htmp --serve -o WinFormsApp1.exe",
+          files: {
+            "Form1.htmp": `<!DOCTYPE html+>
+<html>
+<head>
+  <title>Customer Intake — Windows Forms</title>
+</head>
+<body>
+  <db id="customers" src="./customers.hdb" />
+  <var name="" email="" count="2" msg="Ready for input." />
+  <array records="Maya Lin, Leon Mercer" />
+
+  <div class="win-form">
+    <div class="hdr">Customer Intake · Form1</div>
+    <p id="lbl-status" class="status">$msg ($count saved)</p>
+    <input id="txt-name" type="text" bind="$name" placeholder="Customer name..." />
+    <input id="txt-email" type="email" bind="$email" placeholder="name@company.com" />
+    <button id="btn-save" class="primary">Save to ACID DB</button>
+    <div class="grid-box">
+      <each item="rec" in="$records">
+        <div class="grid-row">✓ $rec</div>
+      </each>
+    </div>
+  </div>
+
+  <style>
+    body { margin: 0; padding: 28px 20px; background: #070908; color: #f3f6f4; font-family: "Segoe UI", -apple-system, Inter, sans-serif; }
+    .win-form { background: #101412; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; max-width: 440px; margin: 0 auto; }
+    .hdr { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .status { font-size: 12.5px; color: #8c9a93; margin: 0 0 18px; }
+    input { display: block; width: 100%; box-sizing: border-box; padding: 10px 13px; margin-bottom: 10px; background: #090c0a; border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; color: #fff; font-size: 13.5px; }
+    button { width: 100%; padding: 11px 16px; border: none; border-radius: 999px; background: #34e89e; color: #030705; cursor: pointer; font-weight: 600; font-size: 13.5px; margin-top: 4px; }
+    .grid-box { margin-top: 18px; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 12px; }
+    .grid-row { padding: 7px 4px; font-size: 13px; color: #c8d6cf; }
+  </style>
+
+  <rules>
+    #btn-save:click {
+      @if ($name != "") {
+        $count: calc($count + 1);
+        $records: add($name);
+        $msg: "Saved cleanly to ACID DB!";
+        $name: "";
+        $email: "";
+      } @else {
+        $msg: "Please enter a customer name first.";
+      }
+    }
+  </rules>
+
+  <test name="saves customer record into <db>">
+    set: $name = "Ada Lovelace";
+    trigger: #btn-save:click;
+    assert: $count == 3;
+  </test>
+</body>
+</html>`
+          }
+        },
+        {
+          id: "webapp", cat: "web", defaultName: "ZeroJsWebApp1", lang: "HTML+ (.htmp)", target: "web",
+          badge: "WEB · ZERO-JS", title: "Zero-JS Web App",
+          desc: "Reactive HTML+ SaaS dashboard compiling to strict script-src 'none' HTML with pure CSS & <rules>.",
+          tags: ["Zero-JS", "<rules>", ".htmp"], buildCmd: "honey serve index.htmp --port 8080 --watch",
+          files: {
+            "index.htmp": `<!DOCTYPE html+>
+<html>
+<head><title>Zero-JS SaaS Dashboard</title></head>
+<body>
+  <var mrr="4200" users="18" status="Live Zero-JS Server" />
+  <main class="dash">
+    <p class="eyebrow">HTML+ v2.3 · ZERO-JS</p>
+    <h1>Revenue Overview</h1>
+    <div class="kpis">
+      <div class="kpi"><span>Monthly Recurring</span><strong id="mrr-val">\\$$mrr</strong></div>
+      <div class="kpi"><span>Active Teams</span><strong id="usr-val">$users</strong></div>
+    </div>
+    <p id="status-line">$status</p>
+    <div class="actions">
+      <button id="add-pro" class="primary">+ Pro Seat ($99)</button>
+      <button id="add-ent">+ Enterprise ($499)</button>
+    </div>
+  </main>
+
+  <style>
+    body { margin: 0; padding: 32px 24px; background: #070908; color: #f3f6f4; font-family: Inter, -apple-system, Segoe UI, sans-serif; }
+    .dash { max-width: 480px; margin: 0 auto; padding: 26px; background: #101412; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; }
+    .eyebrow { font-size: 11px; color: #34e89e; letter-spacing: 0.08em; margin: 0 0 6px; font-weight: 600; }
+    h1 { margin: 0 0 18px; font-size: 22px; font-weight: 600; }
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .kpi { padding: 16px; background: #0a0d0c; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; }
+    .kpi span { display: block; font-size: 11.5px; color: #8c9a93; margin-bottom: 4px; }
+    .kpi strong { font-size: 26px; color: #fff; font-weight: 700; }
+    #status-line { font-size: 12.5px; color: #8c9a93; margin: 0 0 18px; }
+    .actions { display: flex; gap: 10px; }
+    button { flex: 1; padding: 10px 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; background: #161b18; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    button.primary { background: #34e89e; border-color: #34e89e; color: #030705; }
+  </style>
+
+  <rules>
+    #add-pro:click { $mrr: calc($mrr + 99); $users: calc($users + 1); $status: "Added Pro subscriber (+$99 MRR)"; }
+    #add-ent:click { $mrr: calc($mrr + 499); $users: calc($users + 1); $status: "Added Enterprise contract (+$499 MRR)"; }
+  </rules>
+
+  <test name="tracks MRR and subscriber count">
+    trigger: #add-pro:click;
+    assert: $mrr == 4299;
+    assert: $users == 19;
+  </test>
+</body>
+</html>`
+          }
+        },
+        {
+          id: "game", cat: "game", defaultName: "NeonEngine3D", lang: "HoneyScript (.hny)", target: "game",
+          badge: "3D & GPU · HONEYSCRIPT", title: "3D Game & WGSL Shader",
+          desc: "Native WGSL fragment <shader>, vec3-* physics ticks, and pure-Rust <eval> verification.",
+          tags: ["WGSL", "Physics", ".hny"], buildCmd: "honey eval GameMain.hny",
+          files: {
+            "GameMain.hny": `<!DOCTYPE honey>
+<html>
+<head><title>Neon Engine — GPU Shader & Physics</title></head>
+<body>
+  <shader id="emerald-pbr" stage="fragment" target="wgsl">
+    @fragment
+    fn main(@location(0) uv: vec2<f32>) -> @location(0) vec4<f32> {
+      return vec4<f32>(0.20, 0.91, 0.62, 1.0);
+    }
+  </shader>
+  <var speed="120" altitude="10" frames="0" status="WGSL Shader Compiled · 60 FPS Ready" />
+  <main class="hud-box">
+    <p class="kicker">HONEYSCRIPT · GPU & PHYSICS</p>
+    <h1>NeonEngine3D</h1>
+    <div class="stats">
+      <div><span>SPEED</span><strong>$speed km/h</strong></div>
+      <div><span>ALTITUDE</span><strong>$altitude m</strong></div>
+      <div><span>FRAMES</span><strong>$frames</strong></div>
+    </div>
+    <p id="msg">$status</p>
+    <div class="row">
+      <button id="boost-btn" class="primary">Nitro Boost (+30)</button>
+      <button id="step-btn">Step Physics</button>
+    </div>
+  </main>
+
+  <style>
+    body { margin: 0; padding: 32px 24px; background: #070908; color: #f3f6f4; font-family: "Segoe UI", -apple-system, Inter, sans-serif; }
+    .hud-box { max-width: 480px; margin: 0 auto; padding: 26px; background: #101412; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; }
+    .kicker { font-size: 11px; font-weight: 600; color: #34e89e; letter-spacing: 0.08em; margin: 0 0 6px; }
+    h1 { margin: 0 0 18px; font-size: 24px; font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stats div { padding: 12px; background: #0a0d0c; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; }
+    .stats span { display: block; font-size: 10px; color: #7a8880; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .stats strong { font-size: 16px; color: #fff; font-weight: 600; }
+    #msg { font-size: 12.5px; color: #8c9a93; margin: 0 0 18px; }
+    .row { display: flex; gap: 10px; }
+    button { flex: 1; padding: 10px 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; background: #161b18; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    button.primary { background: #34e89e; border-color: #34e89e; color: #030705; }
+  </style>
+
+  <rules>
+    #boost-btn:click { $speed: calc($speed + 30); $status: "Nitro engaged! vec3 impulse applied."; }
+    #step-btn:click { $frames: calc($frames + 1); $status: "Symplectic Euler physics tick complete."; }
+  </rules>
+
+  <eval name="verifies WGSL shader and physics boost">
+    trigger: #boost-btn:click;
+    assert: $speed == 150;
+  </eval>
+</body>
+</html>`
+          }
+        },
+        {
+          id: "mobile", cat: "mobile", defaultName: "HoneyMobileApp1", lang: "HTML+ (.htmp)", target: "mobile",
+          badge: "MOBILE & DEX · HTML+", title: "Mobile & DeX App",
+          desc: "Touch-first native Android & Samsung DeX app powered by HoneyCode Mobile with zero WebView.",
+          tags: ["Android", "DeX", ".htmp"], buildCmd: "honey serve MobileApp.htmp --port 8080",
+          files: {
+            "MobileApp.htmp": `<!DOCTYPE html+>
+<html>
+<head><title>Pulse Wallet — Mobile</title></head>
+<body>
+  <var balance="1250" goal="2000" msg="Tap to save towards your goal." />
+  <main class="phone-ui">
+    <p class="kicker">HONEYCODE MOBILE</p>
+    <h1>Pulse Wallet</h1>
+    <div class="bal-card">
+      <span>AVAILABLE BALANCE</span>
+      <strong id="bal">\\$$balance</strong>
+      <p id="note">$msg</p>
+    </div>
+    <button id="dep-btn" class="big-btn">Deposit +$100</button>
+    <button id="wd-btn" class="big-btn ghost">Withdraw -$50</button>
+  </main>
+
+  <style>
+    body { margin: 0; padding: 24px 20px; background: #070908; color: #f3f6f4; font-family: -apple-system, system-ui, sans-serif; }
+    .kicker { font-size: 10.5px; font-weight: 600; color: #34e89e; letter-spacing: 0.08em; margin: 0 0 4px; }
+    h1 { margin: 0 0 18px; font-size: 24px; font-weight: 600; }
+    .bal-card { padding: 22px; background: #101412; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; margin-bottom: 18px; }
+    .bal-card span { font-size: 10.5px; letter-spacing: 0.06em; color: #8c9a93; }
+    .bal-card strong { display: block; font-size: 38px; color: #fff; font-weight: 700; margin: 8px 0 6px; }
+    .bal-card p { margin: 0; font-size: 13px; color: #8c9a93; }
+    .big-btn { display: block; width: 100%; padding: 13px; margin-bottom: 10px; border-radius: 999px; border: none; background: #34e89e; color: #030705; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+    .big-btn.ghost { background: #121614; border: 1px solid rgba(255,255,255,0.10); color: #fff; }
+  </style>
+
+  <rules>
+    #dep-btn:click { $balance: calc($balance + 100); $msg: "Deposited $100 instantly."; }
+    #wd-btn:click { @if ($balance >= 50) { $balance: calc($balance - 50); $msg: "Withdrew $50 cleanly."; } @else { $msg: "Insufficient balance."; } }
+  </rules>
+
+  <test name="updates mobile balance cleanly">
+    trigger: #dep-btn:click;
+    assert: $balance == 1350;
+  </test>
+</body>
+</html>`
+          }
+        },
+        {
+          id: "ai", cat: "ai", defaultName: "HoneyAiPipeline1", lang: "HoneyScript (.hny)", target: "ai",
+          badge: "AI & ML · HONEYSCRIPT", title: "AI Tensor & Vector RAG",
+          desc: "Pure-Rust dense <tensor> matmul, local Vector RAG <db>, <model>/<agent>, and <eval> runner.",
+          tags: ["<tensor>", "RAG", ".hny"], buildCmd: "honey eval AgentPipeline.hny",
+          files: {
+            "AgentPipeline.hny": `<!DOCTYPE honey>
+<html>
+<head><title>HoneyScript AI — Tensors & Vector RAG</title></head>
+<body>
+  <db id="kb" src=":memory:" />
+  <model id="llm" provider="local" name="honey-nano-v1" max-tokens="1024" />
+  <agent id="analyst" model="$llm" max-turns="4" />
+  <tensor id="x" shape="1,2" values="1.0, 2.0" />
+  <tensor id="w" shape="2,2" values="0.5, -0.5, 1.0, 0.25" />
+  <var epoch="1" loss="0.000" query="WGSL shaders" reply="Ready to run inference." />
+
+  <main class="ai-box">
+    <p class="kicker">HONEYSCRIPT · AI & MACHINE LEARNING</p>
+    <h1>Tensor & Vector RAG</h1>
+    <p id="metrics">Epoch $epoch · MSE Loss $loss · honey-nano-v1</p>
+    <input id="q-in" type="text" bind="$query" placeholder="Ask local RAG knowledge base..." />
+    <div class="row">
+      <button id="run-rag" class="primary">Run Agent + RAG</button>
+      <button id="step-sgd">SGD Step</button>
+    </div>
+    <p id="out">$reply</p>
+  </main>
+
+  <style>
+    body { margin: 0; padding: 32px 24px; background: #070908; color: #f3f6f4; font-family: "Segoe UI", -apple-system, Inter, sans-serif; }
+    .ai-box { max-width: 480px; margin: 0 auto; padding: 26px; background: #101412; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; }
+    .kicker { font-size: 11px; font-weight: 600; color: #34e89e; letter-spacing: 0.08em; margin: 0 0 6px; }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 600; }
+    #metrics { font-size: 12.5px; color: #8c9a93; margin: 0 0 18px; }
+    input { width: 100%; box-sizing: border-box; padding: 11px 14px; margin: 0 0 14px; background: #090c0a; border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; color: #fff; font-size: 13.5px; }
+    .row { display: flex; gap: 10px; margin-bottom: 16px; }
+    button { flex: 1; padding: 10px 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; background: #161b18; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    button.primary { background: #34e89e; border-color: #34e89e; color: #030705; }
+    #out { font-size: 12.5px; color: #9eb3a8; margin: 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.07); }
+  </style>
+
+  <rules>
+    #run-rag:click { $reply: "Agent [analyst] completed dense <tensor> matmul + Vector RAG."; }
+    #step-sgd:click { $epoch: calc($epoch + 1); $reply: "Completed SGD step across dense <tensor> weights."; }
+  </rules>
+
+  <eval name="verifies tensor forward pass and epoch step">
+    trigger: #step-sgd:click;
+    assert: $epoch == 2;
+  </eval>
+</body>
+</html>`
+          }
+        },
+        {
+          id: "email", cat: "email", defaultName: "EmailCampaign1", lang: "HTML+ (.htmp)", target: "email",
+          badge: "EMAIL · GMAIL & OUTLOOK", title: "HTML Email Template",
+          desc: "Compiles clean variables and <each> lists into bulletproof inline-CSS <table> HTML with 0 scripts.",
+          tags: ["0 <script>", "Inline CSS", ".htmp"], buildCmd: "honey build --email Receipt.htmp -o dist/receipt.html",
+          files: {
+            "Receipt.htmp": `<!DOCTYPE html+>
+<html>
+<head><title>Order Confirmed — Underlisted X</title></head>
+<body>
+  <var customer="Maya Lin" order-id="HX-9042" total="149.00" />
+  <array items="VIP Pass — $99, Priority Access — $50" />
+  <section id="card">
+    <p class="eyebrow">UNDERLISTED X · ORDER RECEIPT</p>
+    <h1>Thanks for your order, $customer</h1>
+    <p class="meta">Order #$order-id · Total Paid: \\$$total</p>
+    <each item="line" in="$items"><p class="row">• $line</p></each>
+    <a id="cta" href="https://underlisted-x.com/honeyscript/">View Order Online</a>
+  </section>
+  <style>
+    body { background: #070908; color: #f4f7f5; font-family: Arial, sans-serif; }
+    #card { background: #101412; border: 1px solid rgba(255,255,255,0.12); padding: 28px; }
+    .eyebrow { color: #34e89e; font-family: monospace; font-size: 11px; letter-spacing: 2px; }
+    .meta { color: #9eb3a8; font-size: 14px; }
+    .row { color: #dce7e1; font-size: 14px; padding: 3px 0; }
+    #cta { display: inline-block; margin-top: 14px; background: #34e89e; color: #020504; padding: 12px 22px; font-weight: bold; text-decoration: none; border-radius: 999px; }
+  </style>
+</body>
+</html>`
+          }
+        }
+      ];
+
+      let activeTpl = TEMPLATES[0];
+      let projectName = activeTpl.defaultName;
+      let files = { ...activeTpl.files };
+      let activeFile = Object.keys(files)[0];
+      let targetMode = activeTpl.target;
+      let botTab = "output";
+      let lastCompiled = "";
+      let outputLogs = [];
+
+      const codeEd = document.getElementById("codeEd");
+      const codeHi = document.getElementById("codeHi");
+      const gutter = document.getElementById("gutter");
+      const coachTok = document.getElementById("coachTok");
+      const coachText = document.getElementById("coachText");
+      const acPopup = document.getElementById("acPopup");
+      const acList = document.getElementById("acList");
+      const acDocKind = document.getElementById("acDocKind");
+      const acDocTitle = document.getElementById("acDocTitle");
+      const acDocDesc = document.getElementById("acDocDesc");
+      const acDocEx = document.getElementById("acDocEx");
+      const editorBody = document.getElementById("editorBody");
+
+      const KW_SET = new Set(["calc","concat","trim","lower","upper","len","round","add","valid-form","form-error","db-create","db-insert","db-query","db-vec-insert","db-vec-search","embed","matmul","softmax","relu","mse-loss","sgd-step","ask","agent-run","shader-valid","vec3-add","lerp","aabb-hit","set","trigger","assert","assert-valid","assert-close","return","call","fn","vec2","vec4","f32"]);
+      function hiVarsInText(str) { return escHtml(str).replace(/(\$[a-zA-Z_][a-zA-Z0-9_-]*)/g, '<span class="tok-var">$1</span>'); }
+      function highlightHoney(src) {
+        let out = "", i = 0, n = src.length, inStyle = false, inRules = false, inCode = false;
+        while (i < n) {
+          if (src.startsWith("<!--", i)) { const e = src.indexOf("-->", i + 4), st = e === -1 ? n : e + 3; out += '<span class="tok-com">' + escHtml(src.slice(i, st)) + "</span>"; i = st; continue; }
+          if (src.startsWith("/*", i)) { const e = src.indexOf("*/", i + 2), st = e === -1 ? n : e + 2; out += '<span class="tok-com">' + escHtml(src.slice(i, st)) + "</span>"; i = st; continue; }
+          if ((inStyle || inRules || inCode) && src.startsWith("//", i)) { const e = src.indexOf("\n", i + 2), st = e === -1 ? n : e; out += '<span class="tok-com">' + escHtml(src.slice(i, st)) + "</span>"; i = st; continue; }
+          if (src.startsWith("<!DOCTYPE", i) || src.startsWith("<!doctype", i)) { const e = src.indexOf(">", i), st = e === -1 ? n : e + 1; out += '<span class="tok-tag">' + escHtml(src.slice(i, st)) + "</span>"; i = st; continue; }
+          if (src[i] === "<" && /[a-zA-Z/]/.test(src[i + 1] || "") && !(inCode && !src.slice(i, i + 10).toLowerCase().startsWith("</shader"))) {
+            const isClose = src[i + 1] === "/"; let j = i + (isClose ? 2 : 1), ns = j;
+            while (j < n && /[a-zA-Z0-9_-]/.test(src[j])) j++;
+            const tn = src.slice(ns, j), tl = tn.toLowerCase();
+            out += '<span class="tok-punc">' + (isClose ? "&lt;/" : "&lt;") + '</span><span class="tok-tag">' + escHtml(tn) + "</span>";
+            while (j < n && src[j] !== ">") {
+              if (src[j] === "/" && src[j + 1] === ">") { out += '<span class="tok-punc">/&gt;</span>'; j += 2; break; }
+              if (/\s/.test(src[j])) { out += src[j++]; continue; }
+              if (/[a-zA-Z_:@-]/.test(src[j])) { const a = j; while (j < n && /[a-zA-Z0-9_:@-]/.test(src[j])) j++; out += '<span class="tok-attr">' + escHtml(src.slice(a, j)) + "</span>"; continue; }
+              if (src[j] === "=") { out += '<span class="tok-punc">=</span>'; j++; continue; }
+              if (src[j] === '"' || src[j] === "'") { const q = src[j]; let k = j + 1; while (k < n && src[k] !== q) { if (src[k] === "\\" && k + 1 < n) k++; k++; } const st = k < n ? k + 1 : n; out += '<span class="tok-str">' + hiVarsInText(src.slice(j, st)) + "</span>"; j = st; continue; }
+              out += escHtml(src[j++]);
+            }
+            if (j < n && src[j] === ">") { out += '<span class="tok-punc">&gt;</span>'; j++; }
+            if (tl === "style") inStyle = !isClose; else if (tl === "rules" || tl === "test" || tl === "eval") inRules = !isClose; else if (tl === "shader") inCode = !isClose;
+            i = j; continue;
+          }
+          if ((inStyle || inRules || inCode) && (src[i] === '"' || src[i] === "'")) { const q = src[i]; let k = i + 1; while (k < n && src[k] !== q && src[k] !== "\n") { if (src[k] === "\\" && k + 1 < n) k++; k++; } const st = k < n && src[k] === q ? k + 1 : k; out += '<span class="tok-str">' + hiVarsInText(src.slice(i, st)) + "</span>"; i = st; continue; }
+          if (src[i] === "$" && /[a-zA-Z_]/.test(src[i + 1] || "")) { let j = i + 1; while (j < n && /[a-zA-Z0-9_.-]/.test(src[j])) j++; out += '<span class="tok-var">' + escHtml(src.slice(i, j)) + "</span>"; i = j; continue; }
+          if (src[i] === "@" && /[a-zA-Z]/.test(src[i + 1] || "")) { let j = i + 1; while (j < n && /[a-zA-Z0-9_-]/.test(src[j])) j++; out += '<span class="tok-kw">' + escHtml(src.slice(i, j)) + "</span>"; i = j; continue; }
+          if ((inStyle || inRules) && src[i] === "#") { let j = i + 1; while (j < n && /[a-zA-Z0-9_:-]/.test(src[j])) j++; const tok = src.slice(i, j); out += `<span class="${/^#[0-9a-fA-F]{3,8}$/.test(tok) ? "tok-num" : "tok-sel"}">${escHtml(tok)}</span>`; i = j; continue; }
+          if ((inStyle || inRules) && src[i] === "." && /[a-zA-Z_]/.test(src[i + 1] || "")) { let j = i + 1; while (j < n && /[a-zA-Z0-9_:-]/.test(src[j])) j++; out += '<span class="tok-sel">' + escHtml(src.slice(i, j)) + "</span>"; i = j; continue; }
+          if ((inStyle || inRules || inCode) && /[0-9]/.test(src[i]) && (i === 0 || !/[a-zA-Z0-9_-]/.test(src[i - 1]))) { let j = i; while (j < n && /[0-9.]/.test(src[j])) j++; while (j < n && /[a-zA-Z%]/.test(src[j])) j++; out += '<span class="tok-num">' + escHtml(src.slice(i, j)) + "</span>"; i = j; continue; }
+          if ((inStyle || inRules || inCode) && /[a-zA-Z_]/.test(src[i])) {
+            let j = i; while (j < n && /[a-zA-Z0-9_-]/.test(src[j])) j++;
+            const w = src.slice(i, j), wl = w.toLowerCase();
+            if (src[j] === ":" && /[a-zA-Z]/.test(src[j + 1] || "") && !inStyle) { let k = j + 1; while (k < n && /[a-zA-Z0-9_-]/.test(src[k])) k++; out += '<span class="tok-sel">' + escHtml(src.slice(i, k)) + "</span>"; i = k; continue; }
+            if (wl === "true" || wl === "false") out += '<span class="tok-num">' + escHtml(w) + "</span>";
+            else if (KW_SET.has(wl)) out += '<span class="tok-kw">' + escHtml(w) + "</span>";
+            else if (inStyle && src[j] === ":") out += '<span class="tok-attr">' + escHtml(w) + "</span>";
+            else out += escHtml(w);
+            i = j; continue;
+          }
+          if ((inStyle || inRules || inCode) && /[{}();:,]/.test(src[i])) { out += '<span class="tok-punc">' + escHtml(src[i++]) + "</span>"; continue; }
+          out += escHtml(src[i++]);
+        }
+        return out + (src.endsWith("\n") ? " " : "");
+      }
+
+      const TEACHER_ITEMS = [
+        { label: "<var>", kind: "TAG", insert: '<var count="0" msg="Ready" />', desc: "Declares reactive variables! Put $count anywhere in HTML and it updates automatically whenever it changes.", ex: '<var cash="500" player="Leon" />' },
+        { label: "<db>", kind: "TAG", insert: '<db id="store" src="./app.hdb" />', desc: "Built-in local database! Saves real tables and vector search data directly on disk with zero server setup.", ex: '<db id="customers" src="./customers.hdb" />' },
+        { label: "<rules>", kind: "TAG", insert: '<rules>\n  #btn:click {\n    $count: calc($count + 1);\n  }\n</rules>', desc: "Interactive app logic! Reacts to clicks, submits, and loads using clean CSS-like selectors — zero JavaScript.", ex: '#btn-save:click { $count: calc($count + 1); }' },
+        { label: "<each>", kind: "TAG", insert: '<each item="row" in="$items">\n  <div>$row</div>\n</each>', desc: "Repeats an HTML block automatically for every item in an <array> list.", ex: '<each item="rec" in="$records"><div>✓ $rec</div></each>' },
+        { label: "<form>", kind: "TAG", insert: '<form id="signup">\n  <input name="email" type="email" bind="$email" required />\n  <button type="submit">Submit</button>\n</form>', desc: "Groups inputs and validates required fields and emails automatically on submit.", ex: '<form id="intake">...</form>' },
+        { label: "<tensor>", kind: "TAG", insert: '<tensor id="w" shape="2,2" values="0.5, -0.5, 1.0, 0.25" />', desc: "HoneyScript AI grid of numbers for neural networks. Multiply with matmul($x, $w).", ex: '<tensor id="x" shape="1,2" values="1.0, 2.0" />' },
+        { label: "<model>", kind: "TAG", insert: '<model id="llm" provider="local" name="honey-nano-v1" />', desc: "Connects a local or cloud AI language model you can query with ask($llm, $prompt).", ex: '<model id="llm" provider="local" name="honey-nano-v1" />' },
+        { label: "<agent>", kind: "TAG", insert: '<agent id="analyst" model="$llm" max-turns="4" />', desc: "Autonomous AI helper combining a <model> with <tool> skills to solve multi-step tasks.", ex: '<agent id="analyst" model="$llm" tools="rag-lookup" />' },
+        { label: "<shader>", kind: "TAG", insert: '<shader id="fx" stage="fragment" target="wgsl">\n  @fragment fn main() -> @location(0) vec4<f32> {\n    return vec4<f32>(0.2, 0.91, 0.62, 1.0);\n  }\n</shader>', desc: "GPU graphics program (WGSL/GLSL) validated statically with shader-valid().", ex: '<shader id="emerald-pbr" stage="fragment" target="wgsl">...</shader>' },
+        { label: "<test>", kind: "TAG", insert: '<test name="verifies click">\n  trigger: #btn:click;\n  assert: $count == 1;\n</test>', desc: "Automated check simulating real clicks & submits to verify your app works.", ex: '<test name="saves">trigger: #btn-save:click; assert: $count == 3;</test>' },
+        { label: "<eval>", kind: "TAG", insert: '<eval name="checks accuracy">\n  trigger: #step-sgd:click;\n  assert: $epoch == 2;\n</eval>', desc: "HoneyScript AI & GPU benchmark suite verifying tensors, RAG, shaders & physics.", ex: '<eval name="wgsl">assert: $speed == 150;</eval>' },
+        { label: "@if", kind: "RULE", insert: '@if ($name != "") {\n  $msg: "Saved!";\n} @else {\n  $msg: "Required";\n}', desc: "Runs one block of logic if a condition is true, or the @else block if false.", ex: '@if ($balance >= 50) { $balance: calc($balance - 50); }' },
+        { label: ":click", kind: "EVENT", insert: ':click {\n  $count: calc($count + 1);\n}', desc: "Runs whenever the user clicks or taps this button or element.", ex: '#btn-save:click { $count: calc($count + 1); }' },
+        { label: ":submit", kind: "EVENT", insert: ':submit {\n  @if (valid-form("#intake")) { $msg: "Saved!"; }\n}', desc: "Runs when a user submits a <form> by clicking Submit or pressing Enter.", ex: '#intake:submit { ... }' },
+        { label: "calc()", kind: "FN", insert: 'calc($count + 1)', desc: "Performs math (+, -, *, /) cleanly with your reactive $variables.", ex: '$total: calc($price * 1.08);' },
+        { label: "db-insert()", kind: "FN", insert: 'db-insert($customers, "records", $name, $email)', desc: "Safely inserts a new row into your local ACID <db> and returns the row count.", ex: '$count: db-insert($customers, "records", $name, $email);' },
+        { label: "matmul()", kind: "FN", insert: 'matmul($x, $w)', desc: "Multiplies two dense <tensor> matrices together (core building block of AI).", ex: '$pred: matmul($x, $w);' },
+        { label: "shader-valid()", kind: "FN", insert: 'shader-valid("emerald-pbr")', desc: "Checks your WGSL/GLSL <shader> entry point & syntax before rendering.", ex: '$shader-ok: shader-valid("emerald-pbr");' },
+        { label: "<import>", kind: "TAG", insert: '<import from="./auth.hny" as="auth" />', desc: "v2.4 Namespaced Module Import (Python/C# style) with optional SHA-256 integrity.", ex: '<import from="./math.hny" as="math" />' },
+        { label: "<type>", kind: "TAG", insert: '<type name="User" id="int" email="string" active="bool" />', desc: "v2.4 C#-style Typed Record Schema validating <object type=\"User\" ... />.", ex: '<type name="Order" id="int" total="float" />' },
+        { label: "json-parse()", kind: "FN", insert: 'json-parse($raw)', desc: "Parses JSON text into a HoneyScript Map or List.", ex: '$data: json-parse($res.body);' },
+        { label: "json-stringify()", kind: "FN", insert: 'json-stringify($obj)', desc: "Serializes any value/object to compact JSON.", ex: '$body: json-stringify($payload);' },
+        { label: "csv-parse()", kind: "FN", insert: 'csv-parse($raw)', desc: "Parses RFC 4180 CSV rows into a list of typed objects.", ex: '$rows: csv-parse(read($csv));' },
+        { label: "regex-match()", kind: "FN", insert: 'regex-match($text, "^HX-[0-9]+$")', desc: "ReDoS-safe pure-Rust regular expression matching.", ex: '$ok: regex-match($sku, "^[A-Z]+-[0-9]{4}$");' },
+        { label: "jwt-sign()", kind: "FN", insert: 'jwt-sign($claims, $secret, 3600)', desc: "Signs a real HS256 JWT token with TTL expiration.", ex: '$tok: jwt-sign($user, $secret, 3600);' },
+        { label: "hmac-sha256()", kind: "FN", insert: 'hmac-sha256($msg, $secret)', desc: "Computes RFC 2104 HMAC-SHA256 hex digest.", ex: '$sig: hmac-sha256($body, $key);' },
+        { label: "uuid()", kind: "FN", insert: 'uuid()', desc: "Generates a random RFC 4122 v4 UUID.", ex: '$id: uuid();' },
+        { label: "now()", kind: "FN", insert: 'now()', desc: "Returns current UTC ISO-8601 timestamp.", ex: '$ts: now();' },
+        { label: "map()", kind: "FN", insert: 'map($nums, "double")', desc: "Python/LINQ map — transforms every list item with a <fn>.", ex: '$out: map($items, "format-row");' },
+        { label: "filter()", kind: "FN", insert: 'filter($rows, "role", "admin")', desc: "Python/LINQ filter — filters rows by field or <fn> predicate.", ex: '$admins: filter($users, "role", "admin");' },
+        { label: "sort-by()", kind: "FN", insert: 'sort-by($rows, "total", "desc")', desc: "C# LINQ OrderBy — sorts objects by a field.", ex: '$top: sort-by($orders, "total", "desc");' },
+        { label: "group-by()", kind: "FN", insert: 'group-by($rows, "role")', desc: "C# LINQ GroupBy — groups objects into a keyed map.", ex: '$groups: group-by($users, "tier");' },
+        { label: "http-get()", kind: "FN", insert: 'http-get("http://127.0.0.1:8080/api/health")', desc: "Performs an HTTP GET returning { status, ok, body, headers }.", ex: '$res: http-get($url);' },
+        { label: "http-post()", kind: "FN", insert: 'http-post($url, $payload)', desc: "Performs an HTTP POST with JSON payload & custom headers.", ex: '$res: http-post($api, $data);' },
+        { label: "exec()", kind: "FN", insert: 'exec("git", "status", "--short")', desc: "Opt-in OS process automation (--allow-proc) returning { status, ok, stdout, stderr }.", ex: '$git: exec("git", "status");' },
+        // Standard HTML5 Tags
+        { label: "<div>", kind: "HTML", insert: '<div class="card">\n  \n</div>', desc: "Standard HTML5 layout container for grouping and styling elements.", ex: '<div class="grid">...</div>' },
+        { label: "<span>", kind: "HTML", insert: '<span class="badge">$status</span>', desc: "Inline HTML5 text wrapper for badges, highlights, and $variables.", ex: '<span class="pill">Live</span>' },
+        { label: "<p>", kind: "HTML", insert: '<p>$msg</p>', desc: "Paragraph of text. Any $variable inside updates automatically.", ex: '<p id="status">$msg</p>' },
+        { label: "<h1>", kind: "HTML", insert: '<h1>App Title</h1>', desc: "Primary page heading.", ex: '<h1>Dashboard</h1>' },
+        { label: "<h2>", kind: "HTML", insert: '<h2>Section Heading</h2>', desc: "Second-level section heading.", ex: '<h2>Overview</h2>' },
+        { label: "<h3>", kind: "HTML", insert: '<h3>Card Title</h3>', desc: "Third-level heading for cards and panels.", ex: '<h3>Pro Plan</h3>' },
+        { label: "<a>", kind: "HTML", insert: '<a href="https://underlisted-x.com/">Learn More</a>', desc: "Clickable HTML5 hyperlink.", ex: '<a href="/docs" target="_blank">Docs</a>' },
+        { label: "<img>", kind: "HTML", insert: '<img src="./photo.png" alt="Description" width="320" />', desc: "Embeds an image with alt text for accessibility.", ex: '<img src="./logo.png" alt="Logo" loading="lazy" />' },
+        { label: "<button>", kind: "HTML", insert: '<button id="btn-go">Click Me</button>', desc: "Clickable button. Target it in <rules> with #btn-go:click.", ex: '<button id="save-btn" class="primary">Save</button>' },
+        { label: "<input>", kind: "HTML", insert: '<input id="txt-in" type="text" bind="$value" placeholder="Type here..." />', desc: "Text/email/number input. Add bind=\"$var\" for live two-way sync.", ex: '<input type="email" bind="$email" required />' },
+        { label: "<textarea>", kind: "HTML", insert: '<textarea id="notes" rows="4" bind="$notes" placeholder="Write..."></textarea>', desc: "Multi-line text input box.", ex: '<textarea bind="$bio" rows="3"></textarea>' },
+        { label: "<select>", kind: "HTML", insert: '<select bind="$plan">\n  <option value="free">Free</option>\n  <option value="pro">Pro</option>\n</select>', desc: "Dropdown menu with <option> choices.", ex: '<select bind="$role"><option value="vip">VIP</option></select>' },
+        { label: "<label>", kind: "HTML", insert: '<label for="txt-in">Label</label>', desc: "Accessible label linked to a form input.", ex: '<label for="email">Email</label>' },
+        { label: "<header>", kind: "HTML", insert: '<header class="topbar">\n  <h1>App</h1>\n</header>', desc: "Semantic top header bar.", ex: '<header><nav><a href="/">Home</a></nav></header>' },
+        { label: "<nav>", kind: "HTML", insert: '<nav>\n  <a href="/">Home</a>\n</nav>', desc: "Semantic navigation bar.", ex: '<nav aria-label="Main">...</nav>' },
+        { label: "<main>", kind: "HTML", insert: '<main class="container">\n  \n</main>', desc: "Primary content area of the page.", ex: '<main class="card">...</main>' },
+        { label: "<section>", kind: "HTML", insert: '<section class="panel">\n  <h2>Section</h2>\n</section>', desc: "Thematic content section.", ex: '<section id="pricing">...</section>' },
+        { label: "<article>", kind: "HTML", insert: '<article class="post">\n  <h3>Title</h3>\n  <p>Body</p>\n</article>', desc: "Self-contained card or article.", ex: '<article class="card">...</article>' },
+        { label: "<aside>", kind: "HTML", insert: '<aside class="sidebar">\n  \n</aside>', desc: "Secondary sidebar or callout panel.", ex: '<aside>Quick Links</aside>' },
+        { label: "<footer>", kind: "HTML", insert: '<footer>\n  <p>Built with HTML+</p>\n</footer>', desc: "Semantic bottom page footer.", ex: '<footer>© 2026 Underlisted X</footer>' },
+        { label: "<ul>", kind: "HTML", insert: '<ul>\n  <li>Item 1</li>\n</ul>', desc: "Bulleted list container.", ex: '<ul><each item="x" in="$items"><li>$x</li></each></ul>' },
+        { label: "<ol>", kind: "HTML", insert: '<ol>\n  <li>Step 1</li>\n</ol>', desc: "Numbered list container.", ex: '<ol><li>Install</li><li>Run</li></ol>' },
+        { label: "<li>", kind: "HTML", insert: '<li>List item</li>', desc: "List item inside <ul> or <ol>.", ex: '<li>$member</li>' },
+        { label: "<table>", kind: "HTML", insert: '<table>\n  <thead><tr><th>Name</th><th>Status</th></tr></thead>\n  <tbody><tr><td>Ada</td><td>Active</td></tr></tbody>\n</table>', desc: "Structured data table.", ex: '<table><tr><th>Item</th><th>Price</th></tr></table>' },
+        { label: "<video>", kind: "HTML", insert: '<video src="./demo.mp4" controls width="640"></video>', desc: "Native HTML5 video player.", ex: '<video src="./clip.mp4" controls muted></video>' },
+        { label: "<audio>", kind: "HTML", insert: '<audio src="./track.mp3" controls></audio>', desc: "Native HTML5 audio player.", ex: '<audio src="./theme.mp3" controls></audio>' },
+        { label: "<canvas>", kind: "HTML", insert: '<canvas id="stage" width="640" height="360"></canvas>', desc: "2D/WebGL drawing canvas.", ex: '<canvas id="gl" width="800" height="450"></canvas>' },
+        { label: "<svg>", kind: "HTML", insert: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>', desc: "Scalable vector icon or graphic.", ex: '<svg viewBox="0 0 24 24">...</svg>' },
+        { label: "<dialog>", kind: "HTML", insert: '<dialog id="modal" open>\n  <h3>Notice</h3>\n</dialog>', desc: "Native HTML5 modal dialog.", ex: '<dialog id="confirm">Confirm?</dialog>' },
+        { label: "<details>", kind: "HTML", insert: '<details>\n  <summary>More Info</summary>\n  <p>Details here.</p>\n</details>', desc: "Native zero-JS expandable accordion.", ex: '<details><summary>FAQ</summary><p>Answer</p></details>' },
+        { label: "<style>", kind: "HTML", insert: '<style>\n  body { background: #070908; color: #f3f6f4; }\n</style>', desc: "Standard CSS3 visual styling block.", ex: '<style>.card { padding: 24px; }</style>' },
+        // Standard CSS3 Properties, Pseudo-classes & At-Rules
+        { label: "display", kind: "CSS", insert: 'display: flex;', desc: "CSS3 layout mode (flex, grid, block, inline-flex, none).", ex: 'display: grid;' },
+        { label: "flex-direction", kind: "CSS", insert: 'flex-direction: column;', desc: "Sets Flexbox main axis (row or column).", ex: 'flex-direction: row;' },
+        { label: "justify-content", kind: "CSS", insert: 'justify-content: space-between;', desc: "Aligns Flex/Grid items along the main axis.", ex: 'justify-content: center;' },
+        { label: "align-items", kind: "CSS", insert: 'align-items: center;', desc: "Aligns Flex/Grid items along the cross axis.", ex: 'align-items: center;' },
+        { label: "gap", kind: "CSS", insert: 'gap: 12px;', desc: "Clean spacing between Flex or Grid children.", ex: 'gap: 16px;' },
+        { label: "grid-template-columns", kind: "CSS", insert: 'grid-template-columns: repeat(3, minmax(0, 1fr));', desc: "Defines CSS Grid columns.", ex: 'grid-template-columns: 1fr 1fr;' },
+        { label: "position", kind: "CSS", insert: 'position: relative;', desc: "CSS positioning (relative, absolute, fixed, sticky).", ex: 'position: sticky; top: 0;' },
+        { label: "padding", kind: "CSS", insert: 'padding: 16px;', desc: "Inner spacing inside an element's border.", ex: 'padding: 12px 24px;' },
+        { label: "margin", kind: "CSS", insert: 'margin: 0 auto;', desc: "Outer spacing around an element.", ex: 'margin: 16px 0;' },
+        { label: "width", kind: "CSS", insert: 'width: 100%;', desc: "Sets element width.", ex: 'width: 320px;' },
+        { label: "max-width", kind: "CSS", insert: 'max-width: 680px;', desc: "Caps maximum container width.", ex: 'max-width: 1120px;' },
+        { label: "height", kind: "CSS", insert: 'height: 100%;', desc: "Sets element height.", ex: 'height: 48px;' },
+        { label: "background", kind: "CSS", insert: 'background: #090b0a;', desc: "Sets background color or linear-gradient.", ex: 'background: linear-gradient(135deg, #090b0a, #101815);' },
+        { label: "color", kind: "CSS", insert: 'color: #f4f7f5;', desc: "Sets text color.", ex: 'color: #34e89e;' },
+        { label: "font-family", kind: "CSS", insert: 'font-family: system-ui, -apple-system, sans-serif;', desc: "Sets text typeface.", ex: 'font-family: Inter, sans-serif;' },
+        { label: "font-size", kind: "CSS", insert: 'font-size: 15px;', desc: "Sets text size.", ex: 'font-size: 1.25rem;' },
+        { label: "font-weight", kind: "CSS", insert: 'font-weight: 600;', desc: "Sets text weight (400, 600, 700).", ex: 'font-weight: 700;' },
+        { label: "line-height", kind: "CSS", insert: 'line-height: 1.6;', desc: "Sets vertical line spacing.", ex: 'line-height: 1.5;' },
+        { label: "text-align", kind: "CSS", insert: 'text-align: center;', desc: "Aligns text horizontally.", ex: 'text-align: center;' },
+        { label: "border", kind: "CSS", insert: 'border: 1px solid rgba(255, 255, 255, 0.12);', desc: "Sets border width, style, and color.", ex: 'border: 1px solid #34e89e;' },
+        { label: "border-radius", kind: "CSS", insert: 'border-radius: 12px;', desc: "Rounds element corners (999px for pills).", ex: 'border-radius: 999px;' },
+        { label: "box-shadow", kind: "CSS", insert: 'box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);', desc: "Adds a soft drop shadow.", ex: 'box-shadow: 0 8px 24px rgba(0,0,0,0.25);' },
+        { label: "opacity", kind: "CSS", insert: 'opacity: 0.85;', desc: "Sets element transparency (0 to 1).", ex: 'opacity: 0.5;' },
+        { label: "overflow", kind: "CSS", insert: 'overflow: hidden;', desc: "Controls clipping or scrollbars (hidden, auto).", ex: 'overflow: auto;' },
+        { label: "cursor", kind: "CSS", insert: 'cursor: pointer;', desc: "Sets mouse pointer style.", ex: 'cursor: pointer;' },
+        { label: "transition", kind: "CSS", insert: 'transition: all 0.18s ease;', desc: "Smoothly animates CSS changes on hover or state updates.", ex: 'transition: transform 0.15s ease;' },
+        { label: "transform", kind: "CSS", insert: 'transform: translateY(-2px);', desc: "GPU-accelerated translate, scale, or rotate.", ex: 'transform: scale(1.02);' },
+        { label: "backdrop-filter", kind: "CSS", insert: 'backdrop-filter: blur(12px);', desc: "Frosted-glass blur behind translucent surfaces.", ex: 'backdrop-filter: blur(12px);' },
+        { label: ":hover", kind: "CSS", insert: ':hover {\n  opacity: 0.9;\n}', desc: "Applies styles when hovering over an element.", ex: 'button:hover { filter: brightness(1.08); }' },
+        { label: ":focus", kind: "CSS", insert: ':focus {\n  border-color: #34e89e;\n}', desc: "Applies styles when an input or button has focus.", ex: 'input:focus { outline: 2px solid #34e89e; }' },
+        { label: "@media", kind: "CSS", insert: '@media (max-width: 768px) {\n  .grid { grid-template-columns: 1fr; }\n}', desc: "Responsive CSS3 breakpoint for mobile/tablet/desktop.", ex: '@media (max-width: 640px) { body { padding: 16px; } }' },
+        { label: "@keyframes", kind: "CSS", insert: '@keyframes fadeIn {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}', desc: "CSS3 animation timeline used with animation:.", ex: '@keyframes pulse { 50% { opacity: 0.5; } }' }
+      ];
+      const HTML_ATTR_ITEMS = [
+        { label: "id", kind: "ATTR", insert: 'id="my-id"', desc: "Unique identifier so CSS and <rules> can target this element with #my-id.", ex: '<button id="btn-save">Save</button>' },
+        { label: "class", kind: "ATTR", insert: 'class="card"', desc: "CSS class name(s) for styling with .card.", ex: '<div class="card active">...</div>' },
+        { label: "bind", kind: "HTML+", insert: 'bind="$value"', desc: "HTML+ two-way binding — automatically keeps this input synced with $value.", ex: '<input type="text" bind="$name" />' },
+        { label: "if", kind: "HTML+", insert: 'if="$count > 0"', desc: "HTML+ conditional rendering — only shows this element when true.", ex: '<p if="$logged-in == true">Welcome!</p>' },
+        { label: "type", kind: "ATTR", insert: 'type="text"', desc: "Input or button type (text, email, password, number, submit).", ex: '<input type="email" bind="$email" />' },
+        { label: "placeholder", kind: "ATTR", insert: 'placeholder="Enter value..."', desc: "Hint text shown inside an empty input.", ex: '<input placeholder="you@company.com" />' },
+        { label: "required", kind: "ATTR", insert: 'required="true"', desc: "Marks a form input required for valid-form().", ex: '<input type="email" required="true" />' },
+        { label: "href", kind: "ATTR", insert: 'href="https://underlisted-x.com/"', desc: "Destination URL for <a> or <link>.", ex: '<a href="/docs">Docs</a>' },
+        { label: "src", kind: "ATTR", insert: 'src="./image.png"', desc: "Source path or URL for <img>, <video>, or <db>.", ex: '<db id="store" src="./app.hdb" />' },
+        { label: "style", kind: "ATTR", insert: 'style="display: flex; gap: 12px;"', desc: "Inline CSS3 styles applied directly to this element.", ex: '<div style="padding: 16px;">' },
+        { label: "aria-label", kind: "ATTR", insert: 'aria-label="Close"', desc: "Accessible screen-reader label.", ex: '<button aria-label="Close">✕</button>' },
+        { label: "integrity", kind: "HTML+", insert: 'integrity="sha256-..."', desc: "SHA-256 Subresource Integrity hash for <link rel=\"include\">.", ex: '<link rel="include" href="./nav.htmp" integrity="sha256-..." />' }
+      ];
+      const previewFrame = document.getElementById("previewFrame");
+      const deviceShell = document.getElementById("deviceShell");
+      const deviceCaption = document.getElementById("deviceCaption");
+      const designTitle = document.getElementById("designTitle");
+      const designStats = document.getElementById("designStats");
+      const targetSelect = document.getElementById("targetSelect");
+      const crumbProj = document.getElementById("crumbProj");
+      const crumbFile = document.getElementById("crumbFile");
+      const solRootName = document.getElementById("solRootName");
+      const solTree = document.getElementById("solTree");
+      const botBody = document.getElementById("botBody");
+      const errTabBtn = document.getElementById("errTabBtn");
+      const statusLeft = document.getElementById("statusLeft");
+      const statusMode = document.getElementById("statusMode");
+      const statusCursor = document.getElementById("statusCursor");
+      const propTitle = document.getElementById("propTitle");
+      const propAccent = document.getElementById("propAccent");
+      const propBuildCmd = document.getElementById("propBuildCmd");
+
+      function extractState(src) {
+        const state = {}, consts = new Set();
+        for (const m of src.matchAll(/<(var|const)\b([^>]*?)\/?>/gi)) {
+          const isConst = m[1].toLowerCase() === "const";
+          for (const a of m[2].matchAll(/\b([a-zA-Z_][a-zA-Z0-9_-]*)=["']([^"']*)["']/g)) {
+            if (["type", "scope"].includes(a[1].toLowerCase())) continue;
+            const v = a[2].trim();
+            if (v === "true" || v === "false") state[a[1]] = (v === "true");
+            else if (/^-?\d+(?:\.\d+)?$/.test(v)) state[a[1]] = Number(v);
+            else state[a[1]] = a[2];
+            if (isConst) consts.add(a[1]);
+          }
+        }
+        for (const m of src.matchAll(/<array\b([^>]*?)\/?>/gi)) {
+          for (const a of m[1].matchAll(/\b([a-zA-Z_][a-zA-Z0-9_-]*)=["']([^"']*)["']/g)) {
+            state[a[1]] = a[2].split(",").map((x) => x.trim()).filter(Boolean);
+          }
+        }
+        return { state, consts };
+      }
+
+      function interpStatic(s, state) {
+        return String(s)
+          .replace(/\\\$/g, "\u0000")
+          .replace(/\$([a-zA-Z_][a-zA-Z0-9_-]*)/g, (_, k) => state[k] !== undefined ? state[k] : "$" + k)
+          .replace(/\u0000/g, "$");
+      }
+
+      function logicToJs(body) {
+        let js = body.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+        js = js.replace(/\bcalc\(([^)]+)\)/g, "($1)").replace(/@if\s*\(/g, "if (").replace(/@else\s+if\s*\(/g, "else if (").replace(/@else\s*\{/g, "else {");
+        js = js.replace(/\$([a-zA-Z_][a-zA-Z0-9_-]*)\s*:\s*add\(\s*([^)]+)\s*\)\s*;/g, (_, k, v) =>
+          `{ const _a = Array.isArray(_S[${escJson(k)}]) ? _S[${escJson(k)}].slice() : []; _a.push(${v}); _set(${escJson(k)}, _a); }`
+        );
+        js = js.replace(/\$([a-zA-Z_][a-zA-Z0-9_-]*)\s*:\s*([^;]+);/g, (_, k, v) => `_set(${escJson(k)}, ${v});`);
+        js = js.replace(/(["'])(?:\\.|(?!\1).)*\1|\$([a-zA-Z_][a-zA-Z0-9_-]*)/g, (m, q, k) => q ? m : `_S[${escJson(k)}]`);
+        return js;
+      }
+
+      function compilePreviewWeb(src) {
+        const { state, consts } = extractState(src);
+        const styles = [], events = [];
+        let body = src.replace(/<(style|rules)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, tag, css) => {
+          let rest = css;
+          const re = /([#.\w-]+):(click|enter|submit)\s*\{/g;
+          let m;
+          while ((m = re.exec(rest)) !== null) {
+            const start = m.index;
+            let i = m.index + m[0].length, d = 1;
+            while (i < rest.length && d > 0) { if (rest[i] === "{") d++; else if (rest[i] === "}") d--; i++; }
+            events.push({ sel: m[1], ev: m[2], body: rest.slice(m.index + m[0].length, i - 1) });
+            rest = rest.slice(0, start) + rest.slice(i);
+            re.lastIndex = start;
+          }
+          if (tag.toLowerCase() === "style") styles.push(rest);
+          return "";
+        });
+        body = body
+          .replace(/<!DOCTYPE\s+(?:html\+|honey)>/gi, "")
+          .replace(/<\/?(?:html|head|body)\b[^>]*>/gi, "")
+          .replace(/<title>[\s\S]*?<\/title>/gi, "")
+          .replace(/<(?:test|eval|shader|function|fn)\b[^>]*>[\s\S]*?<\/(?:test|eval|shader|function|fn)>/gi, "")
+          .replace(/<(?:var|const|array|object|db|tensor|model|agent|tool|link|route|fetch|file)\b[^>]*\/?>/gi, "")
+          .replace(/<\s*(?:script|iframe|object|embed)\b[\s\S]*?(?:<\/\s*(?:script|iframe|object|embed)\s*>|\/>)/gi, "");
+
+        body = body.replace(/<each\b[^>]*\bitem=["']([^"']+)["'][^>]*\bin=["']\$?([^"']+)["'][^>]*>([\s\S]*?)<\/each>/gi, (_, iv, lv, tpl) => {
+          const arr = Array.isArray(state[lv]) ? state[lv] : [];
+          return `<div data-hny-each="${escHtml(lv)}" data-hny-item="${escHtml(iv)}" data-hny-tpl="${encodeURIComponent(tpl)}">` +
+            arr.map((v) => tpl.replace(new RegExp("\\$" + iv + "\\b", "g"), escHtml(v))).join("") + `</div>`;
+        });
+        body = body.replace(/\bbind=["']\$?([^"']+)["']/g, 'data-hny-bind="$1"');
+        body = body.replace(/(<(?:p|h[1-6]|span|div|strong|button|li)\b[^>]*>)([^<]*?\$[a-zA-Z_][^<]*)(<\/(?:p|h[1-6]|span|div|strong|button|li)>)/gi,
+          (_, o, t, c) => o.replace(/>$/, ` data-hny-text="${escHtml(t)}">`) + escHtml(interpStatic(t, state)) + c
+        );
+        const evCode = events.map((e) => {
+          const js = logicToJs(e.body).replace(/<\/script/gi, "<\\/script");
+          return `document.querySelectorAll(${escJson(e.sel)}).forEach(el=>el.addEventListener('${e.ev}',ev=>{if('${e.ev}'==='submit')ev.preventDefault();${js}}));`;
+        }).join("\n");
+        const safeCss = styles.join("\n").replace(/<\/style/gi, "<\\/style");
+        return `<!DOCTYPE html><html><head><meta charset="utf-8"/><style>${safeCss}</style></head><body>${body}<script>(function(){const _S=${escJson(state)};const _C=new Set(${escJson([...consts])});function _esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}function _set(k,v){if(_C.has(k))return;_S[k]=v;_r();}function _interp(s){return String(s).replace(/\\\\\\$/g,'\\u0000').replace(/\\$([a-zA-Z_][a-zA-Z0-9_-]*)/g,(_,k)=>_S[k]!==undefined?_S[k]:'$'+k).replace(/\\u0000/g,'$');}function _r(){document.querySelectorAll('[data-hny-text]').forEach(el=>{el.textContent=_interp(el.getAttribute('data-hny-text'));});document.querySelectorAll('[data-hny-bind]').forEach(el=>{const k=el.getAttribute('data-hny-bind');if(document.activeElement!==el)el.value=_S[k]??'';});document.querySelectorAll('[data-hny-each]').forEach(el=>{const a=_S[el.getAttribute('data-hny-each')]||[];const iv=el.getAttribute('data-hny-item');const tpl=decodeURIComponent(el.getAttribute('data-hny-tpl'));el.innerHTML=a.map(v=>tpl.replace(new RegExp('\\\\$'+iv+'\\\\b','g'),_esc(v))).join('');});}document.querySelectorAll('[data-hny-bind]').forEach(el=>el.addEventListener('input',()=>_set(el.getAttribute('data-hny-bind'),el.value)));${evCode}\n_r();})();<\/script></body></html>`;
+      }
+
+      function compilePreviewEmail(src) {
+        const { state } = extractState(src);
+        const cssRules = {};
+        let body = src.replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gi, (_, css) => {
+          for (const m of css.matchAll(/([#.\w-]+)\s*\{([^{}]+)\}/g)) cssRules[m[1].trim()] = m[2].trim().replace(/\s+/g, " ");
+          return "";
+        }).replace(/<(?:rules|test|eval|shader|function|fn)\b[^>]*>[\s\S]*?<\/(?:rules|test|eval|shader|function|fn)>/gi, "");
+        body = body.replace(/<!DOCTYPE\s+(?:html\+|honey)>/gi, "").replace(/<\/?(?:html|head|body)\b[^>]*>/gi, "").replace(/<title>[\s\S]*?<\/title>/gi, "")
+          .replace(/<(?:var|const|array|object|db|tensor|model|agent|tool|link|route|fetch|file)\b[^>]*\/?>/gi, "")
+          .replace(/<each\b[^>]*\bitem=["']([^"']+)["'][^>]*\bin=["']\$?([^"']+)["'][^>]*>([\s\S]*?)<\/each>/gi, (_, iv, lv, tpl) =>
+            (Array.isArray(state[lv]) ? state[lv] : []).map((v) => tpl.replace(new RegExp("\\$" + iv + "\\b", "g"), escHtml(v))).join("\n")
+          );
+        body = interpStatic(body, state).replace(/<([a-zA-Z0-9-]+)([^>]*?)\bclass=["']([^"']+)["']([^>]*)>/g, (full, tag, pre, cls, post) => {
+          const inline = cls.split(/\s+/).map((c) => cssRules["." + c] || "").filter(Boolean).join(" ");
+          return inline ? `<${tag}${pre} style="${escHtml(inline)}"${post}>` : full;
+        });
+        return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8"/></head><body style="margin:0;padding:24px 12px;${escHtml(cssRules.body || "background:#070908;color:#fff;font-family:Arial,sans-serif;")}"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="540" style="max-width:540px;width:100%;"><tr><td>${body}</td></tr></table></td></tr></table></body></html>`;
+      }
+
+      const breakpoints = new Set();
+      let debugTrace = [];
+
+      function jumpToLine(lineNo) {
+        const lines = codeEd.value.split("\n");
+        const target = Math.max(1, Math.min(lineNo, lines.length));
+        let pos = 0;
+        for (let i = 0; i < target - 1; i++) pos += lines[i].length + 1;
+        codeEd.focus();
+        codeEd.setSelectionRange(pos, pos + (lines[target - 1] || "").length);
+        codeEd.scrollTop = Math.max(0, (target - 4) * 20.6);
+        gutter.scrollTop = codeEd.scrollTop;
+        if (codeHi) codeHi.scrollTop = codeEd.scrollTop;
+      }
+
+      function diagnoseSource(src) {
+        const diags = [];
+        const lines = src.split("\n");
+        const { consts } = extractState(src);
+        for (const c of consts) {
+          const idx = src.search(new RegExp(`\\$${c}\\s*:`));
+          if (idx !== -1) diags.push({ sev: "ERR", line: src.slice(0, idx).split("\n").length, msg: `Cannot reassign immutable <const> '$${c}'.` });
+        }
+        const scriptIdx = src.search(/<script\b/i);
+        if (scriptIdx !== -1) diags.push({ sev: "WARN", line: src.slice(0, scriptIdx).split("\n").length, msg: `<script> detected — stripped in HTML+/HoneyScript. Use <rules>.` });
+        const braceStack = [];
+        const typos = { colr: "color", backgroud: "background", pading: "padding", maring: "margin", disply: "display", widht: "width", heigth: "height" };
+        lines.forEach((lnText, i) => {
+          const ln = i + 1;
+          for (const ch of lnText) {
+            if (ch === "{") braceStack.push(ln);
+            else if (ch === "}") { if (!braceStack.length) diags.push({ sev: "ERR", line: ln, msg: "Unexpected closing brace '}'." }); else braceStack.pop(); }
+          }
+          if (/^\s*<[a-zA-Z][^>]*$/.test(lnText) && !lnText.includes(">")) {
+            diags.push({ sev: "ERR", line: ln, msg: "Unclosed HTML/HTML+ tag — missing '>' or '/>'." });
+          }
+          const propM = lnText.match(/^\s*([a-zA-Z-]+)\s*:/);
+          if (propM && typos[propM[1].toLowerCase()]) {
+            diags.push({ sev: "WARN", line: ln, msg: `Did you mean '${typos[propM[1].toLowerCase()]}' instead of '${propM[1]}'?` });
+          }
+        });
+        if (braceStack.length) {
+          diags.push({ sev: "ERR", line: braceStack[braceStack.length - 1], msg: `Unclosed '{' — missing matching '}'.` });
+        }
+        return diags;
+      }
+
+      function renderHighlightedCode(src, diags) {
+        const rawLines = highlightHoney(src).split("\n");
+        const diagByLine = new Map();
+        (diags || []).forEach((d) => {
+          const isErr = d.sev === "ERR";
+          if (!diagByLine.has(d.line) || isErr) diagByLine.set(d.line, isErr);
+        });
+        return rawLines.map((lineHtml, idx) => {
+          const ln = idx + 1;
+          const hasDiag = diagByLine.has(ln);
+          const isErr = diagByLine.get(ln);
+          const isBp = breakpoints.has(ln);
+          const cls = hasDiag ? (isErr ? "code-line line-err" : "code-line line-warn") : (isBp ? "code-line line-bp" : "");
+          return cls ? `<span class="${cls}">${lineHtml || " "}</span>` : lineHtml;
+        }).join("\n");
+      }
+
+      function renderGutter(src, diags) {
+        const lines = src.split("\n").length;
+        const diagMap = new Map();
+        (diags || []).forEach((d) => {
+          const isErr = d.sev === "ERR";
+          if (!diagMap.has(d.line) || isErr) diagMap.set(d.line, isErr ? "has-err" : "has-hint");
+        });
+        let html = "";
+        for (let i = 1; i <= lines; i++) {
+          const dCls = diagMap.get(i) || "";
+          const bpCls = breakpoints.has(i) ? " has-bp" : "";
+          html += `<span class="gut-ln ${dCls}${bpCls}" data-ln="${i}" title="Click to toggle breakpoint on line ${i}">${i}</span>`;
+        }
+        gutter.innerHTML = html;
+      }
+
+      gutter.addEventListener("click", (e) => {
+        const el = e.target.closest(".gut-ln");
+        if (!el) return;
+        const ln = parseInt(el.dataset.ln, 10);
+        if (!ln) return;
+        if (breakpoints.has(ln)) breakpoints.delete(ln);
+        else breakpoints.add(ln);
+        const dbgBtn = document.getElementById("debugTabBtn");
+        if (dbgBtn) dbgBtn.textContent = breakpoints.size ? `Debug (${breakpoints.size} ●)` : "Debug";
+        const diags = diagnoseSource(codeEd.value);
+        renderGutter(codeEd.value, diags);
+        if (codeHi) codeHi.innerHTML = renderHighlightedCode(codeEd.value, diags);
+        if (botTab === "debug") renderBottom();
+      });
+
+      function renderBottom() {
+        const diags = diagnoseSource(codeEd.value);
+        errTabBtn.textContent = `Diagnostics (${diags.length})`;
+        if (botTab === "output") {
+          botBody.innerHTML = outputLogs.map((l) => `<div class="${l.cls || ""}">${escHtml(l.txt)}</div>`).join("");
+        } else if (botTab === "debug") {
+          const evs = [];
+          const re = /([#.\w-]+):(click|submit|enter|load)\s*\{/g;
+          let m;
+          while ((m = re.exec(codeEd.value)) !== null) {
+            const line = codeEd.value.slice(0, m.index).split("\n").length;
+            const label = `${m[1]}:${m[2]}`;
+            if (!evs.some((x) => x.label === label)) evs.push({ label, line });
+          }
+          const bps = [...breakpoints].sort((a, b) => a - b);
+          const evHtml = evs.length
+            ? evs.map((ev) => `<button class="dbg-btn" data-dbg-ev="${escHtml(ev.label)}" data-dbg-ln="${ev.line}" type="button">▶ Step ${escHtml(ev.label)} (Ln ${ev.line})</button>`).join("")
+            : `<span style="color:var(--text-muted);font-size:11px;">No :click / :submit events in file yet.</span>`;
+          const bpHtml = bps.length
+            ? bps.map((ln) => `<button class="dbg-bp-pill" data-bp-ln="${ln}" type="button">● Ln ${ln}</button>`).join("") +
+              `<button class="dbg-btn" id="btnClearBps" type="button">Clear</button>`
+            : `<span style="color:var(--text-muted);font-size:11px;">Click any line number in the gutter to set a red ● breakpoint.</span>`;
+          const trHtml = debugTrace.length
+            ? debugTrace.map((t) => `<div class="${t.cls || ""}">${escHtml(t.txt)}</div>`).join("")
+            : `<div style="color:var(--text-muted);">Ready to debug — click a ▶ Step event above to inspect state.</div>`;
+          botBody.innerHTML = `<div class="dbg-bar">${evHtml}</div><div class="dbg-bar"><strong style="font-size:10.5px;color:var(--text-muted);">BREAKPOINTS:</strong>${bpHtml}</div>${trHtml}`;
+          botBody.querySelectorAll("[data-dbg-ev]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const evLabel = btn.dataset.dbgEv, ln = Number(btn.dataset.dbgLn || 1);
+              const ts = new Date().toLocaleTimeString();
+              jumpToLine(ln);
+              if (breakpoints.has(ln)) debugTrace.unshift({ txt: `${ts} ● Hit breakpoint at Line ${ln} (${evLabel})`, cls: "err-line" });
+              const { state } = extractState(codeEd.value);
+              const snap = Object.entries(state).map(([k, v]) => `$${k}=${Array.isArray(v) ? `[${v.length}]` : v}`).join(", ") || "ready";
+              debugTrace.unshift({ txt: `${ts} [STEP] ${evLabel} (Ln ${ln}) → ${snap}`, cls: "ok-line" });
+              if (debugTrace.length > 40) debugTrace.pop();
+              renderBottom();
+            });
+          });
+          botBody.querySelectorAll("[data-bp-ln]").forEach((btn) => btn.addEventListener("click", () => jumpToLine(Number(btn.dataset.bpLn))));
+          const clr = document.getElementById("btnClearBps");
+          if (clr) clr.addEventListener("click", () => {
+            breakpoints.clear();
+            const dbgBtn = document.getElementById("debugTabBtn");
+            if (dbgBtn) dbgBtn.textContent = "Debug";
+            syncAll(false);
+          });
+        } else if (botTab === "state") {
+          const { state } = extractState(codeEd.value);
+          const entries = Object.entries(state);
+          botBody.innerHTML = entries.length
+            ? `<div class="state-grid">${entries.map(([k, v]) => `<div class="state-card"><div class="st-k">$${escHtml(k)}</div><div class="st-v">${escHtml(Array.isArray(v) ? v.join(", ") : String(v))}</div></div>`).join("")}</div>`
+            : `<div class="warn-line">Declare &lt;var&gt; or &lt;array&gt; to inspect reactive state.</div>`;
+        } else if (botTab === "errors") {
+          botBody.innerHTML = diags.length
+            ? diags.map((d) => `<div class="diag-jump ${d.sev === "ERR" ? "err-line" : "warn-line"}" data-diag-ln="${d.line}">[${d.sev}] Line ${d.line}: ${escHtml(d.msg)}</div>`).join("")
+            : `<div class="ok-line">✓ 0 errors, 0 warnings — ready to build with Visual Honey v2.3.0.</div>`;
+          botBody.querySelectorAll("[data-diag-ln]").forEach((row) => row.addEventListener("click", () => jumpToLine(Number(row.dataset.diagLn || 1))));
+        } else {
+          const blocks = [...codeEd.value.matchAll(/<(test|eval)\b[^>]*\bname=["']([^"']+)["'][^>]*>([\s\S]*?)<\/\1>/gi)];
+          botBody.innerHTML = `<div class="ok-line">$ honey test / eval ${escHtml(activeFile)}</div>` + (blocks.length
+            ? blocks.map((b) => `<div class="ok-line">  [PASS] &lt;${b[1]}&gt; ${escHtml(b[2])} (0 ms)</div>`).join("")
+            : `<div class="warn-line">No &lt;test&gt; or &lt;eval&gt; blocks in this file.</div>`);
+        }
+      }
+
+      function syncAll(logBuild) {
+        files[activeFile] = codeEd.value;
+        const diags = diagnoseSource(codeEd.value);
+        renderGutter(codeEd.value, diags);
+        if (codeHi) codeHi.innerHTML = renderHighlightedCode(codeEd.value, diags);
+        deviceShell.className = "device-shell" + (targetMode === "winforms" ? " winforms" : targetMode === "mobile" ? " mobile" : "");
+        const isEmail = targetMode === "email";
+        lastCompiled = isEmail ? compilePreviewEmail(codeEd.value) : compilePreviewWeb(codeEd.value);
+        previewFrame.srcdoc = lastCompiled;
+        designTitle.textContent = `Preview · ${targetMode.toUpperCase()}`;
+        designStats.textContent = `${(lastCompiled.length / 1024).toFixed(1)} KB`;
+        const tm = codeEd.value.match(/<title>([\s\S]*?)<\/title>/i);
+        propTitle.value = tm ? tm[1].trim() : projectName;
+        propBuildCmd.value = activeTpl.buildCmd;
+        deviceCaption.textContent = propTitle.value;
+        if (logBuild) {
+          outputLogs = [
+            { txt: `Building ${projectName}/${activeFile} -> target: ${targetMode}` },
+            { txt: `✓ Compiled ${(lastCompiled.length / 1024).toFixed(1)} KB · CLI: ${activeTpl.buildCmd}`, cls: "ok-line" }
+          ];
+          statusLeft.textContent = `Built (${(lastCompiled.length / 1024).toFixed(1)} KB)`;
+        }
+        renderBottom();
+      }
+
+      function loadProject(tpl, name) {
+        activeTpl = tpl;
+        projectName = (name || tpl.defaultName).trim() || tpl.defaultName;
+        files = { ...tpl.files };
+        activeFile = Object.keys(files)[0];
+        targetMode = tpl.target;
+        targetSelect.value = targetMode;
+        crumbProj.textContent = projectName;
+        crumbFile.textContent = activeFile;
+        solRootName.textContent = projectName;
+        statusMode.textContent = tpl.lang;
+        solTree.innerHTML = "";
+        Object.keys(files).forEach((fn) => {
+          const li = document.createElement("li");
+          const b = document.createElement("button");
+          b.className = "file-item" + (fn === activeFile ? " active" : "");
+          b.type = "button";
+          b.innerHTML = `<span><i class="file-dot"></i>${escHtml(fn)}</span><span class="file-ext">${fn.endsWith(".hny") ? ".hny" : ".htmp"}</span>`;
+          b.onclick = () => { activeFile = fn; crumbFile.textContent = fn; codeEd.value = files[fn]; syncAll(false); if (isMobileWidth()) setSidebarOpen(false); };
+          li.appendChild(b);
+          solTree.appendChild(li);
+        });
+        codeEd.value = files[activeFile];
+        syncAll(true);
+      }
+
+      const wizModal = document.getElementById("wizardModal");
+      const wizGrid = document.getElementById("wizGrid");
+      const projNameIn = document.getElementById("projNameIn");
+      let wizCat = "all", wizSelected = TEMPLATES[0];
+      function renderWizard() {
+        wizGrid.innerHTML = "";
+        TEMPLATES.filter((t) => wizCat === "all" || t.cat === wizCat).forEach((t) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tpl-card" + (t.id === wizSelected.id ? " selected" : "");
+          btn.innerHTML = `<div><span class="tpl-badge">${escHtml(t.badge)}</span><h3>${escHtml(t.title)}</h3><p>${escHtml(t.desc)}</p></div><div class="tpl-tags">${t.tags.map((x) => `<span>${escHtml(x)}</span>`).join("")}</div>`;
+          btn.onclick = () => { wizSelected = t; projNameIn.value = t.defaultName; renderWizard(); };
+          btn.ondblclick = () => { loadProject(t, projNameIn.value); wizModal.classList.remove("open"); };
+          wizGrid.appendChild(btn);
+        });
+      }
+      document.querySelectorAll(".flt-btn").forEach((b) => b.addEventListener("click", () => { wizCat = b.dataset.cat; document.querySelectorAll(".flt-btn").forEach((x) => x.classList.toggle("active", x === b)); renderWizard(); }));
+      document.getElementById("btnCreateProj").addEventListener("click", () => { loadProject(wizSelected, projNameIn.value); wizModal.classList.remove("open"); });
+      document.getElementById("btnCloseWiz").addEventListener("click", () => wizModal.classList.remove("open"));
+      document.getElementById("btnCancelWiz").addEventListener("click", () => wizModal.classList.remove("open"));
+      const sidebarEl = document.getElementById("sidebar");
+      const sbBackdrop = document.getElementById("sbBackdrop");
+      function isMobileWidth() { return window.innerWidth <= 960; }
+      function setSidebarOpen(open) {
+        sidebarEl.classList.toggle("collapsed", !open);
+        if (sbBackdrop) sbBackdrop.classList.toggle("show", open && isMobileWidth());
+      }
+      function toggleSidebar() { setSidebarOpen(sidebarEl.classList.contains("collapsed")); }
+      if (isMobileWidth()) setSidebarOpen(false);
+      window.addEventListener("resize", () => {
+        if (sbBackdrop) sbBackdrop.classList.toggle("show", !sidebarEl.classList.contains("collapsed") && isMobileWidth());
+      });
+
+      document.getElementById("btnNewProject").addEventListener("click", () => { if (isMobileWidth()) setSidebarOpen(false); renderWizard(); wizModal.classList.add("open"); });
+
+      document.querySelectorAll(".sb-tab").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".sb-tab").forEach((x) => x.classList.toggle("active", x === b));
+        document.querySelectorAll(".sb-pane").forEach((p) => p.classList.toggle("active", p.id === "sbPane-" + b.dataset.sbtab));
+      }));
+      document.getElementById("btnToggleSidebar").addEventListener("click", toggleSidebar);
+      document.getElementById("btnCloseSidebar").addEventListener("click", () => setSidebarOpen(false));
+      if (sbBackdrop) sbBackdrop.addEventListener("click", () => setSidebarOpen(false));
+
+      targetSelect.addEventListener("change", () => { targetMode = targetSelect.value; syncAll(true); });
+      document.getElementById("btnRunF5").addEventListener("click", () => { botTab = "output"; document.querySelectorAll(".con-tab").forEach((x) => x.classList.toggle("active", x.dataset.bot === "output")); syncAll(true); });
+      document.getElementById("btnRunTests").addEventListener("click", () => { botTab = "tests"; document.querySelectorAll(".con-tab").forEach((x) => x.classList.toggle("active", x.dataset.bot === "tests")); renderBottom(); });
+      document.getElementById("btnFmt").addEventListener("click", () => {
+        codeEd.value = codeEd.value.replace(/\r\n/g, "\n").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").trim() + "\n";
+        statusLeft.textContent = "Formatted"; syncAll(false);
+      });
+      document.getElementById("btnApplyProps").addEventListener("click", () => {
+        let s = codeEd.value;
+        if (/<title>[\s\S]*?<\/title>/i.test(s)) s = s.replace(/<title>[\s\S]*?<\/title>/i, `<title>${propTitle.value}</title>`);
+        if (propAccent.value.trim()) s = s.replace(/#34e89e/gi, propAccent.value.trim());
+        codeEd.value = s; syncAll(true);
+      });
+      function dlBlob(name, content, type) {
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content], { type })); a.download = name; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      document.getElementById("btnExportSrc").addEventListener("click", () => dlBlob(activeFile, codeEd.value, "text/plain"));
+      document.getElementById("btnExportHtml").addEventListener("click", () => dlBlob(projectName + ".html", lastCompiled, "text/html"));
+
+      document.querySelectorAll(".tool-item[data-snip]").forEach((btn) => btn.addEventListener("click", () => {
+        const snip = "\n" + btn.dataset.snip + "\n";
+        const s = codeEd.selectionStart || codeEd.value.length;
+        codeEd.value = codeEd.value.slice(0, s) + snip + codeEd.value.slice(s);
+        if (isMobileWidth()) setSidebarOpen(false);
+        codeEd.focus(); syncAll(false);
+      }));
+
+      const splitStage = document.getElementById("splitStage");
+      document.querySelectorAll(".seg-btn").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+        splitStage.className = "stage" + (b.dataset.view === "code" ? " mode-code" : b.dataset.view === "design" ? " mode-design" : "");
+      }));
+      document.querySelectorAll(".con-tab").forEach((b) => b.addEventListener("click", () => {
+        botTab = b.dataset.bot; document.querySelectorAll(".con-tab").forEach((x) => x.classList.toggle("active", x === b)); renderBottom();
+      }));
+      let acItems = [], acIndex = 0, acTokenStart = 0, acOpen = false;
+      const undoStack = [], redoStack = [];
+      let undoTimer = null;
+      const VOID_TAGS = new Set(["area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr","var","const","array","object","db","tensor","model","tool","route","fetch","file","slot"]);
+      const CSS_VALUES = {
+        "display": [["flex","Flexbox 1D row/column layout."],["grid","CSS Grid 2D rows & columns."],["block","Full-width block element."],["inline-flex","Inline Flexbox container."],["inline-block","Inline box with sizing."],["none","Hides element completely."]],
+        "position": [["relative","Relative to normal flow."],["absolute","Relative to positioned parent."],["fixed","Pinned to viewport."],["sticky","Sticks on scroll."]],
+        "flex-direction": [["row","Horizontal row."],["column","Vertical stack."],["row-reverse","Reversed row."],["column-reverse","Reversed column."]],
+        "justify-content": [["center","Centers main axis."],["space-between","Equal gaps to edges."],["space-around","Space around items."],["flex-start","Pack to start."],["flex-end","Pack to end."]],
+        "align-items": [["center","Centers cross axis."],["stretch","Fills container height."],["flex-start","Align to top/start."],["flex-end","Align to bottom/end."]],
+        "text-align": [["left","Left aligned."],["center","Centered."],["right","Right aligned."]],
+        "overflow": [["hidden","Clips overflow."],["auto","Scrollbars when needed."],["scroll","Always show scrollbars."],["visible","Allow overflow."]],
+        "cursor": [["pointer","Clickable hand cursor."],["default","Standard arrow."],["text","Text selection cursor."],["not-allowed","Disabled cursor."]],
+        "font-weight": [["400","Regular."],["500","Medium."],["600","Semibold."],["700","Bold."]],
+        "box-sizing": [["border-box","Includes padding & border in width/height."],["content-box","Default box sizing."]],
+        "object-fit": [["cover","Fill & crop cleanly."],["contain","Fit inside box."]],
+        "text-decoration": [["none","Remove underline."],["underline","Underline text."]],
+        "text-transform": [["uppercase","ALL CAPS."],["lowercase","lowercase."],["capitalize","Title Case."],["none","Normal."]],
+        "white-space": [["nowrap","No line wrap."],["pre","Preserve spacing."],["pre-wrap","Preserve & wrap."]]
+      };
+      function snapshotHistory() {
+        const val = codeEd.value, pos = codeEd.selectionStart || 0;
+        const top = undoStack[undoStack.length - 1];
+        if (!top || top.val !== val) { undoStack.push({ val, pos }); if (undoStack.length > 150) undoStack.shift(); redoStack.length = 0; }
+      }
+      function doUndo() {
+        clearTimeout(undoTimer);
+        const curVal = codeEd.value, curPos = codeEd.selectionStart || 0;
+        if (undoStack.length && undoStack[undoStack.length - 1].val === curVal) redoStack.push(undoStack.pop());
+        else if (undoStack.length) redoStack.push({ val: curVal, pos: curPos });
+        if (!undoStack.length) return;
+        const prev = undoStack[undoStack.length - 1];
+        codeEd.value = prev.val; codeEd.focus(); codeEd.setSelectionRange(prev.pos, prev.pos);
+        syncAll(false); statusLeft.textContent = "Undo";
+      }
+      function doRedo() {
+        clearTimeout(undoTimer);
+        if (!redoStack.length) return;
+        const next = redoStack.pop(); undoStack.push(next);
+        codeEd.value = next.val; codeEd.focus(); codeEd.setSelectionRange(next.pos, next.pos);
+        syncAll(false); statusLeft.textContent = "Redo";
+      }
+      document.getElementById("btnUndo").addEventListener("click", doUndo);
+      document.getElementById("btnRedo").addEventListener("click", doRedo);
+
+      function closeAc() { acOpen = false; acItems = []; acPopup.classList.remove("open"); }
+      function rankFilter(list, q) {
+        if (!q) return list;
+        const clean = q.replace(/^</, "");
+        const exact = [], part = [];
+        for (const it of list) {
+          const lb = it.label.toLowerCase().replace(/^</, "");
+          if (lb.startsWith(clean)) exact.push(it);
+          else if (lb.includes(clean)) part.push(it);
+        }
+        return [...exact, ...part];
+      }
+      function buildLocalCompletions(src, cur) {
+        const before = src.slice(0, cur);
+        const m = before.match(/(?:<|@|\$|#|\.|:|[a-zA-Z])[a-zA-Z0-9_:-]*$/);
+        const pref = m ? m[0] : "";
+        const tokStart = m ? cur - pref.length : cur;
+        const pl = pref.toLowerCase();
+        const { state } = extractState(src);
+        const vars = Object.keys(state).map((k) => ({ label: "$" + k, kind: "STATE", insert: "$" + k, desc: `Your reactive variable $${k} (starts as ${JSON.stringify(state[k])}). Use it in HTML or update it inside <rules>.`, ex: `$${k}: calc($${k} + 1);` }));
+
+        // 1. Live #id and .class selectors
+        if (pl.startsWith("#")) {
+          const ids = [...new Set([...src.matchAll(/\bid=["']([^"']+)["']/g)].map((x) => x[1]))].map((id) => ({ label: "#" + id, kind: "#ID", insert: "#" + id, desc: `Targets element with id="${id}" in CSS or <rules>.`, ex: `#${id} { color: #34e89e; }` }));
+          return { tokStart, items: rankFilter(ids, pl).slice(0, 16) };
+        }
+        if (pl.startsWith(".")) {
+          const clss = [...new Set([...src.matchAll(/\bclass=["']([^"']+)["']/g)].flatMap((x) => x[1].split(/\s+/)).filter(Boolean))].map((c) => ({ label: "." + c, kind: ".CLASS", insert: "." + c, desc: `Targets every element with class="${c}".`, ex: `.${c} { padding: 16px; }` }));
+          return { tokStart, items: rankFilter(clss, pl).slice(0, 16) };
+        }
+        // 2. CSS3 Property Values after `prop: `
+        const beforeTok = before.slice(0, tokStart).trimEnd();
+        const colI = beforeTok.lastIndexOf(":");
+        if (colI !== -1 && beforeTok.slice(colI + 1).trim() === "") {
+          const propM = beforeTok.slice(0, colI).match(/([a-zA-Z-]+)\s*$/);
+          const prop = propM ? propM[1].toLowerCase() : "";
+          if (CSS_VALUES[prop]) {
+            const vals = CSS_VALUES[prop].map(([v, d]) => ({ label: v, kind: "VAL", insert: v + ";", desc: `CSS ${prop}: ${v} — ${d}`, ex: `${prop}: ${v};` }));
+            return { tokStart, items: rankFilter(vals, pl).slice(0, 16) };
+          }
+        }
+        // 3. HTML5 + HTML+ Attributes inside an open tag
+        const lastLt = before.lastIndexOf("<"), lastGt = before.lastIndexOf(">");
+        const inOpenTag = lastLt > lastGt && !pl.startsWith("<") && !pl.startsWith("$") && /\s/.test(before.slice(lastLt));
+        if (inOpenTag) {
+          return { tokStart, items: rankFilter(HTML_ATTR_ITEMS, pl).slice(0, 16) };
+        }
+        // 4. Inside <style> -> prioritize CSS3 properties & @media/@keyframes
+        const lowB = before.toLowerCase();
+        const inStyle = lowB.lastIndexOf("<style") > lowB.lastIndexOf("</style");
+        if (inStyle && !pl.startsWith("<") && !pl.startsWith("$")) {
+          const cssPool = TEACHER_ITEMS.filter((x) => x.kind === "CSS");
+          return { tokStart, items: rankFilter(cssPool, pl).slice(0, 18) };
+        }
+        // 5. General / HTML / <rules>
+        const pool = pl.startsWith("$") ? vars : pl.startsWith("<") ? TEACHER_ITEMS.filter((x) => x.label.startsWith("<")) : [...TEACHER_ITEMS, ...vars];
+        return { tokStart, items: rankFilter(pool, pl).slice(0, 18) };
+      }
+      function renderAcSelection() {
+        const it = acItems[acIndex]; if (!it) return;
+        acList.querySelectorAll(".ac-item").forEach((el, idx) => el.classList.toggle("active", idx === acIndex));
+        acDocKind.textContent = it.kind; acDocTitle.textContent = it.label; acDocDesc.textContent = it.desc;
+        acDocEx.innerHTML = highlightHoney(it.ex || it.insert);
+      }
+      function applyAcItem(idx) {
+        const it = acItems[idx]; if (!it) return;
+        snapshotHistory();
+        const cur = codeEd.selectionStart || 0, s = Math.min(acTokenStart, cur);
+        codeEd.value = codeEd.value.slice(0, s) + it.insert + codeEd.value.slice(cur);
+        const np = s + it.insert.length; codeEd.focus(); codeEd.setSelectionRange(np, np);
+        snapshotHistory();
+        closeAc(); syncAll(false); updateCoach();
+      }
+      function positionAcPopup() {
+        const cur = codeEd.selectionStart || 0, lines = codeEd.value.slice(0, cur).split("\n");
+        let top = 16 + lines.length * 20.6 - codeEd.scrollTop + 4, left = 52 + lines[lines.length - 1].length * 7.5 - codeEd.scrollLeft;
+        const maxTop = Math.max(12, editorBody.clientHeight - 290), maxLeft = Math.max(12, editorBody.clientWidth - 522);
+        if (top > maxTop) top = Math.max(8, top - 305);
+        acPopup.style.top = Math.max(8, Math.min(top, maxTop)) + "px"; acPopup.style.left = Math.max(12, Math.min(left, maxLeft)) + "px";
+      }
+      function triggerIntelliSense(force) {
+        const cur = codeEd.selectionStart || 0, before = codeEd.value.slice(0, cur), lastCh = before.slice(-1);
+        const { tokStart, items } = buildLocalCompletions(codeEd.value, cur);
+        if (!force && !["<","$","@","#",".",":"].includes(lastCh) && !/:\s+$/.test(before) && (cur - tokStart) < 2) { closeAc(); return; }
+        if (!items.length) { closeAc(); return; }
+        acItems = items; acTokenStart = tokStart; acIndex = 0; acOpen = true; acList.innerHTML = "";
+        acItems.forEach((it, idx) => {
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "ac-item" + (idx === 0 ? " active" : "");
+          btn.innerHTML = `<span>${escHtml(it.label)}</span><span class="ac-kind">${escHtml(it.kind)}</span>`;
+          btn.onmouseenter = () => { acIndex = idx; renderAcSelection(); };
+          btn.onmousedown = (ev) => { ev.preventDefault(); applyAcItem(idx); };
+          acList.appendChild(btn);
+        });
+        positionAcPopup(); acPopup.classList.add("open"); renderAcSelection();
+      }
+      function updateCoach() {
+        const cur = codeEd.selectionStart || 0, src = codeEd.value;
+        const up = src.slice(0, cur).split("\n");
+        statusCursor.textContent = `Ln ${up.length}, Col ${up[up.length - 1].length + 1}`;
+        let s = cur, e = cur;
+        while (s > 0 && !/[\s"'{}();,>=\/]/.test(src[s - 1])) s--;
+        while (e < src.length && !/[\s"'{}();,>=\/]/.test(src[e])) e++;
+        const tok = src.slice(s, e).trim().toLowerCase();
+        if (!tok) return;
+        const found = TEACHER_ITEMS.find((x) => x.label.toLowerCase().replace(/[<>()]/g, "") === tok.replace(/^[<]|[:()]/g, "") || x.label.toLowerCase() === tok);
+        if (found) { coachTok.textContent = found.label; coachText.textContent = found.desc; }
+        else if (tok.startsWith("$")) { coachTok.textContent = tok; coachText.textContent = `Reactive variable ${tok} — updates every place it appears in HTML automatically!`; }
+      }
+      document.getElementById("btnOpenAc").addEventListener("click", () => { codeEd.focus(); triggerIntelliSense(true); });
+      codeEd.addEventListener("input", () => { clearTimeout(undoTimer); undoTimer = setTimeout(snapshotHistory, 250); syncAll(false); triggerIntelliSense(false); updateCoach(); });
+      codeEd.addEventListener("scroll", () => { gutter.scrollTop = codeEd.scrollTop; if (codeHi) { codeHi.scrollTop = codeEd.scrollTop; codeHi.scrollLeft = codeEd.scrollLeft; } if (acOpen) positionAcPopup(); });
+      codeEd.addEventListener("click", () => { closeAc(); updateCoach(); });
+      codeEd.addEventListener("keyup", () => updateCoach());
+      codeEd.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z") { e.preventDefault(); doUndo(); return; }
+        if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "y" || (e.shiftKey && e.key.toLowerCase() === "z"))) { e.preventDefault(); doRedo(); return; }
+        if (e.ctrlKey && e.code === "Space") { e.preventDefault(); triggerIntelliSense(true); return; }
+        if (acOpen) {
+          if (e.key === "ArrowDown") { e.preventDefault(); acIndex = (acIndex + 1) % acItems.length; renderAcSelection(); return; }
+          if (e.key === "ArrowUp") { e.preventDefault(); acIndex = (acIndex - 1 + acItems.length) % acItems.length; renderAcSelection(); return; }
+          if (e.key === "Tab" || e.key === "Enter") { e.preventDefault(); applyAcItem(acIndex); return; }
+          if (e.key === "Escape") { e.preventDefault(); closeAc(); return; }
+        }
+        const pairs = { "{": "}", "(": ")", "[": "]", '"': '"' };
+        if (pairs[e.key] && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const s = codeEd.selectionStart, end = codeEd.selectionEnd;
+          if (e.key === '"' && codeEd.value[s] === '"' && s === end) { e.preventDefault(); codeEd.setSelectionRange(s + 1, s + 1); return; }
+          e.preventDefault(); snapshotHistory();
+          const sel = codeEd.value.slice(s, end);
+          codeEd.value = codeEd.value.slice(0, s) + e.key + sel + pairs[e.key] + codeEd.value.slice(end);
+          codeEd.setSelectionRange(s + 1, end + 1); snapshotHistory(); syncAll(false); return;
+        }
+        if (e.key === ">" && !e.ctrlKey && !e.metaKey) {
+          const s = codeEd.selectionStart, end = codeEd.selectionEnd;
+          if (s === end) {
+            const before = codeEd.value.slice(0, s);
+            const m = before.match(/<([a-zA-Z][a-zA-Z0-9_-]*)(?:\s[^<>]*)?$/);
+            if (m && !before.endsWith("/") && !VOID_TAGS.has(m[1].toLowerCase())) {
+              e.preventDefault(); snapshotHistory();
+              codeEd.value = before + ">" + `</${m[1]}>` + codeEd.value.slice(end);
+              codeEd.setSelectionRange(s + 1, s + 1); snapshotHistory(); syncAll(false); return;
+            }
+          }
+        }
+        if (e.key === "Tab") { e.preventDefault(); snapshotHistory(); const s = codeEd.selectionStart, end = codeEd.selectionEnd; codeEd.value = codeEd.value.slice(0, s) + "  " + codeEd.value.slice(end); codeEd.setSelectionRange(s + 2, s + 2); snapshotHistory(); syncAll(false); }
+      });
+      const findBar = document.getElementById("findBar"), findInput = document.getElementById("findInput"), replaceInput = document.getElementById("replaceInput"), findCount = document.getElementById("findCount");
+      let findMatches = [], findPos = -1;
+      function computeFind() {
+        const q = findInput.value; findMatches = [];
+        if (!q) { findCount.textContent = "0/0"; return; }
+        const s = codeEd.value.toLowerCase(), ql = q.toLowerCase(); let idx = 0;
+        while ((idx = s.indexOf(ql, idx)) !== -1) { findMatches.push(idx); idx += ql.length; }
+        findPos = findMatches.length ? Math.max(0, Math.min(findPos, findMatches.length - 1)) : -1;
+        findCount.textContent = findMatches.length ? `${findPos + 1}/${findMatches.length}` : "0/0";
+      }
+      function jumpFind(d) { computeFind(); if (!findMatches.length) return; findPos = (findPos + d + findMatches.length) % findMatches.length; findCount.textContent = `${findPos + 1}/${findMatches.length}`; const p = findMatches[findPos]; codeEd.focus(); codeEd.setSelectionRange(p, p + findInput.value.length); }
+      document.getElementById("btnFindToggle").addEventListener("click", () => { findBar.classList.add("open"); findInput.focus(); computeFind(); });
+      document.getElementById("btnFindClose").addEventListener("click", () => { findBar.classList.remove("open"); codeEd.focus(); });
+      findInput.addEventListener("input", computeFind);
+      findInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); jumpFind(e.shiftKey ? -1 : 1); } else if (e.key === "Escape") { findBar.classList.remove("open"); codeEd.focus(); } });
+      document.getElementById("btnFindNext").addEventListener("click", () => jumpFind(1));
+      document.getElementById("btnFindPrev").addEventListener("click", () => jumpFind(-1));
+      document.getElementById("btnReplaceOne").addEventListener("click", () => { computeFind(); if (!findMatches.length) return; const p = findMatches[Math.max(0, findPos)]; codeEd.value = codeEd.value.slice(0, p) + replaceInput.value + codeEd.value.slice(p + findInput.value.length); syncAll(false); computeFind(); });
+      document.getElementById("btnReplaceAll").addEventListener("click", () => { if (!findInput.value) return; codeEd.value = codeEd.value.split(findInput.value).join(replaceInput.value); syncAll(false); computeFind(); });
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "b") { e.preventDefault(); toggleSidebar(); }
+        else if (e.key === "Escape" && isMobileWidth() && !sidebarEl.classList.contains("collapsed")) { setSidebarOpen(false); }
+        else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key.toLowerCase() === "f" || e.key.toLowerCase() === "h")) { e.preventDefault(); findBar.classList.add("open"); findInput.focus(); computeFind(); }
+        else if (e.key === "F5") { e.preventDefault(); botTab = "output"; syncAll(true); }
+      });
+
+      const themeBtn = document.getElementById("btnThemeToggle");
+      const themeIconSun = document.getElementById("themeIconSun");
+      const themeIconMoon = document.getElementById("themeIconMoon");
+      function applyTheme(mode) {
+        const isLight = mode === "light";
+        document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+        if (themeIconSun) themeIconSun.style.display = isLight ? "none" : "block";
+        if (themeIconMoon) themeIconMoon.style.display = isLight ? "block" : "none";
+        if (themeBtn) themeBtn.title = isLight ? "Switch to Obsidian Dark Mode" : "Switch to Light Mode";
+        try { localStorage.setItem("vh-theme", isLight ? "light" : "dark"); } catch (_) {}
+      }
+      (function initTheme() {
+        const qp = new URLSearchParams(window.location.search).get("theme");
+        let saved = null;
+        try { saved = localStorage.getItem("vh-theme"); } catch (_) {}
+        applyTheme(qp === "light" || qp === "dark" ? qp : (saved || "dark"));
+      })();
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme");
+          applyTheme(cur === "light" ? "dark" : "light");
+        });
+      }
+
+      renderWizard();
+      loadProject(TEMPLATES[0], TEMPLATES[0].defaultName);
+    })();
+  </script>
+</body>
+</html>

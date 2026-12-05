@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020504" />
+  <link rel="icon" type="image/png" href="/honeyscript/honey-icon.png" />
+  <title>Ecosystem &amp; Workflow — HoneyScript (HTML+)</title>
+  <meta name="description" content="Explore how HoneyScript (HTML+) extends native HTML5 and CSS3 workflows without breaking standards, plus every tool in the HTML+ ecosystem. Don't break the internet or workflows. Extend it." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://underlisted-x.com/honeyscript/ecosystem/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HoneyScript (HTML+)" />
+  <meta property="og:title" content="Ecosystem &amp; Workflow — HoneyScript (HTML+)" />
+  <meta property="og:description" content="Explore how HoneyScript (HTML+) extends native HTML5 and CSS3 workflows without breaking standards, plus every tool in the HTML+ ecosystem." />
+  <meta property="og:url" content="https://underlisted-x.com/honeyscript/ecosystem/" />
+  <meta property="og:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ecosystem &amp; Workflow — HoneyScript (HTML+)" />
+  <meta name="twitter:description" content="Don't break the internet or workflows. Extend it. Explore the full HTML+ v2.2 ecosystem." />
+  <meta name="twitter:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <link rel="stylesheet" href="/honeyscript/assets/htmlplus.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="world-grid" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="particle-layer" id="particles" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/honeyscript/">
+        <img class="brand-icon" src="/honeyscript/honey-icon.png" alt="Honey AI" width="34" height="34" />
+        <div class="brand-text">
+          <strong>HONEYSCRIPT <b>HTML+</b></strong>
+          <span>.HNY / .HTMP · UNDERLISTED <i>X</i></span>
+        </div>
+      </a>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/honeyscript/">Home</a>
+        <a href="/honeyscript/showcases/">Showcases</a>
+        <a href="/honeyscript/sandbox/">Sandbox</a>
+        <a class="active" href="/honeyscript/ecosystem/" aria-current="page">Ecosystem</a>
+        <a href="/honeyscript/game/">3D Showcase</a>
+        <a href="/honeyscript/docs/">Docs</a>
+        <a href="/honeyscript/school/">School</a>
+        <a href="/honeyscript/downloads/">Downloads</a>
+        <a class="nav-cta" href="/honeyscript/studio/">Visual Honey IDE</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <div class="mobile-nav-inner">
+        <a href="/honeyscript/"><span>01</span>Home</a>
+        <a href="/honeyscript/showcases/"><span>02</span>7 Real Showcases</a>
+        <a href="/honeyscript/sandbox/"><span>03</span>Live Sandbox</a>
+        <a class="active" href="/honeyscript/ecosystem/"><span>03</span>Ecosystem &amp; Workflow</a>
+        <a href="/honeyscript/game/"><span>04</span>3D Showcase</a>
+        <a href="/honeyscript/docs/"><span>05</span>Documentation</a>
+        <a href="/honeyscript/school/"><span>06</span>School Mode</a>
+        <a href="/honeyscript/downloads/"><span>07</span>Downloads &amp; CLI</a>
+        <a href="/honeyscript/studio/"><span>08</span>Visual Honey IDE</a>
+        <a href="/"><span>09</span>Underlisted X</a>
+      </div>
+    </nav>
+
+    <main class="page-main">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">The HTML+ Ecosystem</div>
+          <h1>Built to <em>extend</em> what works.</h1>
+        </div>
+        <p>
+          You already know HTML and CSS. Instead of replacing the open web with fragile build pipelines,
+          HTML+ adds the missing programming primitives directly onto native standards.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE WORKFLOW EXTENSION COMPARISON -->
+      <section class="workflow-compare" aria-label="Interactive workflow comparison">
+        <div class="wf-top">
+          <div>
+            <div style="font-family:var(--mono);font-size:.60rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green);">Interactive Workflow View</div>
+            <div style="font-size:1.05rem;font-weight:500;margin-top:4px;" id="wfTitle">How HTML+ extends your existing stack without breaking it</div>
+          </div>
+          <div class="wf-switch" role="tablist" aria-label="Workflow comparison mode">
+            <button class="wf-tab active" data-wf="extended" type="button">Extended with HTML+</button>
+            <button class="wf-tab" data-wf="traditional" type="button">Traditional JS Stack</button>
+          </div>
+        </div>
+        <div class="wf-grid" id="wfGrid"></div>
+      </section>
+
+      <!-- ASYMMETRIC BENTO GRID WITH ORBITAL RINGS -->
+      <section class="feature-grid" aria-label="HTML+ Platform Modules">
+        <a class="feature-card large" href="/honeyscript/ide/">
+          <div>
+            <span class="card-index">01 / WEB IDE</span>
+            <div class="card-orbit"></div>
+            <h3>HoneyCode Browser IDE.</h3>
+            <p>Zero-install workspace with Guided Intentions, School Mode missions, starter templates, one-click auto-fixes, and side-by-side Web &amp; Gmail Email compilation.</p>
+          </div>
+          <span class="card-arrow">↗</span>
+        </a>
+
+        <a class="feature-card medium" href="/honeyscript/game/">
+          <div>
+            <span class="card-index">02 / 3D SHOWCASE</span>
+            <div class="card-orbit"></div>
+            <h3>Jetston Boulevard 3D.</h3>
+            <p>A Triple-A WebGL2 driving game authored in 100% pure <code>.hny</code> — with 2048px shadows, 2K matte asphalt PBR, True AgX grading, and floating touch controls next to its source.</p>
+          </div>
+          <span class="card-arrow">↗</span>
+        </a>
+
+        <a class="feature-card third" href="/honeyscript/sandbox/">
+          <div>
+            <span class="card-index">03 / LIVE SANDBOX</span>
+            <div class="card-orbit"></div>
+            <h3>Run HTML+ Instantly.</h3>
+            <p>Edit live presets, test reactive CSS rules and <code>@after</code> timers, or inspect inline-CSS email output with zero setup.</p>
+          </div>
+          <span class="card-arrow">↗</span>
+        </a>
+
+        <a class="feature-card third" href="/honeyscript/docs/">
+          <div>
+            <span class="card-index">04 / DOCUMENTATION</span>
+            <div class="card-orbit"></div>
+            <h3>Full Spec &amp; AI Ready.</h3>
+            <p>100% static semantic HTML5 reference plus machine-readable <code>llms.txt</code> and <code>llms-full.txt</code> specs for search engines and coding agents.</p>
+          </div>
+          <span class="card-arrow">↗</span>
+        </a>
+
+        <a class="feature-card third" href="/honeyscript/school/">
+          <div>
+            <span class="card-index">05 / SCHOOL MODE</span>
+            <div class="card-orbit"></div>
+            <h3>Learn in 10 lessons.</h3>
+            <p>Interactive, auto-graded browser missions teaching variables, CSS logic, arrays, includes, and email builds from scratch.</p>
+          </div>
+          <span class="card-arrow">↗</span>
+        </a>
+
+        <a class="feature-card half" href="/honeyscript/downloads/">
+          <div>
+            <span class="card-index">06 / NATIVE MOBILE &amp; DESKTOP</span>
+            <div class="card-orbit"></div>
+            <h3>Android ARM64, DeX &amp; VS Code.</h3>
+            <p>Build offline on Android &amp; Samsung DeX with a native Rust JNI DOM renderer, or use the official HoneyScript VS Code extension with live IntelliSense.</p>
+          </div>
+          <span class="card-arrow">↗</span>
+        </a>
+
+        <a class="feature-card half" href="/honeyscript/downloads/#cli">
+          <div>
+            <span class="card-index">07 / ZERO-DEPENDENCY CLI</span>
+            <div class="card-orbit"></div>
+            <h3>One Rust Binary.</h3>
+            <p>Run <code>honey serve</code> for zero-JS server-driven DOM apps, compile static sites, build table emails, or package standalone executables.</p>
+          </div>
+          <span class="card-arrow">↗</span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <span>HoneyScript (HTML+) · Don't break the internet or workflows. Extend it. · Underlisted X</span>
+      <span>
+        <a href="/honeyscript/">Home</a> ·
+        <a href="/honeyscript/sandbox/">Sandbox</a> ·
+        <a href="/honeyscript/docs/">Docs</a> ·
+        <a href="/honeyscript/game/">3D Showcase</a> ·
+        <a href="/honeyscript/downloads/">Downloads</a> ·
+        <a href="/">Underlisted X</a>
+      </span>
+    </footer>
+  </div>
+
+  <script src="/honeyscript/assets/htmlplus.js"></script>
+  <script>
+    (function () {
+      function escHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      const WORKFLOW_DATA = {
+        extended: {
+          title: "How HTML+ extends your existing stack without breaking it",
+          cards: [
+            { tag: "01 / MARKUP", title: "Native HTML5 + Typed Data", desc: "Keep semantic tags, SEO, and accessibility — simply add <var>, <const>, <array>, <each>, and <link rel=\"include\">." },
+            { tag: "02 / STYLE & RULES", title: "Pure <style> + Reactive <rules>", desc: "Keep <style> 100% declarative visual CSS — put :click, :submit, calc(), @if/@else, <db>, and @after timers cleanly inside <rules>." },
+            { tag: "03 / EMAIL & SEO", title: "One Source, Zero Breakage", desc: "Compile the exact same .htmp file into static zero-JS HTML5 or Gmail/Outlook <table> emails with zero script tags." },
+            { tag: "04 / DEPLOY", title: "Single Rust Binary", desc: "Zero node_modules, zero webpack config, zero dependency rot. Check, serve, or build directly with honey." }
+          ]
+        },
+        traditional: {
+          title: "What traditional JavaScript stacks force you to maintain",
+          cards: [
+            { tag: "01 / MARKUP", title: "JSX / Template Fragmentation", desc: "HTML gets rewritten into framework-specific syntax that breaks without client hydration or custom compilers." },
+            { tag: "02 / LOGIC", title: "State Boilerplate + Hooks", desc: "Simple counters and forms pull in megabytes of client JS, state managers, and build plugins." },
+            { tag: "03 / EMAIL & SEO", title: "Separate Email Codebases", desc: "Web apps cannot render in Gmail or Outlook — teams maintain completely separate MJML or hand-coded tables." },
+            { tag: "04 / DEPLOY", title: "Fragile Toolchain Drift", desc: "Node version mismatches, bundler migrations, and breaking dependency updates interrupt shipping." }
+          ]
+        }
+      };
+
+      const wfGrid = document.getElementById("wfGrid");
+      const wfTitle = document.getElementById("wfTitle");
+
+      function renderWorkflow(mode) {
+        const d = WORKFLOW_DATA[mode];
+        wfTitle.textContent = d.title;
+        wfGrid.innerHTML = "";
+        d.cards.forEach((c) => {
+          const el = document.createElement("div");
+          el.className = "wf-node" + (mode === "extended" ? " extended" : "");
+          el.innerHTML = `<small>${escHtml(c.tag)}</small><strong>${escHtml(c.title)}</strong><p>${escHtml(c.desc)}</p>`;
+          wfGrid.appendChild(el);
+        });
+        document.querySelectorAll("[data-wf]").forEach((b) => b.classList.toggle("active", b.dataset.wf === mode));
+      }
+
+      document.querySelectorAll("[data-wf]").forEach((btn) => {
+        btn.addEventListener("click", () => renderWorkflow(btn.dataset.wf));
+      });
+      renderWorkflow("extended");
+    })();
+  </script>
+</body>
+</html>

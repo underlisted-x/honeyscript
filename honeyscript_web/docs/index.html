@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/png" href="/honeyscript/honey-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HoneyScript (HTML+) v2.5.0 Documentation — Language Spec, Stdlib, Concurrency &amp; Core Use Cases</title>
+  <meta name="description" content="Don't break the internet or workflows. Extend it. Official HoneyScript (HTML+) v2.5.0 documentation covering .hny and .htmp syntax, Go-style @spawn concurrency & channels, Elixir supervisors, native RFC 6455 WebSockets & SSE, flat Bytecode VM, TypeScript/C# union & generic types, Redis & PostgreSQL drivers, honey.toml package manager, WASM module imports, JSON/CSV/Regex/JWT stdlib, AI/ML tensors, GPU compute, and zero-JS servers." />
+  <meta name="keywords" content="HoneyScript, HTML+, .hny, .htmp, HoneyScript v2.5, zero JavaScript web framework, pure HTML CSS programming language, server-driven DOM, HTML email compiler, Go concurrency channels, WebSockets SSE, bytecode VM, Redis PostgreSQL Rust driver, WASM module import, JSON JWT regex stdlib, Visual Honey IDE, zero dependency CLI" />
+  <meta name="author" content="Underlisted X" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://underlisted-x.com/honeyscript/docs/" />
+  <link rel="alternate" type="text/markdown" title="HoneyScript (HTML+) AI / LLM Index (llms.txt)" href="https://underlisted-x.com/honeyscript/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="HoneyScript (HTML+) Complete AI / LLM Plain-Text Reference (llms-full.txt)" href="https://underlisted-x.com/honeyscript/llms-full.txt" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HoneyScript (HTML+)" />
+  <meta property="og:title" content="HoneyScript (HTML+) v2.5.0 Documentation — Full Language Spec &amp; Core Use Cases" />
+  <meta property="og:description" content="Don't break the internet or workflows. Extend it. Complete v2.5.0 guide to HoneyScript (HTML+ / .hny / .htmp): zero-JS web apps, Gmail emails, Go-style concurrency & WebSockets, Bytecode VM, union/generic types, Redis & PostgreSQL drivers, WASM imports, AI/ML & GPU compute." />
+  <meta property="og:url" content="https://underlisted-x.com/honeyscript/docs/" />
+  <meta property="og:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HoneyScript (HTML+) v2.5.0 Documentation" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HoneyScript (HTML+) v2.5.0 Documentation — Full Language Spec" />
+  <meta name="twitter:description" content="Don't break the internet or workflows. Extend it. Official HoneyScript / HTML+ v2.5.0 (.hny, .htmp) documentation covering concurrency, WebSockets, Bytecode VM, Redis/Postgres, WASM imports, JSON/JWT/Regex, AI/ML, GPU compute, and zero-JS servers." />
+  <meta name="twitter:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+
+  <!-- Structured Data for Search Engines & AI Knowledge Graphs -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://underlisted-x.com/honeyscript/docs/#article",
+        "headline": "HoneyScript (HTML+) v2.5.0 Official Documentation — Complete Language Reference & Core Use Cases",
+        "alternativeHeadline": "Don't break the internet or workflows. Extend it. — HTML+ (.htmp) & HoneyScript (.hny) v2.5.0 Full Specification",
+        "description": "Complete language specification, general-purpose standard library, Go-style concurrency, RFC 6455 WebSockets, Bytecode VM, union/generic types, Redis & PostgreSQL wire drivers, package manager, WASM module imports, AI/ML tensors, GPU compute, CLI commands, and security architecture for HoneyScript (HTML+) v2.5.0.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-05",
+        "version": "2.5.0",
+        "url": "https://underlisted-x.com/honeyscript/docs/",
+        "mainEntityOfPage": "https://underlisted-x.com/honeyscript/docs/",
+        "author": {
+          "@type": "Organization",
+          "name": "Underlisted X",
+          "url": "https://underlisted-x.com/honeyscript/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Underlisted X",
+          "url": "https://underlisted-x.com/honeyscript/"
+        },
+        "about": {
+          "@id": "https://underlisted-x.com/honeyscript/#software"
+        },
+        "proficiencyLevel": "Beginner to Advanced",
+        "keywords": "HoneyScript, HTML+, .hny, .htmp, zero JavaScript, Go concurrency, WebSockets, SSE, Bytecode VM, Redis, PostgreSQL, WASM imports, JSON, JWT, Regex, AI ML tensors, WGSL GPU compute, Rust runtime"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://underlisted-x.com/honeyscript/#software",
+        "name": "HoneyScript (HTML+)",
+        "alternateName": ["HTML+", "HTML Plus", "HoneyScript v2.5", "Visual Honey IDE"],
+        "slogan": "Don't break the internet or workflows. Extend it.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, Windows, Linux, macOS, Android",
+        "softwareVersion": "2.5.0",
+        "url": "https://underlisted-x.com/honeyscript/",
+        "downloadUrl": "https://underlisted-x.com/honeyscript/downloads/",
+        "license": "https://underlisted-x.com/honeyscript/LICENSE.txt",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Native HTML5 data tags: var, const, array, object, type, import, import-wasm, fn, each, define, route, db, channel, supervisor, socket, stream, tensor, shader, compute",
+          "General-purpose zero-dep stdlib: JSON, RFC 4180 CSV, ReDoS-safe Regex, UTC Date/Time, UUID v4, HMAC-SHA256, HS256 JWT, PBKDF2-SHA256, CRC32, binary pack, LINQ map/filter/reduce, HTTP/1.1+HTTPS client, opt-in exec()",
+          "Go-style multi-core concurrency (@spawn, <channel>, spawn-call, task-await, await-all) and Elixir-style fault-tolerant <supervisor> worker recovery",
+          "Native RFC 6455 WebSockets (<socket>), Server-Sent Events (<stream>), RFC 7578 multipart file uploads, and <route guard=\"...\"> auth middleware",
+          "Flat stack-based Bytecode Compiler & Fast VM (vm-compile, vm-run, honey bench)",
+          "TypeScript/C#-grade deep static types (admin|editor|guest literal unions, int|string, list<User> generics, string? nullables) and cross-file LSP definition/references/rename",
+          "Native zero-dep Redis RESP2 & PostgreSQL v3.0 TCP wire-protocol clients plus idempotent db-migrate() schema migrations",
+          "SHA-256 SRI package manager (honey init, honey add, honey install with honey.toml & honey.lock) and pure-Rust WebAssembly v1 module loader (<import-wasm>)",
+          "Zero-JS server-driven DOM HTTP server, Gmail/Outlook HTML email compiler, AI/ML tensors & Vector RAG, WGSL shaders & parallel GPU compute dispatch, real line-by-line Rust VM Step Debugger, and standalone single-binary .exe packager"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "HoneyScript (HTML+)",
+            "item": "https://underlisted-x.com/honeyscript/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Documentation",
+            "item": "https://underlisted-x.com/honeyscript/docs/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://underlisted-x.com/honeyscript/docs/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is HoneyScript (HTML+)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HoneyScript, also known as HTML+, is a strict, zero-JavaScript, zero-dependency general-purpose programming language built as a direct extension of native HTML5 and CSS3. HTML+ (.htmp) handles web apps, emails, forms, and embedded ACID databases, while HoneyScript (.hny) adds Go-style concurrency and WebSockets, a flat Bytecode VM, Python/C# standard libraries (JSON, CSV, Regex, JWT, LINQ, HTTP), Redis and PostgreSQL wire drivers, WASM module imports, AI/ML tensors, and GPU compute — all in one ~3 MB Rust binary with zero syntax breaking changes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What file extensions does HoneyScript (HTML+) use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HoneyScript (HTML+) uses both .hny and .htmp as first-class file extensions (with legacy .honey also supported). Both .hny and .htmp compile identically through the Rust honey v2.5.0 engine, Visual Honey Desktop IDE, VS Code extension (honey lsp), Web IDE, and HoneyCode Android."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does HoneyScript compare to Go, Python, C#, and TypeScript?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HoneyScript v2.5.0 matches Go's single-binary deployment, multi-core concurrency (@spawn + <channel>), and built-in WebSocket/SSE networking; matches Python and C# with built-in JSON, RFC 4180 CSV, ReDoS-safe Regex, UTC Date/Time, HS256 JWT, PBKDF2-SHA256, LINQ map/filter/reduce, HTTP client, Redis/PostgreSQL wire clients, and DB migrations; matches TypeScript with literal union enums (admin|editor|guest), generics (list<User>), nullables (string?), and cross-file LSP rename; and adds Elixir-style <supervisor> crash recovery plus zero-dep WebAssembly module imports (<import-wasm>) — all without leaving HTML and CSS syntax."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does HoneyScript manipulate the DOM with zero JavaScript?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HoneyScript delivers zero-JavaScript DOM manipulation through three native paths: (1) Server-Driven DOM via 'honey serve', which compiles interactive controls into standard HTML POST forms handled by the live Rust HoneyRuntime and returns freshly rendered HTML+CSS with Content-Security-Policy script-src 'none'; (2) Pure-CSS static interactivity via 'honey build --web --zero-js'; and (3) Native OS UI widgets on Android (HoneyCode) rendered directly from HoneyDom over Rust JNI without any WebView or JavaScript."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does HoneyScript require npm, Node.js, bundlers, or external dependencies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. HoneyScript works straight out of the box with zero external dependencies. A single self-contained Rust CLI binary (honey / honey.exe) handles checking, formatting, testing, AI evals, bytecode benchmarking, SHA-256 SRI package management (honey init/add/install), LSP refactoring, live HTTP/WebSocket/SSE serving, static web and Gmail email compilation, and standalone executable packaging."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can HoneyScript import libraries written in Rust, C, C++, or Go?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. HoneyScript v2.5.0 includes a zero-dependency WebAssembly v1 binary loader and interpreter (<import-wasm from=\"./mod.wasm\" as=\"fast\" integrity=\"sha256-...\" />), allowing compiled Rust, C, C++, Go, or HoneyScript .wasm modules to be verified with SHA-256 SRI and invoked directly as namespaced functions like fast.add(19, 23)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is HoneyScript secured by default?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HoneyScript v2.5.0 enforces a three-tier SandboxPolicy (Sandboxed, ProjectConfined, and opt-in Unrestricted via --allow-fs/--allow-env/--allow-proc/--allow-device), canonical path confinement blocking '../' and symlink escapes, SHA-256 SRI verification on <link>, <import>, <import-wasm>, and honey.lock packages, single-pass SSTI-proof interpolation, strict zero-JS Content-Security-Policy and same-origin CSRF checks, route auth guards (<route guard=\"...\" />), multipart upload basename sanitization, XSS/URL/CSS sanitization, hard DoS budgets, and zero-execution static IntelliSense."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #111111;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --text: #fafafa;
+      --text-soft: #d4d4d8;
+      --muted: #8a8a93;
+      --accent: #34e89e;
+      --accent-dim: rgba(52, 232, 158, 0.14);
+      --ok: #4ade80;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.68;
+      font-size: 15.5px;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    main, article, .doc, .card, pre, .table-wrap { min-width: 0; max-width: 100%; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav a, .btn, .toc a { text-decoration: none; }
+
+    /* Top Bar */
+    header.topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto; padding: 10px 20px;
+      min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 15px; letter-spacing: -0.01em; color: var(--text);
+    }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 14px; border-radius: 999px; font-weight: 500; font-size: 13px;
+      border: 1px solid var(--border); transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: #ffffff; color: #000000 !important; border-color: #ffffff; font-weight: 600; }
+    .btn-primary:hover { background: #e5e5e5; }
+    .btn-ghost { background: var(--surface); color: var(--text) !important; }
+    .btn-ghost:hover { background: var(--surface-2); border-color: var(--border-strong); }
+
+    /* Docs Shell */
+    .layout {
+      max-width: 1240px; margin: 0 auto; padding: 36px 24px 96px;
+      display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 48px; align-items: start;
+    }
+
+    /* Sidebar TOC */
+    aside.toc {
+      position: sticky; top: 82px;
+      max-height: calc(100vh - 104px); overflow-y: auto;
+      padding-right: 12px;
+      border-right: 1px solid var(--border);
+    }
+    .toc-group { margin-bottom: 22px; }
+    .toc-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin: 0 0 8px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 2px 0; }
+    .toc a {
+      display: block; padding: 5px 10px; border-radius: 7px; font-size: 13.5px; color: var(--muted);
+      transition: color 0.12s ease, background 0.12s ease;
+    }
+    .toc a:hover { color: var(--text); background: var(--surface-2); }
+
+    /* Mobile TOC (Pure HTML <details>, Zero JS) */
+    details.mobile-toc {
+      display: none;
+      margin-bottom: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 16px;
+    }
+    details.mobile-toc summary {
+      cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text);
+    }
+    details.mobile-toc ul {
+      list-style: none; padding: 10px 0 4px; margin: 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 14px;
+    }
+    details.mobile-toc a { font-size: 13.5px; color: var(--muted); }
+    details.mobile-toc a:hover { color: var(--accent); }
+
+    /* Article Typography */
+    article.doc { min-width: 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .eyebrow strong { color: var(--accent); font-weight: 600; }
+    h1 {
+      font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -0.035em;
+      margin: 0 0 16px; font-weight: 700;
+    }
+    .lead { font-size: 17px; color: var(--text-soft); margin: 0 0 24px; max-width: 760px; }
+
+    .ai-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border-strong);
+      background: linear-gradient(90deg, rgba(52, 232, 158, 0.08), rgba(10, 10, 10, 0.95));
+      margin-bottom: 40px; font-size: 13.5px;
+    }
+    .ai-bar-text { color: var(--text-soft); }
+    .ai-bar-text strong { color: var(--accent); }
+    .ai-bar-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    section.doc-section {
+      padding-top: 44px; margin-top: 44px; border-top: 1px solid var(--border);
+      scroll-margin-top: 76px;
+    }
+    section.doc-section:first-of-type { padding-top: 0; margin-top: 0; border-top: none; }
+    h2 {
+      font-size: 25px; letter-spacing: -0.025em; margin: 0 0 12px; font-weight: 650;
+      scroll-margin-top: 76px;
+    }
+    h3 {
+      font-size: 18px; letter-spacing: -0.015em; margin: 28px 0 10px; font-weight: 600; color: var(--text);
+      scroll-margin-top: 76px;
+    }
+    p { margin: 0 0 14px; color: var(--text-soft); }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; color: var(--text-soft); }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono); font-size: 0.88em;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 2px 6px; border-radius: 6px; color: var(--accent);
+    }
+    .code-wrap {
+      margin: 16px 0 22px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .code-label {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; border-bottom: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); font-family: var(--mono);
+    }
+    .code-label span.badge { color: var(--accent); font-family: var(--sans); font-weight: 500; }
+    pre {
+      margin: 0; padding: 16px 18px; overflow-x: auto;
+      font-family: var(--mono); font-size: 13px; line-height: 1.65; color: #e4e4e7;
+    }
+    pre code {
+      background: transparent; border: none; padding: 0; color: inherit; font-size: inherit;
+    }
+
+    /* Callouts & Cards */
+    .callout {
+      padding: 16px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); margin: 18px 0 22px;
+    }
+    .callout-gold { border-color: rgba(52, 232, 158, 0.35); background: rgba(52, 232, 158, 0.05); }
+    .callout-title { font-weight: 600; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .grid-2 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin: 18px 0 24px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .card h4 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+    .card p { margin: 0; font-size: 13.8px; color: var(--muted); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto; margin: 16px 0 24px;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.8px; text-align: left; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+      background: var(--surface-2); font-weight: 600;
+    }
+    td { color: var(--text-soft); }
+    td strong { color: var(--text); }
+
+    /* Use-case tags */
+    .uc-head {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 32px 0 10px;
+    }
+    .uc-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--accent-dim); color: var(--accent); font-family: var(--mono);
+    }
+    .uc-head h3 { margin: 0; }
+
+    /* FAQ */
+    dl.faq { margin: 16px 0 0; }
+    dl.faq dt {
+      font-weight: 600; font-size: 16px; color: var(--text);
+      margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);
+    }
+    dl.faq dt:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    dl.faq dd { margin: 8px 0 0; color: var(--text-soft); }
+
+    footer {
+      border-top: 1px solid var(--border); max-width: 1240px; margin: 0 auto;
+      padding: 28px 24px 44px; color: var(--muted); font-size: 13px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 20px 16px 64px; }
+      aside.toc { display: none; }
+      details.mobile-toc { display: block; }
+    }
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
+      .nav-links { gap: 12px; font-size: 12.5px; width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; padding-bottom: 2px; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { white-space: nowrap; flex-shrink: 0; }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .ai-bar { padding: 14px; }
+      pre { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/honeyscript/">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>HoneyScript</span>
+        <span style="color:var(--muted);font-weight:400;">HTML+ Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/honeyscript/">Home</a>
+        <a href="/honeyscript/showcases/">Showcases</a>
+        <a href="/honeyscript/sandbox/">Sandbox</a>
+        <a href="/honeyscript/ecosystem/">Ecosystem</a>
+        <a href="/honeyscript/docs/" class="active" aria-current="page">Docs</a>
+        <a href="/honeyscript/game/">3D Showcase</a>
+        <a href="/honeyscript/school/">School</a>
+        <a href="/honeyscript/downloads/">Downloads</a>
+        <a class="btn btn-primary" href="/honeyscript/studio/">Visual Honey IDE</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Documentation table of contents">
+      <div class="toc-group">
+        <div class="toc-title">Getting Started</div>
+        <ul>
+          <li><a href="#overview">What is HoneyScript (HTML+)?</a></li>
+          <li><a href="#quick-start">5-Line Quick Start</a></li>
+          <li><a href="#mental-model">Mental Model &amp; Golden Rules</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <div class="toc-title">Core Use Cases</div>
+        <ul>
+          <li><a href="#core-use-cases">All 8 Core Use Cases</a></li>
+          <li><a href="#uc-web-apps">1. Interactive Zero-JS Web Apps</a></li>
+          <li><a href="#uc-static-sites">2. Static Sites &amp; Partials</a></li>
+          <li><a href="#uc-html-emails">3. Gmail &amp; Outlook Emails</a></li>
+          <li><a href="#uc-http-apis">4. HTTP Servers &amp; JSON APIs</a></li>
+          <li><a href="#uc-cli-automation">5. CLI &amp; File Automation</a></li>
+          <li><a href="#uc-standalone-exe">6. Standalone Executables</a></li>
+          <li><a href="#uc-native-mobile">7. Native Android / DeX UI</a></li>
+          <li><a href="#uc-custom-markup">8. Custom Domain Tags</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <div class="toc-title">Language Reference</div>
+        <ul>
+          <li><a href="#html-reference">HTML+ Tags &amp; Attributes</a></li>
+          <li><a href="#css-reference">Reactive &lt;rules&gt;, Events &amp; Control Flow</a></li>
+          <li><a href="#stdlib-v24">General-Purpose Stdlib &amp; Modules (v2.4)</a></li>
+          <li><a href="#systems-v25">Concurrency, WebSockets, Bytecode &amp; Drivers (v2.5)</a></li>
+          <li><a href="#honeyscript-superset">AI/ML, GPU Shaders &amp; 3D Systems</a></li>
+          <li><a href="#builtins">Deep Types &amp; Built-In Functions</a></li>
+          <li><a href="#zero-js-dom">Zero-JS DOM Architecture</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <div class="toc-title">Tooling &amp; Safety</div>
+        <ul>
+          <li><a href="#cli-reference">CLI &amp; Package Manager (v2.5)</a></li>
+          <li><a href="#security">Security-by-Default Model</a></li>
+          <li><a href="#ecosystem">IDEs, Step Debugger &amp; Downloads</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <details class="mobile-toc">
+        <summary>Jump to section (Table of Contents)</summary>
+        <ul>
+          <li><a href="#overview">What is HoneyScript (HTML+)?</a></li>
+          <li><a href="#quick-start">5-Line Quick Start</a></li>
+          <li><a href="#mental-model">Mental Model &amp; Rules</a></li>
+          <li><a href="#core-use-cases">All 8 Core Use Cases</a></li>
+          <li><a href="#html-reference">HTML+ Markup Reference</a></li>
+          <li><a href="#css-reference">Reactive &lt;rules&gt; Reference</a></li>
+          <li><a href="#stdlib-v24">General-Purpose Stdlib (v2.4)</a></li>
+          <li><a href="#systems-v25">Concurrency, WebSockets &amp; Drivers (v2.5)</a></li>
+          <li><a href="#honeyscript-superset">AI/ML &amp; GPU Shaders</a></li>
+          <li><a href="#builtins">Deep Types &amp; Built-Ins</a></li>
+          <li><a href="#zero-js-dom">Zero-JS DOM Architecture</a></li>
+          <li><a href="#cli-reference">CLI &amp; Package Manager (v2.5)</a></li>
+          <li><a href="#security">Security Model</a></li>
+          <li><a href="#ecosystem">IDEs &amp; Downloads</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </details>
+
+      <article class="doc" itemscope itemtype="https://schema.org/TechArticle">
+        <div class="eyebrow">
+          <strong>HTML+ &amp; HoneyScript v2.5.0</strong>
+          <span>·</span>
+          <span><code>.htmp</code> (HTML+) &amp; <code>.hny</code> (HoneyScript)</span>
+          <span>·</span>
+          <span>HTML5 + CSS3 Extended</span>
+          <span>·</span>
+          <span>Zero JavaScript · Zero Dependencies</span>
+        </div>
+
+        <h1 itemprop="headline">HTML+ &amp; HoneyScript v2.5.0 Documentation</h1>
+        <p style="margin: -4px 0 14px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--accent);">Don't break the internet or workflows. Extend it.</p>
+        <p class="lead" itemprop="description">
+          <strong>HTML+ (<code>.htmp</code>)</strong> <em>is</em> standard HTML5 and CSS3, extended with clean web &amp; app components (<code>&lt;var&gt;</code>, <code>&lt;rules&gt;</code>, <code>&lt;db&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;define&gt;</code>, <code>&lt;test&gt;</code>).
+          <strong>HoneyScript (<code>.hny</code>)</strong> is its full-power general-purpose superset — combining <strong>Go-style multi-core concurrency &amp; WebSockets</strong>, a <strong>flat Bytecode VM</strong>, <strong>Python/C# standard libraries</strong> (JSON, CSV, Regex, Date/Time, JWT, PBKDF2, LINQ, HTTP), <strong>TypeScript union/generic types &amp; cross-file LSP rename</strong>, <strong>native Redis &amp; PostgreSQL wire drivers</strong>, <strong>WASM module imports</strong>, <strong>AI/ML tensors &amp; Vector RAG</strong>, and <strong>GPU shaders &amp; compute</strong> — all in one ~3 MB Rust binary with zero syntax breaking changes.
+        </p>
+
+        <div class="ai-bar" role="note" aria-label="Machine-readable documentation for AI agents">
+          <div class="ai-bar-text">
+            <strong>For AI Assistants, Coding Agents &amp; Crawlers:</strong> This page is 100% static semantic HTML (zero client-side JS required). Plain-text Markdown specifications are also available directly:
+          </div>
+          <div class="ai-bar-links">
+            <a class="btn btn-ghost" href="/honeyscript/llms.txt">llms.txt</a>
+            <a class="btn btn-ghost" href="/honeyscript/llms-full.txt">llms-full.txt (Full Spec)</a>
+            <a class="btn btn-ghost" href="/honeyscript/sitemap.xml">sitemap.xml</a>
+          </div>
+        </div>
+
+        <!-- 1. OVERVIEW -->
+        <section id="overview" class="doc-section">
+          <h2>What is HoneyScript (HTML+)?</h2>
+          <p>
+            Modern software development splits a simple application across HTML, CSS, JavaScript, TypeScript, JSX, bundlers,
+            package managers, template engines, and backend frameworks. <strong>HoneyScript (HTML+)</strong> eliminates that stack
+            by adding the minimal missing programming primitives directly into native HTML5 and CSS3 conventions, executed by a
+            single fast Rust engine (<code>honey</code>).
+          </p>
+
+          <div class="grid-2">
+            <div class="card">
+              <h4>Native HTML5 + CSS3 Structure</h4>
+              <p>Starts with <code>&lt;!DOCTYPE html+&gt;</code>. Uses native attributes (<code>id</code>, <code>href</code>, <code>rel</code>), native CSS3 <code>content:</code>, <code>calc()</code>, <code>@if</code> at-rules, and <code>:click</code> pseudo-classes.</p>
+            </div>
+            <div class="card">
+              <h4>True Zero-JavaScript Execution</h4>
+              <p>Interactive web apps, HTML emails, CLI scripts, and native Android UIs execute directly on the Rust <code>HoneyRuntime</code> with zero <code>&lt;script&gt;</code> tags required.</p>
+            </div>
+            <div class="card">
+              <h4>Zero External Dependencies</h4>
+              <p>No <code>npm</code>, no <code>node_modules</code>, no bundler configs, and no runtime installs. One single binary handles running, checking, serving, email compiling, and standalone executable packaging.</p>
+            </div>
+            <div class="card">
+              <h4>Strict &amp; Secure by Default</h4>
+              <p>Strict typed values, immutable <code>&lt;const&gt;</code>, project-confined file sandboxing, zero-JS Content-Security-Policy, CSRF protection, and built-in DoS limits protect every build.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Specification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Language Ecosystem</strong></td>
+                  <td><strong>HTML+</strong> (<code>.htmp</code> — HTML5 &amp; CSS3 extended) + <strong>HoneyScript</strong> (<code>.hny</code> — Full-Power General-Purpose, Concurrency, AI/ML &amp; Systems superset) · release <code>v2.5.0</code></td>
+                </tr>
+                <tr>
+                  <td><strong>File Extensions</strong></td>
+                  <td><code>.hny</code> and <code>.htmp</code> (interchangeable first-class extensions; legacy <code>.honey</code> also recognized)</td>
+                </tr>
+                <tr>
+                  <td><strong>Document Declaration</strong></td>
+                  <td><code>&lt;!DOCTYPE html+&gt;</code> (also accepts <code>&lt;!DOCTYPE honey&gt;</code> or omitted for snippets)</td>
+                </tr>
+                <tr>
+                  <td><strong>Runtime Engine</strong></td>
+                  <td>Single-binary Rust VM, DOM tree (<code>HoneyDom</code>), HTTP server, static checker, and compilers</td>
+                </tr>
+                <tr>
+                  <td><strong>Primary Targets</strong></td>
+                  <td>Zero-JS Server-Driven Web Apps, Static HTML/CSS, HTML Emails, HTTP/JSON APIs, CLI Scripts, Standalone <code>.exe</code>, Native Android/DeX UI</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. QUICK START -->
+        <section id="quick-start" class="doc-section">
+          <h2>5-Line Quick Start</h2>
+          <p>
+            Any developer who knows basic HTML and CSS can write a working interactive HoneyScript (HTML+) app in under a minute.
+            Save the following as <code>counter.hny</code> (or <code>counter.htmp</code>):
+          </p>
+
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>counter.hny</span>
+              <span class="badge">Complete Interactive Zero-JS App</span>
+            </div>
+<pre><code class="language-html">&lt;!DOCTYPE html+&gt;
+&lt;var cash="500" player="Leon" /&gt;
+
+&lt;p id="status"&gt;Welcome, $player. Balance: \$$cash&lt;/p&gt;
+&lt;button id="earn"&gt;Add $50&lt;/button&gt;
+
+&lt;style&gt;
+  body { background: #020504; color: #f5f6f7; font-family: sans-serif; padding: 32px; }
+&lt;/style&gt;
+
+&lt;rules&gt;
+  #earn:click {
+    $cash: calc($cash + 50);
+    #status { color: #34e89e; }
+  }
+&lt;/rules&gt;</code></pre>
+          </div>
+
+          <div class="callout callout-gold">
+            <div class="callout-title">Clean Separation: Pure &lt;style&gt; vs. Reactive &lt;rules&gt; (v2.2)</div>
+            <p>
+              Keep <code>&lt;style&gt;</code> 100% pure, declarative visual CSS — designers, linters, and Gmail/Outlook email compilers love it.
+              Put reactive events (<code>:click</code>, <code>:submit</code>, <code>:enter</code>), conditionals (<code>@if</code>), timers (<code>@after</code>), and <code>&lt;db&gt;</code> queries inside <strong><code>&lt;rules&gt;</code></strong> using the exact same familiar CSS selector syntax. Existing files with reactive rules inside <code>&lt;style&gt;</code> remain 100% backwards-compatible.
+            </p>
+          </div>
+
+          <p>Run, serve, or build it straight out of the box with zero dependencies:</p>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>Terminal</span>
+              <span class="badge">CLI Commands</span>
+            </div>
+<pre><code class="language-bash"># 1. Validate syntax &amp; types statically (never executes code)
+honey check counter.hny
+
+# 2. Run as a live Zero-JS interactive web app on http://127.0.0.1:8080
+honey serve counter.hny --port 8080
+
+# 3. Compile to a zero-JS standalone static HTML file
+honey build --web --zero-js counter.hny -o index.html
+
+# 4. Package into a zero-dependency standalone executable
+honey build --exe counter.hny -o counter.exe</code></pre>
+          </div>
+        </section>
+
+        <!-- 3. MENTAL MODEL -->
+        <section id="mental-model" class="doc-section">
+          <h2>Mental Model &amp; Golden Rules</h2>
+          <p>
+            HoneyScript (HTML+) follows four strict design laws so code remains readable to both humans and AI assistants:
+          </p>
+          <ol>
+            <li>
+              <strong>Clean 3-Way Separation (HTML+ Structure · Pure <code>&lt;style&gt;</code> · Reactive <code>&lt;rules&gt;</code>):</strong>
+              <ul>
+                <li><strong>HTML+</strong> owns document structure, data declarations (<code>&lt;var&gt;</code>, <code>&lt;const&gt;</code>, <code>&lt;array&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;db&gt;</code>), hash-pinned includes (<code>&lt;link rel="include" integrity="sha256-..."&gt;</code>), forms (<code>&lt;form&gt;</code>), routing (<code>&lt;route&gt;</code>), repeating blocks (<code>&lt;each&gt;</code>), custom tags (<code>&lt;define&gt;</code>), named functions (<code>&lt;function&gt;</code> / <code>&lt;fn&gt;</code>), and built-in tests (<code>&lt;test&gt;</code>).</li>
+                <li><strong><code>&lt;style&gt;</code></strong> stays 100% pure, declarative visual CSS — zero side effects, fully compatible with standard CSS linters and email compilers.</li>
+                <li><strong><code>&lt;rules&gt;</code></strong> owns reactive behavior using familiar CSS selector syntax: text updates (<code>content: "..."</code>), math (<code>calc()</code>), conditionals (<code>@if</code> / <code>@else</code> / <code>@switch</code>), loops (<code>@for</code> / <code>@while</code>), error handling (<code>@try</code> / <code>@catch</code>), events (<code>:click</code>, <code>:submit</code>, <code>:enter</code>, <code>:input</code>, <code>:load</code>, <code>:request</code>), timers (<code>@after</code>, <code>@every</code>), and embedded <code>&lt;db&gt;</code> queries. <em>(Existing files with reactive rules inside <code>&lt;style&gt;</code> remain 100% backwards-compatible.)</em></li>
+              </ul>
+            </li>
+            <li>
+              <strong>Universal <code>$</code> Reference Rule:</strong>
+              Declare variables, constants, arrays, and objects <em>without</em> <code>$</code> (e.g., <code>&lt;var cash="500" /&gt;</code>, <code>&lt;object id="club" name="Velvet" /&gt;</code>). Reference them <em>with</em> <code>$</code> everywhere else (<code>$cash</code>, <code>$club.name</code>, <code>bind="$guest"</code>, <code>in="$crew"</code>, <code>if="$vip == true"</code>). Currency numbers like <code>$50</code> remain literal text; write <code>\$$cash</code> to print a literal <code>$</code> directly before a variable, or <code>{$count}px</code> when text touches the variable end.
+            </li>
+            <li>
+              <strong>Zero JavaScript Syntax &amp; Zero Silent Coercion:</strong>
+              There is no <code>let</code>, <code>===</code>, <code>=&gt;</code>, <code>document.querySelector</code>, or <code>"5" + 1 == "51"</code> trap. Types are predictable and constants declared with <code>&lt;const&gt;</code> cannot be reassigned.
+            </li>
+            <li>
+              <strong>Scoped by Containment:</strong>
+              Top-level declarations (and files loaded via <code>&lt;link rel="include"&gt;</code> in <code>&lt;head&gt;</code>) are global. Variables declared inside a <code>&lt;define&gt;</code> custom tag are isolated to each instance so multiple components never collide.
+            </li>
+          </ol>
+        </section>
+
+        <!-- 4. CORE USE CASES -->
+        <section id="core-use-cases" class="doc-section">
+          <h2>Core Use Cases (With Complete Runnable Examples)</h2>
+          <p>
+            HoneyScript (HTML+) is designed around <strong>8 core production use cases</strong>. Every example below uses standard v2.2.0 HTML+ syntax and runs without installing external frameworks or JavaScript packages.
+          </p>
+
+          <!-- USE CASE 1 -->
+          <div id="uc-web-apps" class="uc-head">
+            <span class="uc-num">USE CASE 01</span>
+            <h3>Interactive Zero-JS Web Apps (Server-Driven Native DOM)</h3>
+          </div>
+          <p>
+            Build full stateful web applications — dashboards, booking doors, checkout flows, calculators, admin panels — that work in every browser <strong>even when JavaScript is 100% disabled</strong>. When served with <code>honey serve</code>, HoneyScript wraps interactive controls in native HTML POST actions backed directly by the live Rust <code>HoneyRuntime</code>.
+          </p>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>vip-door.hny</span>
+              <span class="badge">Run: honey serve vip-door.hny --port 8080</span>
+            </div>
+<pre><code class="language-html">&lt;!DOCTYPE html+&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Club Velvet — VIP Door&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;const tax="1.08" /&gt;
+  &lt;var cash="500" cover="45.50" vip-open="true" guest-name="" /&gt;
+  &lt;array crew="Veronica, Leon, Bryce" /&gt;
+  &lt;object id="club" name="Club Velvet" checkins="0" /&gt;
+
+  &lt;fn name="with-tax" args="$amount"&gt;
+    return: round(calc($amount * $tax));
+  &lt;/fn&gt;
+
+  &lt;function name="admit-guest"&gt;
+    @if ($vip-open == false) {
+      #banner { color: #f87171; content: "VIP lounge is currently closed."; }
+    } @else if (len(trim($guest-name)) == 0) {
+      #banner { color: #fbbf24; content: "Enter a guest name first."; }
+    } @else {
+      $total: call(with-tax, $cover);
+      $cash: calc($cash + $total);
+      $club.checkins: calc($club.checkins + 1);
+      $crew: add(trim($guest-name));
+      $guest-name: "";
+      save: "velvet-door";
+      #banner { color: #4ade80; content: "Guest admitted!"; }
+    }
+  &lt;/function&gt;
+
+  &lt;h1&gt;$club.name — Balance: \$$cash ($club.checkins admitted)&lt;/h1&gt;
+  &lt;p id="banner"&gt;Door ready.&lt;/p&gt;
+
+  &lt;div if="$vip-open == true"&gt;
+    &lt;input id="guest-input" type="text" bind="$guest-name" placeholder="Guest name..." /&gt;
+    &lt;button id="admit-btn"&gt;Admit Guest&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;h2&gt;Inside VIP&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;each item="member" in="$crew"&gt;
+      &lt;li&gt;$member&lt;/li&gt;
+    &lt;/each&gt;
+  &lt;/ul&gt;
+
+  &lt;style&gt;
+    body { background: #020504; color: #f5f6f7; font-family: sans-serif; padding: 28px; }
+  &lt;/style&gt;
+
+  &lt;rules&gt;
+    #admit-btn:click   { call: admit-guest(); }
+    #guest-input:enter { call: admit-guest(); }
+  &lt;/rules&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+
+          <!-- USE CASE 2 -->
+          <div id="uc-static-sites" class="uc-head">
+            <span class="uc-num">USE CASE 02</span>
+            <h3>Static Websites, Landing Pages &amp; Native File Partials</h3>
+          </div>
+          <p>
+            Replace static site generators (Hugo, Astro, Eleventy, Next.js) for marketing pages, portfolios, and documentation.
+            Split shared headers, footers, and reusable components across files using native <code>&lt;link rel="include" href="..." /&gt;</code> and <code>&lt;define tag="..."&gt;</code>, then compile into a single pure HTML + CSS file with zero <code>&lt;script&gt;</code> tags.
+          </p>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>components.htmp + index.htmp</span>
+              <span class="badge">Build: honey build --web --zero-js index.htmp -o dist/index.html</span>
+            </div>
+<pre><code class="language-html">&lt;!-- components.htmp --&gt;
+&lt;define tag="feature-card" title="" desc=""&gt;
+  &lt;article class="card"&gt;
+    &lt;h3&gt;$title&lt;/h3&gt;
+    &lt;p&gt;$desc&lt;/p&gt;
+    &lt;slot /&gt;
+  &lt;/article&gt;
+&lt;/define&gt;
+
+&lt;!-- index.htmp --&gt;
+&lt;!DOCTYPE html+&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;Studio Portfolio&lt;/title&gt;
+  &lt;link rel="include" href="./components.htmp" /&gt;
+  &lt;link rel="stylesheet" href="./theme.css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;link rel="include" href="./header.htmp" /&gt;
+
+  &lt;main&gt;
+    &lt;feature-card title="Zero Bundlers" desc="Native HTML+ includes resolve at build time." /&gt;
+    &lt;feature-card title="Zero JS" desc="Ships clean, SEO-ready static HTML and CSS." /&gt;
+  &lt;/main&gt;
+
+  &lt;link rel="include" href="./footer.htmp" /&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+
+          <!-- USE CASE 3 -->
+          <div id="uc-html-emails" class="uc-head">
+            <span class="uc-num">USE CASE 03</span>
+            <h3>Production HTML Emails (Gmail, Apple Mail &amp; Outlook)</h3>
+          </div>
+          <p>
+            Email clients strip JavaScript and break modern flexbox/grid CSS. HoneyScript compiles the exact same clean <code>.hny</code> or <code>.htmp</code> markup — complete with variables, <code>&lt;each&gt;</code> product rows, and reusable <code>&lt;define&gt;</code> blocks — into rock-solid, inline-styled <code>&lt;table&gt;</code> HTML with zero <code>&lt;script&gt;</code> tags.
+          </p>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>receipt-email.htmp</span>
+              <span class="badge">Build: honey build --email receipt-email.htmp -o receipt.html</span>
+            </div>
+<pre><code class="language-html">&lt;!DOCTYPE html+&gt;
+&lt;var customer="Maya" order-id="HX-9042" total="149.00" /&gt;
+&lt;array items="VIP Pass — $99, Table Reserve — $50" /&gt;
+
+&lt;section id="card"&gt;
+  &lt;h1&gt;Order Confirmed, $customer&lt;/h1&gt;
+  &lt;p&gt;Reference: #$order-id · Total Paid: \$$total&lt;/p&gt;
+
+  &lt;each item="line" in="$items"&gt;
+    &lt;p class="row"&gt;• $line&lt;/p&gt;
+  &lt;/each&gt;
+
+  &lt;a id="cta" href="https://example.com/orders/$order-id"&gt;View Ticket&lt;/a&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+  #card { background: #0a0a0a; color: #fafafa; padding: 28px; }
+  .row  { color: #d4d4d8; padding: 4px; }
+  #cta  { background: #34e89e; color: #000000; padding: 12px; }
+&lt;/style&gt;</code></pre>
+          </div>
+
+          <!-- USE CASE 4 -->
+          <div id="uc-http-apis" class="uc-head">
+            <span class="uc-num">USE CASE 04</span>
+            <h3>Backend Multi-Page HTTP Servers &amp; JSON APIs</h3>
+          </div>
+          <p>
+            Define multi-page routes and live JSON endpoints directly in HTML+ using <code>&lt;route&gt;</code> and <code>reply-json:</code>, then serve them with <code>honey serve</code>. No Express, FastAPI, PHP, or reverse-proxy scaffolding is required for fast internal tools, microservices, or full-stack web apps.
+          </p>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>api-server.hny</span>
+              <span class="badge">Run: honey serve api-server.hny --port 8080</span>
+            </div>
+<pre><code class="language-html">&lt;!DOCTYPE html+&gt;
+&lt;var service="HoneyAPI" version="2.2.0" hits="0" /&gt;
+
+&lt;route path="/" href="./home.htmp" /&gt;
+&lt;route path="/pricing" href="./pricing.htmp" /&gt;
+&lt;route path="/api/health" id="health-api" /&gt;
+
+&lt;rules&gt;
+  #health-api:request {
+    $hits: calc($hits + 1);
+    reply-json: { status: "ok", service: $service, version: $version, hits: $hits };
+  }
+&lt;/rules&gt;</code></pre>
+          </div>
+
+          <!-- USE CASE 5 -->
+          <div id="uc-cli-automation" class="uc-head">
+            <span class="uc-num">USE CASE 05</span>
+            <h3>CLI Tools, Data Pipelines &amp; File Automation</h3>
+          </div>
+          <p>
+            Run headless scripts directly from the terminal with <code>honey run</code>. Use strict loops (<code>@for</code>, <code>@while</code>), structured error handling (<code>@try</code> / <code>@catch</code>), and project-confined file I/O (<code>&lt;file&gt;</code>, <code>read()</code>, <code>exists()</code>, <code>write()</code>, <code>append()</code>).
+          </p>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>audit-log.hny</span>
+              <span class="badge">Run: honey run audit-log.hny</span>
+            </div>
+<pre><code class="language-html">&lt;!DOCTYPE html+&gt;
+&lt;file id="report" path="./build-report.txt" /&gt;
+&lt;array steps="Parse, TypeCheck, SandboxVerify, Emit" /&gt;
+
+&lt;fn name="main"&gt;
+  $report: write("HoneyScript Pipeline Report\n");
+  @for ($step in $steps) {
+    $report: append(concat("- Passed: ", $step, "\n"));
+  }
+  @if (exists($report)) {
+    print: read($report);
+  }
+&lt;/fn&gt;</code></pre>
+          </div>
+
+          <!-- USE CASE 6 -->
+          <div id="uc-standalone-exe" class="uc-head">
+            <span class="uc-num">USE CASE 06</span>
+            <h3>Zero-Dependency Standalone Executables</h3>
+          </div>
+          <p>
+            Turn any <code>.hny</code> or <code>.htmp</code> CLI utility or web server app — along with all of its <code>&lt;link rel="include"&gt;</code> partials — into a single self-contained native executable in milliseconds. End users double-click or run the resulting binary without installing HoneyScript, Rust, Node.js, or Python.
+          </p>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>Terminal</span>
+              <span class="badge">Single-File Native Distribution</span>
+            </div>
+<pre><code class="language-bash"># Package a CLI tool into a standalone executable
+honey build --exe audit-log.hny --cli -o audit-log.exe
+
+# Package a full web app + HTTP server into one standalone binary
+honey build --exe vip-door.hny --serve -o vip-door-server.exe</code></pre>
+          </div>
+
+          <!-- USE CASE 7 -->
+          <div id="uc-native-mobile" class="uc-head">
+            <span class="uc-num">USE CASE 07</span>
+            <h3>Native Mobile &amp; DeX Apps (Zero WebView, Zero JS)</h3>
+          </div>
+          <p>
+            Because <code>HoneyDom</code> is a pure Rust data structure independent of web browsers, it can render straight to native operating system widgets. In <strong>HoneyCode Mobile</strong> (Android ARM64 &amp; Samsung DeX), <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;input bind="..."&gt;</code>, and <code>&lt;div&gt;</code> map directly to native Android Views over Rust JNI — executing <code>:click</code> and <code>bind</code> events in under 1 millisecond with zero WebView and zero JavaScript.
+          </p>
+
+          <!-- USE CASE 8 -->
+          <div id="uc-custom-markup" class="uc-head">
+            <span class="uc-num">USE CASE 08</span>
+            <h3>Custom Domain Markup, Kiosks &amp; Interactive Worlds</h3>
+          </div>
+          <p>
+            HoneyScript's core language stays clean and domain-agnostic — there are no hardcoded niche tags baked into the parser. Instead, teams register domain-specific tags with <code>&lt;define tag="..."&gt;</code> and <code>&lt;slot /&gt;</code> to author kiosks, design systems, interactive stories, or 3D scene scripts (such as Honey Studio's Inner Worlds) using the exact same language rules.
+          </p>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>domain-tags.htmp</span>
+              <span class="badge">Reusable Scoped Custom Elements</span>
+            </div>
+<pre><code class="language-html">&lt;define tag="status-pill" label="Online" tone="#4ade80"&gt;
+  &lt;var text="$label" color="$tone" /&gt;
+  &lt;span class="pill"&gt;$text&lt;/span&gt;
+  &lt;slot /&gt;
+  &lt;style&gt;
+    .pill { color: $color; border: 1px solid $color; padding: 4px 10px; }
+  &lt;/style&gt;
+&lt;/define&gt;
+
+&lt;status-pill label="Server Healthy" tone="#4ade80" /&gt;
+&lt;status-pill label="Maintenance" tone="#fbbf24" /&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- 5. HTML+ MARKUP REFERENCE -->
+        <section id="html-reference" class="doc-section">
+          <h2>HTML+ Markup Reference</h2>
+          <p>
+            All standard HTML5 elements (<code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;img&gt;</code>, etc.) work natively. HoneyScript adds the following structured tags and attributes:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tag / Attribute</th>
+                  <th>Syntax Example</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>&lt;!DOCTYPE html+&gt;</code></td>
+                  <td><code>&lt;!DOCTYPE html+&gt;</code></td>
+                  <td>Declares an HTML+ (HoneyScript) document.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;var /&gt;</code></td>
+                  <td><code>&lt;var cash="500" vip="true" name="Leon" /&gt;</code></td>
+                  <td>Declares mutable typed variables. Reference with <code>$cash</code>, <code>$vip</code>, <code>$name</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;const /&gt;</code></td>
+                  <td><code>&lt;const tax="1.08" max-hp="100" /&gt;</code></td>
+                  <td>Declares immutable constants. Reassignment raises a strict error.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;array /&gt;</code></td>
+                  <td><code>&lt;array crew="Veronica, Leon, Bryce" /&gt;</code></td>
+                  <td>Declares an ordered list. Mutate with <code>$crew: add($x);</code> or <code>remove($x);</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;object /&gt;</code></td>
+                  <td><code>&lt;object id="club" name="Velvet" heat="0" /&gt;</code></td>
+                  <td>Declares a structured key-value object. Access fields with dot syntax (<code>$club.name</code>, <code>$club.heat</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;function&gt;</code> / <code>&lt;fn&gt;</code></td>
+                  <td><code>&lt;fn name="add" args="$a, $b"&gt;return: calc($a + $b);&lt;/fn&gt;</code></td>
+                  <td>Defines reusable logic in CSS+ syntax. Call via <code>call: fn();</code> or <code>$r: call(fn, 1, 2);</code>. Add <code>scope="global"</code> to expose nested functions globally.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;each&gt;</code></td>
+                  <td><code>&lt;each item="member" in="$crew"&gt;&lt;li&gt;$member&lt;/li&gt;&lt;/each&gt;</code></td>
+                  <td>Renders child markup once per array element.</td>
+                </tr>
+                <tr>
+                  <td><code>if="..."</code></td>
+                  <td><code>&lt;div if="$vip == true"&gt;VIP Only&lt;/div&gt;</code></td>
+                  <td>Conditionally mounts/renders any HTML element based on a boolean expression.</td>
+                </tr>
+                <tr>
+                  <td><code>bind="$var"</code></td>
+                  <td><code>&lt;input type="text" bind="$guest-name" /&gt;</code></td>
+                  <td>Two-way binds an input element directly to a state variable with zero JavaScript.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;define&gt;</code> + <code>&lt;slot /&gt;</code></td>
+                  <td><code>&lt;define tag="vip-card" name=""&gt;...&lt;slot /&gt;&lt;/define&gt;</code></td>
+                  <td>Registers a custom HTML element with default prop attributes, isolated local state, and child slot projection.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;rules&gt;</code></td>
+                  <td><code>&lt;rules&gt;#btn:click { $n: calc($n + 1); }&lt;/rules&gt;</code></td>
+                  <td>Canonical reactive behavior block (events, <code>@if</code>, timers, <code>&lt;db&gt;</code> queries) so <code>&lt;style&gt;</code> stays pure declarative CSS. Backwards-compatible with rules inside <code>&lt;style&gt;</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;db /&gt;</code></td>
+                  <td><code>&lt;db id="store" src="./app.hdb" /&gt;</code></td>
+                  <td>Attaches a zero-dependency embedded ACID relational database (or <code>src=":memory:"</code>) with <code>db-create</code>, <code>db-insert</code>, <code>db-query</code>, and strictly parameterized <code>sql()</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;form&gt;</code> + <code>:submit</code></td>
+                  <td><code>&lt;form id="signup"&gt;...&lt;button type="submit"&gt;Join&lt;/button&gt;&lt;/form&gt;</code></td>
+                  <td>First-class form submission &amp; HTML5 validation (<code>required</code>, <code>type="email|url|number"</code>, <code>minlength</code>, <code>maxlength</code>, <code>min</code>, <code>max</code>) with <code>valid-form()</code> and <code>form-error()</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;test&gt;</code></td>
+                  <td><code>&lt;test name="adds"&gt;trigger: #btn:click; assert: $n == 1;&lt;/test&gt;</code></td>
+                  <td>Declarative test suite executed by <code>honey test</code> (<code>set:</code>, <code>trigger:</code>, <code>tick:</code>, <code>call:</code>, <code>assert:</code>, <code>assert-text:</code>, <code>assert-valid:</code>). Stripped from all production builds.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;link rel="include"&gt;</code></td>
+                  <td><code>&lt;link rel="include" href="./header.htmp" integrity="sha256-..." /&gt;</code></td>
+                  <td>Loads shared variables/functions/tags in <code>&lt;head&gt;</code> or inserts HTML+ partials inline inside <code>&lt;body&gt;</code>. Optional <code>integrity</code> pins SHA-256 via W3C SRI (generate with <code>honey hash</code>). Also accepts <code>rel="html+"</code> and <code>rel="honey"</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;route /&gt;</code></td>
+                  <td><code>&lt;route path="/vip" href="./vip.htmp" /&gt;</code></td>
+                  <td>Maps URL paths to `.hny`/`.htmp` pages or JSON API handler IDs in <code>honey serve</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;file /&gt;</code></td>
+                  <td><code>&lt;file id="log" path="./app.log" /&gt;</code></td>
+                  <td>Declares a project-confined file handle for <code>read($log)</code>, <code>exists($log)</code>, <code>$log: write(...)</code>, and <code>$log: append(...)</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;fetch /&gt;</code></td>
+                  <td><code>&lt;fetch url="https://api.example.com/data" into="res" /&gt;</code></td>
+                  <td>Declares structured remote data fetching into a bound state variable.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. REACTIVE RULES & CONTROL FLOW -->
+        <section id="css-reference" class="doc-section">
+          <h2>Reactive <code>&lt;rules&gt;</code>, Events &amp; Control Flow</h2>
+          <p>
+            Inside <code>&lt;rules&gt;</code>, <code>&lt;function&gt;</code>, or <code>&lt;fn&gt;</code> blocks (and backwards-compatible inside <code>&lt;style&gt;</code>), reactive HTML+ behavior uses familiar CSS selector and at-rule syntax while keeping <code>&lt;style&gt;</code> 100% pure visual CSS:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Construct</th>
+                  <th>Syntax</th>
+                  <th>Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Text Update</strong></td>
+                  <td><code>#banner { content: "Admitted!"; color: #4ade80; }</code></td>
+                  <td>Updates an element's live text content using native CSS3 <code>content:</code> (keeps <code>display: flex / grid / none</code> pure CSS layout).</td>
+                </tr>
+                <tr>
+                  <td><strong>State Mutation</strong></td>
+                  <td><code>$cash: calc($cash + 50);</code><br /><code>$club.heat: calc($club.heat + 1);</code></td>
+                  <td>Assigns variables or object fields using CSS property syntax and native <code>calc()</code> math.</td>
+                </tr>
+                <tr>
+                  <td><strong>Array Operations</strong></td>
+                  <td><code>$crew: add($guest);</code><br /><code>$crew: remove("Bryce");</code></td>
+                  <td>Appends or removes array items cleanly (space syntax <code>add $guest</code> also supported).</td>
+                </tr>
+                <tr>
+                  <td><strong>Conditionals</strong></td>
+                  <td><code>@if ($x &gt;= 10) { ... } @else if ($x &gt; 0) { ... } @else { ... }</code></td>
+                  <td>CSS at-rule branching using strict comparisons (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Switch / Match</strong></td>
+                  <td><code>@switch ($tier) { @case "VIP" { ... } @default { ... } }</code></td>
+                  <td>Clean multi-way matching on strings, numbers, or booleans.</td>
+                </tr>
+                <tr>
+                  <td><strong>Loops</strong></td>
+                  <td><code>@for ($i in 1..=5) { ... }</code><br /><code>@for ($m in $crew) { ... }</code><br /><code>@while ($n &gt; 0) { ... }</code></td>
+                  <td>Range iteration, collection iteration, and conditional loops protected by hard iteration limits.</td>
+                </tr>
+                <tr>
+                  <td><strong>Error Handling</strong></td>
+                  <td><code>@try { ... throw: "Bad input"; } @catch ($err) { #msg { content: $err; } }</code></td>
+                  <td>Structured exception handling without uncaught crashes.</td>
+                </tr>
+                <tr>
+                  <td><strong>Events (Pseudo-Classes)</strong></td>
+                  <td><code>#btn:click</code>, <code>#signup:submit</code>, <code>#in:enter</code>, <code>#in:input</code>, <code>body:load</code>, <code>#api:request</code>, <code>:hover</code>, <code>:error</code></td>
+                  <td>Attaches reactive behaviors inside <code>&lt;rules&gt;</code> using native CSS pseudo-class selectors.</td>
+                </tr>
+                <tr>
+                  <td><strong>Timers</strong></td>
+                  <td><code>@after(3s) { ... }</code><br /><code>@every(10s) { ... }</code></td>
+                  <td>Schedules delayed or repeating runtime actions using CSS time units (<code>ms</code>, <code>s</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>DOM Mutation</strong></td>
+                  <td><code>#list { add: &lt;li&gt;New Item&lt;/li&gt;; }</code><br /><code>#old { remove; }</code></td>
+                  <td>Appends parsed HTML+ nodes into a selector target or removes elements from <code>HoneyDom</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Persistence</strong></td>
+                  <td><code>save: "velvet-door";</code><br /><code>load: "velvet-door";</code></td>
+                  <td>Saves and restores live runtime state into validated local state slots.</td>
+                </tr>
+                <tr>
+                  <td><strong>Functions &amp; JSON</strong></td>
+                  <td><code>call: admit-guest();</code><br /><code>$t: call(with-tax, $cover);</code><br /><code>reply-json: { ok: true };</code></td>
+                  <td>Calls named functions, captures return values, or emits structured JSON HTTP responses.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6A. GENERAL-PURPOSE STANDARD LIBRARY, TYPED SCHEMAS & MODULES (v2.4) -->
+        <section id="stdlib-v24" class="doc-section">
+          <h2>General-Purpose Standard Library &amp; Modules (v2.4)</h2>
+          <p>
+            HoneyScript ships a pure-Rust, zero-dependency general-purpose standard library covering everything developers rely on in Python, C#, and C++ — without changing a single line of HTML+ syntax.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Tags &amp; Built-In Functions</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>JSON &amp; RFC 4180 CSV</strong></td>
+                  <td><code>json-parse($s)</code>, <code>json-stringify($v)</code>, <code>json-pretty($v)</code>, <code>json-get($obj, "a.b.0")</code>, <code>csv-parse($txt)</code>, <code>csv-stringify($rows)</code></td>
+                  <td>Parse, query nested dot/index paths, format, and serialize structured JSON &amp; CSV data cleanly.</td>
+                </tr>
+                <tr>
+                  <td><strong>ReDoS-Safe Regex</strong></td>
+                  <td><code>regex-match($s, $pat)</code>, <code>regex-find($s, $pat)</code>, <code>regex-find-all($s, $pat)</code>, <code>regex-replace($s, "\s+", "-")</code></td>
+                  <td>Pure-Rust bounded regex engine with natural backslash escapes (<code>\s</code>, <code>\d</code>, <code>\w</code>) and zero catastrophic backtracking.</td>
+                </tr>
+                <tr>
+                  <td><strong>UTC Date &amp; Time</strong></td>
+                  <td><code>now()</code>, <code>unix-sec()</code>, <code>unix-ms()</code>, <code>date-format($ts, "%Y-%m-%d %H:%M")</code>, <code>date-add($ts, $sec)</code>, <code>date-diff($a, $b)</code></td>
+                  <td>ISO-8601 UTC timestamps, calendar arithmetic, and strftime-style formatting.</td>
+                </tr>
+                <tr>
+                  <td><strong>Auth, Crypto &amp; Binary</strong></td>
+                  <td><code>uuid()</code>, <code>base64-encode/decode</code>, <code>url-encode/decode</code>, <code>hex-encode/decode</code>, <code>crc32($s)</code>, <code>pack-u32</code>/<code>unpack-u32</code>, <code>hmac-sha256</code>, <code>jwt-sign</code>/<code>jwt-verify</code> (HS256), <code>password-hash</code>/<code>password-verify</code> (PBKDF2-HMAC-SHA256)</td>
+                  <td>Production authentication tokens, salted PBKDF2 password hashing, IEEE 802.3 CRC-32, and binary packing with zero crates.</td>
+                </tr>
+                <tr>
+                  <td><strong>Python / C# LINQ Collections</strong></td>
+                  <td><code>range</code>, <code>keys</code>, <code>values</code>, <code>entries</code>, <code>has-key</code>, <code>get</code>, <code>set</code>, <code>merge</code>, <code>sort</code>, <code>sort-by</code>, <code>reverse</code>, <code>unique</code>, <code>slice</code>, <code>flatten</code>, <code>zip</code>, <code>chunk</code>, <code>pluck</code>, <code>group-by</code>, <code>filter-eq/gt/lt/contains</code>, <code>avg</code>, <code>min-of</code>, <code>max-of</code>, <code>sum-by</code>, plus higher-order <code>map($xs, "fn")</code>, <code>filter($xs, "fn")</code>, <code>reduce($xs, "fn", $init)</code></td>
+                  <td>Expressive functional data pipelines invoking user <code>&lt;fn&gt;</code> callbacks directly.</td>
+                </tr>
+                <tr>
+                  <td><strong>C# Typed Schemas &amp; Modules</strong></td>
+                  <td><code>&lt;type name="User" uid="int" role="admin|editor|guest" bio="string?" /&gt;</code> · <code>validate-type("User", $obj)</code> · <code>&lt;import from="./math.hny" as="math" integrity="sha256-..." /&gt;</code> · <code>math.triple(7)</code></td>
+                  <td>Runtime record schemas with union/generic/nullable validation plus SHA-256 SRI namespaced module imports.</td>
+                </tr>
+                <tr>
+                  <td><strong>HTTP Client &amp; OS Processes</strong></td>
+                  <td><code>http-get($url, $hdrs?)</code>, <code>http-post($url, $body, $hdrs?)</code>, <code>http-request($method, $url, $body, $hdrs?)</code>, and opt-in <code>exec($prog, $args...)</code> (requires <code>--allow-proc</code>)</td>
+                  <td>Full REST API client (blocked in <code>Sandboxed</code> mode) and strictly opt-in OS automation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6AA. CONCURRENCY, REALTIME, BYTECODE VM, DRIVERS & BRIDGES (v2.5) -->
+        <section id="systems-v25" class="doc-section">
+          <h2>Concurrency, Realtime WebSockets, Bytecode VM &amp; Enterprise Drivers (v2.5)</h2>
+          <p>
+            HoneyScript v2.5.0 closes the full engineering gap with <strong>Go, Elixir, TypeScript, Rust, and production server stacks</strong> inside the exact same single ~3 MB zero-dependency Rust binary:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Tags, Directives &amp; Built-Ins</th>
+                  <th>What It Delivers</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Go-Style Multi-Core Concurrency</strong></td>
+                  <td><code>&lt;channel id="jobs" capacity="64" /&gt;</code> · <code>@spawn { ... }</code> · <code>chan-send</code>, <code>chan-recv</code>, <code>chan-try-recv</code>, <code>chan-len</code>, <code>chan-close</code> · <code>spawn-call</code>, <code>task-await</code>, <code>await-all</code></td>
+                  <td>True OS-threaded parallel tasks across CPU cores sharing thread-safe bounded/unbounded MPMC channels.</td>
+                </tr>
+                <tr>
+                  <td><strong>Elixir-Style Supervision</strong></td>
+                  <td><code>&lt;supervisor id="sup" fn="worker" restarts="3" /&gt;</code> · <code>supervisor-run($sup)</code> · <code>supervisor-status($sup)</code></td>
+                  <td>Fault-tolerant worker supervision that catches throws/panics and automatically restarts up to <code>restarts</code> times.</td>
+                </tr>
+                <tr>
+                  <td><strong>Native RFC 6455 WebSockets &amp; SSE</strong></td>
+                  <td><code>&lt;socket path="/ws" id="chat" /&gt;</code> (<code>#chat:connect</code>, <code>#chat:message</code>, <code>#chat:disconnect</code>, <code>ws-send</code>, <code>ws-broadcast</code>) · <code>&lt;stream path="/events" id="feed" /&gt;</code> (<code>sse-send</code>)</td>
+                  <td>Pure-Rust RFC 6455 SHA-1 handshake, masked/unmasked framing, live real-time push, and Server-Sent Events in <code>honey serve</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Multipart Uploads &amp; Auth Guards</strong></td>
+                  <td><code>upload-count</code>, <code>upload-name</code>, <code>upload-size</code>, <code>upload-text</code>, <code>upload-save</code> · <code>&lt;route path="/admin" id="sec" guard="check-auth" /&gt;</code></td>
+                  <td>RFC 7578 <code>multipart/form-data</code> parsing with basename sanitization plus declarative route middleware returning <code>401 Unauthorized</code> when denied.</td>
+                </tr>
+                <tr>
+                  <td><strong>Flat Stack Bytecode VM</strong></td>
+                  <td><code>vm-compile("fn")</code> · <code>vm-run("fn", $args...)</code> · <code>honey bench app.hny fn 5000</code></td>
+                  <td>Compiles hot <code>&lt;fn&gt;</code> loops &amp; branches into dense indexed-slot bytecode instructions for multi-x execution speedups over AST walking.</td>
+                </tr>
+                <tr>
+                  <td><strong>TypeScript/C# Deep Types &amp; LSP Rename</strong></td>
+                  <td>Literal unions (<code>role="admin|editor|guest"</code>), type unions (<code>id="int|string"</code>), nullables (<code>bio="string?"</code>), recursive generics (<code>members="list&lt;Member&gt;"</code>, <code>meta="map&lt;int&gt;"</code>)</td>
+                  <td>Deep recursive schema validation plus cross-file <code>textDocument/definition</code>, <code>references</code>, and <code>rename</code> in <code>honey lsp</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Native Redis, PostgreSQL &amp; Migrations</strong></td>
+                  <td><code>redis-connect</code>, <code>redis-cmd</code>, <code>redis-set</code>, <code>redis-get</code> · <code>pg-connect</code>, <code>pg-query</code> · <code>db-migrate($store, "001_users", "CREATE TABLE ...")</code></td>
+                  <td>Zero-dependency TCP wire-protocol clients for Redis (RESP2) and PostgreSQL (v3.0 with full RFC 5802/7677 <code>SCRAM-SHA-256</code> auth for Neon, Supabase &amp; RDS) plus idempotent <code>_honey_migrations</code> tracking.</td>
+                </tr>
+                <tr>
+                  <td><strong>Package Manager &amp; WASM Imports</strong></td>
+                  <td><code>honey init</code> · <code>honey add &lt;name&gt; &lt;url|path&gt;</code> · <code>honey install</code> (<code>honey.toml</code> + SHA-256 <code>honey.lock</code>) · <code>&lt;import-wasm from="./math.wasm" as="fast" integrity="sha256-..." /&gt;</code></td>
+                  <td>Tamper-proof SHA-256 SRI package management and a built-in WebAssembly v1 interpreter (<code>i32</code>/<code>i64</code>/<code>f32</code>/<code>f64</code>) to call Rust, C, C++, Go, or HoneyScript <code>.wasm</code> modules directly.</td>
+                </tr>
+                <tr>
+                  <td><strong>Parallel GPU Compute &amp; Device Bridge</strong></td>
+                  <td><code>&lt;compute id="k" workgroup="64" op="scale"&gt;...&lt;/compute&gt;</code> · <code>gpu-dispatch($k, $tensor, 3)</code> · <code>device-info</code>, <code>device-gps</code>, <code>device-camera</code>, <code>device-biometric</code>, <code>device-notify</code> (<code>--allow-device</code>)</td>
+                  <td>Multi-threaded WGSL compute dispatch over dense tensors and a permission-gated portable hardware API across Android, iOS, and Desktop.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>concurrent-realtime.hny</span>
+              <span class="badge">v2.5 · Multi-Core @spawn + WebSockets + Union Types + WASM</span>
+            </div>
+<pre><code class="language-html">&lt;!DOCTYPE honey&gt;
+&lt;channel id="jobs" capacity="32" /&gt;
+&lt;supervisor id="worker-sup" fn="flaky-job" restarts="3" /&gt;
+&lt;socket path="/ws" id="chat" /&gt;
+&lt;type name="Member" role="admin|editor|guest" id="int|string" bio="string?" /&gt;
+&lt;type name="Team" title="string" members="list&lt;Member&gt;" /&gt;
+&lt;import-wasm from="./math.wasm" as="fast" integrity="sha256-..." /&gt;
+
+&lt;fn name="sum-loop" args="$n"&gt;
+  $acc: 0;
+  @for ($i in 1..=$n) { $acc: calc($acc + $i); }
+  return: $acc;
+&lt;/fn&gt;
+
+&lt;rules&gt;
+  #chat:connect { ws-send("Connected to HoneyScript v2.5"); }
+  #chat:message { ws-send(concat("echo:", $ws_message)); }
+
+  body:load {
+    @spawn { chan-send($jobs, fast.add(19, 23)); }
+    $ans: chan-recv($jobs, 2000);       /* 42 from parallel OS thread + WASM! */
+    $fast-sum: vm-run("sum-loop", 5000); /* Flat Bytecode VM execution */
+  }
+&lt;/rules&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- 6B. HONEYSCRIPT (.HNY) SUPERSET LANGUAGE: AI/ML, GPU GRAPHICS & SYSTEMS -->
+        <section id="honeyscript-superset" class="doc-section">
+          <h2>HoneyScript (<code>.hny</code>): AI/ML, Hardware Graphics &amp; Deep Systems</h2>
+          <p>
+            Just as TypeScript feels like a first-class language inside the JavaScript ecosystem, <strong>HoneyScript (<code>&lt;!DOCTYPE honey&gt;</code>, <code>.hny</code>)</strong> is the high-performance superset language built inside the HTML+ ecosystem. Anything written in HoneyScript could be built manually in HTML+ by registering custom tags and modules — HoneyScript ships those heavy-lifting primitives <strong>built right into the language</strong> so AI engineers, graphics programmers, and game developers hit the ground running immediately.
+          </p>
+
+          <h3>1. Native AI &amp; Machine Learning Systems (Zero External Dependencies)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Primitive</th>
+                  <th>Syntax / Built-Ins</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>&lt;tensor /&gt;</code></td>
+                  <td><code>&lt;tensor id="w" shape="2,2" values="0.5, -0.5, 1.0, 0.25" /&gt;</code></td>
+                  <td>First-class dense N-D <code>f64</code> tensor with strict shape checks and DoS element budgets.</td>
+                </tr>
+                <tr>
+                  <td><strong>Linear Algebra &amp; Training</strong></td>
+                  <td><code>matmul($a, $b)</code>, <code>dot()</code>, <code>transpose()</code>, <code>relu()</code>, <code>sigmoid()</code>, <code>softmax()</code>, <code>argmax()</code>, <code>sum()</code>, <code>mean()</code>, <code>norm()</code>, <code>mse-loss()</code>, <code>sgd-step($w, $g, $lr)</code></td>
+                  <td>Pure-Rust forward passes, activations, loss calculation, and SGD parameter updates.</td>
+                </tr>
+                <tr>
+                  <td><strong>Local Vector RAG (<code>&lt;db&gt;</code>)</strong></td>
+                  <td><code>embed($text)</code>, <code>cosine-sim($a, $b)</code>, <code>db-vec-insert($kb, "docs", $title, $text)</code>, <code>db-vec-search($kb, "docs", $q, 5)</code></td>
+                  <td>Zero-dependency semantic embeddings + Top-K cosine similarity search persisted atomically in <code>.hdb</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;model&gt;</code>, <code>&lt;tool&gt;</code>, <code>&lt;agent&gt;</code></td>
+                  <td><code>ask($llm, $prompt)</code> · <code>agent-run($bot, $goal)</code></td>
+                  <td>Declarative LLM providers with token/turn budgets (<code>max-tokens</code>, <code>max-turns</code>) and sandboxed <code>&lt;fn&gt;</code> tool calling.</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;eval&gt;</code></td>
+                  <td><code>honey eval app.hny</code> · <code>assert-close: $loss 0.0 0.001;</code> · <code>assert-gt:</code> · <code>assert-lt:</code></td>
+                  <td>Built-in AI/ML &amp; graphics benchmark runner with floating-point tolerance assertions (stripped from production builds).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>rag-agent.hny</span>
+              <span class="badge">Run: honey eval rag-agent.hny</span>
+            </div>
+<pre><code class="language-html">&lt;!DOCTYPE honey&gt;
+&lt;db id="kb" src=":memory:" /&gt;
+&lt;model id="llm" provider="local" name="honey-nano-v1" max-tokens="1024" /&gt;
+&lt;tool name="rag-lookup" fn="search-kb" desc="Local cosine RAG" /&gt;
+&lt;agent id="analyst" model="$llm" tools="rag-lookup" max-turns="4" /&gt;
+&lt;tensor id="x" shape="1,2" values="1.0, 2.0" /&gt;
+&lt;tensor id="w" shape="2,2" values="0.5, -0.5, 1.0, 0.25" /&gt;
+&lt;tensor id="pred" shape="1,2" /&gt;
+&lt;var top="0" sim="0.0" reply="" doc-id="0" /&gt;
+&lt;array hits="" /&gt;
+
+&lt;fn name="search-kb" args="$q"&gt;
+  $hits: db-vec-search($kb, "docs", $q, 1);
+  return: concat("matched=", len($hits));
+&lt;/fn&gt;
+
+&lt;rules&gt;
+  body:load {
+    $pred: matmul($x, $w);
+    $top: argmax(softmax($pred));
+    $doc-id: db-vec-insert($kb, "docs", "WGSL", "WebGPU fragment shaders and PBR lighting");
+    $sim: cosine-sim(embed("WGSL fragment shader"), embed("WebGPU fragment shaders"));
+    $reply: agent-run($analyst, "WGSL shaders");
+  }
+&lt;/rules&gt;
+
+&lt;eval name="tensor + RAG + agent"&gt;
+  assert: $top == 0;
+  assert-gt: $sim 0.35;
+  assert: contains($reply, "rag-lookup=&gt;matched=1");
+&lt;/eval&gt;</code></pre>
+          </div>
+
+          <h3>2. Hardware Graphics, Shaders &amp; 3D Game Systems</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Primitive</th>
+                  <th>Syntax / Built-Ins</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>&lt;shader&gt;</code></td>
+                  <td><code>&lt;shader id="neon-pbr" stage="fragment" target="wgsl"&gt;...&lt;/shader&gt;</code> · <code>shader-valid("neon-pbr")</code></td>
+                  <td>First-class WGSL / GLSL vertex, fragment, and compute shader blocks with static brace &amp; entry-point verification.</td>
+                </tr>
+                <tr>
+                  <td><strong>3D Vector &amp; Physics Math</strong></td>
+                  <td><code>vec3($x,$y,$z)</code>, <code>vec3-add</code>, <code>vec3-sub</code>, <code>vec3-scale</code>, <code>vec3-dot</code>, <code>vec3-cross</code>, <code>vec3-len</code>, <code>vec3-norm</code>, <code>vec3-dist</code>, <code>lerp</code>, <code>smoothstep</code>, <code>sin</code>, <code>cos</code>, <code>sqrt</code>, <code>atan2</code></td>
+                  <td>Deterministic pure-Rust 3D math for cameras, lighting, steering, and animations.</td>
+                </tr>
+                <tr>
+                  <td><strong>Collision &amp; Integration</strong></td>
+                  <td><code>aabb-hit($posA, $rA, $posB, $rB)</code> · <code>step-physics($pos, $vel, $acc, $dt)</code></td>
+                  <td>Fast 3D AABB overlap tests and symplectic Euler physics integration steps.</td>
+                </tr>
+                <tr>
+                  <td><strong>Deep Systems Compilation</strong></td>
+                  <td><code>&lt;struct&gt;</code>, <code>&lt;arena&gt;</code>, <code>&lt;buffer&gt;</code>, <code>&lt;thread&gt;</code>, <code>&lt;channel&gt;</code> · <code>honey build --native</code> · <code>honey build --wasm</code></td>
+                  <td>Zero-GC native systems primitives and direct WebAssembly / AOT binary targets.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. STRICT TYPES & BUILT-INS -->
+        <section id="builtins" class="doc-section">
+          <h2>Deep Static Types &amp; Built-In Functions</h2>
+          <p>
+            HoneyScript infers strict core types automatically from HTML attributes — <strong><code>string</code></strong>, <strong><code>int</code></strong>, <strong><code>float</code></strong>, <strong><code>bool</code></strong>, <strong><code>array</code></strong>, and <strong><code>object</code></strong> — and supports TypeScript/C#-grade annotations in <code>&lt;var&gt;</code> and <code>&lt;type&gt;</code>: literal enum unions (<code>role="admin|editor|guest"</code>), type unions (<code>id="int|string"</code>), nullables (<code>bio="string?"</code>), recursive generics (<code>members="list&lt;Member&gt;"</code>, <code>meta="map&lt;int&gt;"</code>), and fixed-width systems types (<code>i8..i64</code>, <code>u8..u64</code>, <code>f32</code>, <code>f64</code>, SIMD).
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Built-In Helpers</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Math</strong></td>
+                  <td><code>calc(...)</code>, <code>round($x)</code>, <code>floor($x)</code>, <code>ceil($x)</code>, <code>abs($x)</code>, <code>min($a, $b)</code>, <code>max($a, $b)</code>, <code>clamp($v, $lo, $hi)</code>, <code>random($min, $max)</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Strings, Regex &amp; Date/Time</strong></td>
+                  <td><code>len</code>, <code>lower</code>, <code>upper</code>, <code>trim</code>, <code>concat</code>, <code>contains</code>, <code>starts-with</code>, <code>ends-with</code>, <code>replace</code>, <code>split</code>, <code>join</code>, <code>regex-match</code>, <code>regex-find</code>, <code>regex-find-all</code>, <code>regex-replace</code>, <code>now</code>, <code>unix-sec</code>, <code>unix-ms</code>, <code>date-format</code>, <code>date-add</code>, <code>date-diff</code></td>
+                </tr>
+                <tr>
+                  <td><strong>JSON, CSV &amp; Auth/Crypto</strong></td>
+                  <td><code>json-parse</code>, <code>json-stringify</code>, <code>json-pretty</code>, <code>json-get</code>, <code>csv-parse</code>, <code>csv-stringify</code>, <code>uuid</code>, <code>sha256</code>, <code>hmac-sha256</code>, <code>jwt-sign</code>, <code>jwt-verify</code>, <code>password-hash</code>, <code>password-verify</code>, <code>base64-encode/decode</code>, <code>url-encode/decode</code>, <code>hex-encode/decode</code>, <code>crc32</code>, <code>pack-u32</code>/<code>unpack-u32</code></td>
+                </tr>
+                <tr>
+                  <td><strong>LINQ &amp; Higher-Order</strong></td>
+                  <td><code>range</code>, <code>keys</code>, <code>values</code>, <code>entries</code>, <code>has-key</code>, <code>get</code>, <code>set</code>, <code>merge</code>, <code>sort</code>, <code>sort-by</code>, <code>reverse</code>, <code>unique</code>, <code>slice</code>, <code>flatten</code>, <code>zip</code>, <code>chunk</code>, <code>pluck</code>, <code>group-by</code>, <code>filter-eq/gt/lt/contains</code>, <code>avg</code>, <code>min-of</code>, <code>max-of</code>, <code>sum-by</code>, <code>map($xs, "fn")</code>, <code>filter($xs, "fn")</code>, <code>reduce($xs, "fn", $init)</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Concurrency, Realtime &amp; VM</strong></td>
+                  <td><code>chan-send</code>, <code>chan-recv</code>, <code>chan-try-recv</code>, <code>chan-len</code>, <code>chan-close</code>, <code>spawn-call</code>, <code>task-await</code>, <code>await-all</code>, <code>supervisor-run</code>, <code>supervisor-status</code>, <code>ws-send</code>, <code>ws-broadcast</code>, <code>sse-send</code>, <code>upload-count/name/size/text/save</code>, <code>vm-compile</code>, <code>vm-run</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Embedded DB, Redis &amp; PostgreSQL</strong></td>
+                  <td><code>db-create</code>, <code>db-insert</code>, <code>db-query</code>, <code>db-update</code>, <code>db-delete</code>, <code>db-count</code>, <code>db-migrate</code>, parameterized <code>sql()</code>, <code>redis-connect/cmd/set/get</code>, <code>pg-connect/query</code></td>
+                </tr>
+                <tr>
+                  <td><strong>HTTP, Compute, Device &amp; OS I/O</strong></td>
+                  <td><code>http-get</code>, <code>http-post</code>, <code>http-request</code>, <code>gpu-dispatch</code>, <code>device-info/gps/camera/biometric/notify</code>, <code>read</code>, <code>exists</code>, <code>env</code> (<code>--allow-env</code>), <code>exec</code> (<code>--allow-proc</code>), <code>valid-form</code>, <code>form-error</code>, <code>valid-email</code>, <code>valid-url</code>, <code>validate-type</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 8. ZERO-JS DOM ARCHITECTURE -->
+        <section id="zero-js-dom" class="doc-section">
+          <h2>How Zero-JavaScript DOM Manipulation Works</h2>
+          <p>
+            A common question from developers and AI systems is: <em>"How can a web or mobile app respond to clicks, input binding, conditionals, and DOM updates with zero JavaScript?"</em> HoneyScript solves this natively across three runtimes:
+          </p>
+
+          <div class="grid-2">
+            <div class="card">
+              <h4>1. Server-Driven Native DOM (<code>honey serve</code>)</h4>
+              <p>Interactive elements (<code>:click</code> buttons, <code>bind="$var"</code> inputs) compile to standard HTML <code>&lt;form method="POST" action="/_hny/event"&gt;</code> submissions. The Rust <code>HoneyRuntime</code> updates state and <code>HoneyDom</code> in microseconds, then replies with a clean <code>303 See Other</code> and pure HTML+CSS — enforced with <code>Content-Security-Policy: script-src 'none'</code>.</p>
+            </div>
+            <div class="card">
+              <h4>2. Pure-CSS Static Interactivity (<code>--web --zero-js</code>)</h4>
+              <p>Resolves <code>&lt;link rel="include"&gt;</code> partials, <code>&lt;define&gt;</code> tags, <code>&lt;each&gt;</code> loops, variables, and native CSS interactive rules directly into static HTML and CSS with zero <code>&lt;script&gt;</code> blocks — ideal for ultra-fast SEO pages and hostile/locked-down browsers.</p>
+            </div>
+          </div>
+
+          <div class="callout callout-gold">
+            <div class="callout-title">3. Native OS DOM Bridge (HoneyCode Android / DeX)</div>
+            <p>
+              On mobile and desktop native hosts, <code>HoneyDom</code> skips HTML serialization and WebViews altogether: each DOM element renders directly as a real native OS widget (Android <code>TextView</code>, <code>Button</code>, <code>EditText</code>, <code>LinearLayout</code>) connected to the Rust engine via JNI.
+            </p>
+          </div>
+        </section>
+
+        <!-- 9. CLI REFERENCE -->
+        <section id="cli-reference" class="doc-section">
+          <h2>CLI &amp; Package Manager Reference (<code>honey</code> v2.5.0)</h2>
+          <p>
+            Every HoneyScript workflow runs from one self-contained Rust executable (<code>honey</code> / <code>honey.exe</code>). Install in one line from <a href="/honeyscript/downloads/">Downloads</a>:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>honey init [project-name]</code></td>
+                  <td>Scaffolds a new HoneyScript project with <code>honey.toml</code>, <code>honey.lock</code>, and <code>src/app.hny</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>honey add &lt;name&gt; &lt;url-or-path&gt;</code></td>
+                  <td>Downloads/copies a module into <code>.honey_modules/</code>, computes its SHA-256 SRI digest, and pins it in <code>honey.toml</code> + <code>honey.lock</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>honey install</code></td>
+                  <td>Restores and verifies every locked package in <code>honey.lock</code> against its SHA-256 SRI hash (rejects any tampered bytes).</td>
+                </tr>
+                <tr>
+                  <td><code>honey bench &lt;file&gt; &lt;fn&gt; [arg]</code></td>
+                  <td>Benchmarks a function on the AST VM vs the Flat Stack Bytecode VM and prints exact execution times &amp; speedup.</td>
+                </tr>
+                <tr>
+                  <td><code>honey lsp</code></td>
+                  <td>Runs the native Rust JSON-RPC 2.0 Language Server (live diagnostics, Teacher IntelliSense, hover docs, Quick-Fix actions, formatting, and cross-file <code>definition</code> / <code>references</code> / <code>rename</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>honey check &lt;file.hny|htmp&gt;</code></td>
+                  <td>Performs zero-execution static syntax, type, selector, and variable diagnostics with plain-English auto-fix hints.</td>
+                </tr>
+                <tr>
+                  <td><code>honey fmt &lt;file.hny|htmp&gt; [--check] [--stdout]</code></td>
+                  <td>Canonical, idempotent auto-formatter for HTML+ markup, CSS+ blocks, and <code>&lt;test&gt;</code> blocks. Use <code>--check</code> in CI.</td>
+                </tr>
+                <tr>
+                  <td><code>honey test &lt;file-or-dir&gt;</code></td>
+                  <td>Runs all declarative <code>&lt;test name="..."&gt;</code> blocks in isolated runtimes with DOM, state, timer, and form assertions.</td>
+                </tr>
+                <tr>
+                  <td><code>honey eval &lt;file-or-dir&gt;</code></td>
+                  <td>Runs HoneyScript AI/ML &amp; GPU <code>&lt;eval name="..."&gt;</code> suites supporting <code>assert-close:</code>, <code>assert-gt:</code>, and <code>assert-lt:</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>honey hash &lt;file.hny|htmp&gt;</code></td>
+                  <td>Computes the W3C SRI <code>integrity="sha256-..."</code> digest for hash-pinned <code>&lt;link&gt;</code>, <code>&lt;import&gt;</code>, and <code>&lt;import-wasm&gt;</code> sharing.</td>
+                </tr>
+                <tr>
+                  <td><code>honey run &lt;file.hny|htmp&gt; [flags]</code></td>
+                  <td>Executes the program and calls <code>main</code> (or <code>--call &lt;fn&gt;</code>, <code>--trigger &lt;sel&gt;:&lt;ev&gt;</code>, <code>--tick &lt;sec&gt;</code>). Opt-in flags: <code>--allow-fs</code>, <code>--allow-env</code>, <code>--allow-proc</code> (for <code>exec()</code>), <code>--allow-device</code> (for hardware APIs).</td>
+                </tr>
+                <tr>
+                  <td><code>honey dom &lt;file.hny|htmp&gt;</code></td>
+                  <td>Prints the live resolved <code>HoneyDom</code> tree for inspection and automated testing.</td>
+                </tr>
+                <tr>
+                  <td><code>honey serve &lt;file.hny|htmp&gt; [--port 8080] [--watch]</code></td>
+                  <td>Starts the hardened Zero-JS Server-Driven DOM HTTP server with native RFC 6455 WebSockets, SSE streams, multipart uploads, route auth guards, and optional <code>--watch</code> hot reload.</td>
+                </tr>
+                <tr>
+                  <td><code>honey build --web --zero-js &lt;file&gt; [-o out.html]</code></td>
+                  <td>Compiles to a standalone static HTML + CSS website with 0 bytes of JavaScript.</td>
+                </tr>
+                <tr>
+                  <td><code>honey build --web &lt;file&gt; [-o out.html]</code></td>
+                  <td>Compiles to a self-contained single-file browser web app bundle.</td>
+                </tr>
+                <tr>
+                  <td><code>honey build --email &lt;file&gt; [-o email.html]</code></td>
+                  <td>Compiles to an inline-CSS <code>&lt;table&gt;</code> HTML email compatible with Gmail, Apple Mail, and Outlook (0 <code>&lt;script&gt;</code> tags).</td>
+                </tr>
+                <tr>
+                  <td><code>honey build --exe &lt;file&gt; [--cli|--serve] [-o app.exe]</code></td>
+                  <td>Packages the script and all linked <code>&lt;link rel="include"&gt;</code> files into a zero-dependency standalone executable.</td>
+                </tr>
+                <tr>
+                  <td><code>honey build --wasm &lt;file&gt; [-o app.wasm]</code></td>
+                  <td>Compiles directly to a zero-dependency WebAssembly v1 binary (importable via <code>&lt;import-wasm&gt;</code> or browser WebAssembly).</td>
+                </tr>
+                <tr>
+                  <td><code>honey build --native &lt;file&gt; [-o app.exe]</code></td>
+                  <td>Compiles the systems tier AOT into a native machine-code executable.</td>
+                </tr>
+                <tr>
+                  <td><code>honey --version</code></td>
+                  <td>Prints the installed engine version (<code>HTML+ &amp; HoneyScript v2.5.0</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 10. SECURITY MODEL -->
+        <section id="security" class="doc-section">
+          <h2>Security-by-Default Architecture</h2>
+          <p>
+            HoneyScript (HTML+) v2.5 is engineered to prevent entire classes of web, SQL, supply-chain, process, template, and runtime vulnerabilities automatically out of the box:
+          </p>
+          <ul>
+            <li><strong>Hash-Pinned Supply Chain (W3C SRI):</strong> <code>&lt;link rel="include"&gt;</code>, <code>&lt;import&gt;</code>, <code>&lt;import-wasm&gt;</code>, and every package in <code>honey.lock</code> verify constant-time SHA-256 digests before parsing or execution.</li>
+            <li><strong>SQL-Injection-Proof Embedded <code>&lt;db&gt;</code> &amp; Migrations:</strong> Atomic temp-file+rename persistence locked inside the project root, with strictly <code>?</code>-parameterized <code>sql()</code> and idempotent <code>db-migrate()</code>.</li>
+            <li><strong>Four-Gate Permission Model:</strong> <code>honey serve</code> and Web/Email builds run strictly <code>Sandboxed</code> (blocking filesystem writes, <code>http-*</code>, <code>redis-*</code>, <code>pg-*</code>, <code>env()</code>, <code>exec()</code>, and hardware APIs). <code>honey run</code> defaults to <code>ProjectConfined</code>; host-wide filesystem, env vars, OS processes, and device hardware require explicit <code>--allow-fs</code>, <code>--allow-env</code>, <code>--allow-proc</code>, or <code>--allow-device</code> flags.</li>
+            <li><strong>SSTI-Proof Single-Pass Interpolation:</strong> User input containing <code>$secret</code> or <code>{expr}</code> is never re-interpolated, and template interpolation blocks side-effecting calls.</li>
+            <li><strong>Hardened HTTP, WebSocket &amp; Upload Server:</strong> Enforces socket timeouts, request &amp; WebSocket frame caps, strict security headers (<code>Content-Security-Policy: default-src 'self'; script-src 'none'</code>, <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>), same-origin CSRF checks, declarative <code>&lt;route guard="..." /&gt;</code> middleware, multipart upload basename sanitization, and visible-control whitelisting.</li>
+            <li><strong>Automatic XSS, URL &amp; CSS Sanitization:</strong> Dangerous HTML tags (<code>&lt;script&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;embed&gt;</code>, <code>&lt;base&gt;</code>), inline <code>on*</code> attributes, unsafe URL schemes (<code>javascript:</code>, <code>vbscript:</code>, <code>data:</code>, <code>file:</code>), and style/script breakouts are neutralized automatically.</li>
+            <li><strong>Safe Persistence, ReDoS &amp; Zip-Slip Protection:</strong> Save slots allow only <code>[A-Za-z0-9_-]</code>, regex matching is bounded against catastrophic backtracking, and standalone executable bundles reject any embedded path escaping the extraction directory.</li>
+            <li><strong>Hard DoS Resource Budgets:</strong> Built-in caps guard source size (4 MB), parser depth (128), include depth (32), mount depth (64), recursion depth (64), loop iterations (10,000), DOM nodes (10,000), timers (256), AST VM steps (250,000), Bytecode VM ops (5,000,000), and WASM execution steps (1,000,000).</li>
+            <li><strong>Zero-Execution Static IntelliSense:</strong> Opening untrusted <code>.hny</code> or <code>.htmp</code> files in VS Code or Visual Honey never runs <code>body:load</code> or file operations during diagnostics.</li>
+          </ul>
+        </section>
+
+        <!-- 11. ECOSYSTEM -->
+        <section id="ecosystem" class="doc-section">
+          <h2>IDEs, Step Debugger, School Mode &amp; Downloads</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Visual Honey Desktop &amp; Web IDE (v2.5)</h4>
+              <p>Visual Studio-style IDE (~2.8 MB native desktop app + Web edition) with VS Code Dark Modern + Honey AI theme, full HTML5 + CSS3 + HTML+ IntelliSense, Undo/Redo, red wavy error squiggles, clickable breakpoints with a <strong>Real Rust VM Line-by-Line Step Debugger</strong>, Live State / <code>&lt;db&gt;</code> / <code>&lt;tensor&gt;</code> Inspector, Learn Quests, and 1-click Publish <code>.exe</code>. <a href="/honeyscript/studio/">Launch Visual Honey Studio →</a></p>
+            </div>
+            <div class="card">
+              <h4>School Mode &amp; Free 14-Chapter Book</h4>
+              <p>Ten interactive auto-graded lessons in the browser plus the free <em>Zero to HTML+ &amp; HoneyScript</em> beginner's book (Web, PDF, Markdown). <a href="/honeyscript/school/">Start School Mode →</a> · <a href="/honeyscript/book/">Read Book →</a></p>
+            </div>
+            <div class="card">
+              <h4>VS Code Extension + Native <code>honey lsp</code></h4>
+              <p>Powered by <code>honey lsp</code> v2.5.0 with live diagnostics, Teacher IntelliSense, hover docs, 1-click Quick-Fix code actions, formatting, and cross-file Go-to-Definition, Find References &amp; Workspace Rename. <a href="/honeyscript/downloads/honeyscript-2.3.0.vsix">Download .VSIX →</a></p>
+            </div>
+            <div class="card">
+              <h4>HoneyCode Mobile (Android ARM64 &amp; DeX)</h4>
+              <p>Offline native Rust IDE with zero-JS native Android DOM rendering and DeX split-screen support. <a href="/honey-code.apk">Download APK →</a></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. FAQ -->
+        <section id="faq" class="doc-section">
+          <h2>Frequently Asked Questions</h2>
+          <dl class="faq">
+            <dt>What is HoneyScript (HTML+)?</dt>
+            <dd>
+              HoneyScript — also called <strong>HTML+</strong> — is a strict, zero-JavaScript, zero-dependency general-purpose programming language built directly on native HTML5 and CSS3 conventions. HTML+ (<code>.htmp</code>) owns web apps, emails, forms, and embedded ACID <code>&lt;db&gt;</code> storage, while HoneyScript (<code>.hny</code>) adds Go-style concurrency and WebSockets, a flat Bytecode VM, Python/C# standard libraries (JSON, CSV, Regex, JWT, LINQ, HTTP), Redis/PostgreSQL drivers, WASM imports, AI/ML tensors, and GPU compute — all in one ~3 MB Rust binary.
+            </dd>
+
+            <dt>How does HoneyScript compare to Go, Python, C#, and TypeScript?</dt>
+            <dd>
+              HoneyScript v2.5.0 matches Go's single-binary deployment, multi-core concurrency (<code>@spawn</code> + <code>&lt;channel&gt;</code>), and built-in WebSockets/SSE; matches Python and C# with built-in JSON, CSV, ReDoS-safe Regex, Date/Time, HS256 JWT, PBKDF2-SHA256, LINQ <code>map</code>/<code>filter</code>/<code>reduce</code>, HTTP client, Redis/PostgreSQL wire drivers, and migrations; matches TypeScript with literal union enums (<code>admin|editor|guest</code>), generics (<code>list&lt;User&gt;</code>), nullables (<code>string?</code>), and cross-file LSP rename; and adds Elixir-style <code>&lt;supervisor&gt;</code> recovery plus zero-dep <code>&lt;import-wasm&gt;</code> — without changing HTML/CSS syntax.
+            </dd>
+
+            <dt>Should I use <code>.hny</code> or <code>.htmp</code>?</dt>
+            <dd>
+              Both <code>.hny</code> and <code>.htmp</code> are equal first-class extensions supported everywhere (CLI, Visual Honey IDE, VS Code, Web IDE, HoneyCode Android, and <code>&lt;link rel="include"&gt;</code>). Many teams use <code>.htmp</code> for web pages/emails/templates and <code>.hny</code> for backend services, AI/ML pipelines, concurrency, and systems code.
+            </dd>
+
+            <dt>How does HoneyScript handle DOM manipulation with zero JavaScript?</dt>
+            <dd>
+              <code>honey serve</code> executes events and bindings on the live Rust <code>HoneyRuntime</code> through standard HTML POST forms and returns fresh HTML+CSS with <code>script-src 'none'</code>. Static builds (<code>--web --zero-js</code>) resolve templates and pure CSS at build time, while HoneyCode Android maps <code>HoneyDom</code> directly to native Android Views over Rust JNI.
+            </dd>
+
+            <dt>Can HoneyScript call existing Rust, C, C++, or Go libraries?</dt>
+            <dd>
+              Yes. Compile any library to standard WebAssembly v1 (<code>.wasm</code>) and import it via <code>&lt;import-wasm from="./mod.wasm" as="fast" integrity="sha256-..." /&gt;</code> to invoke its exported functions directly with zero external runtime dependencies.
+            </dd>
+
+            <dt>How can an AI coding assistant ingest the full HoneyScript v2.5.0 specification quickly?</dt>
+            <dd>
+              Point any LLM or coding agent directly to <a href="/honeyscript/llms-full.txt">https://underlisted-x.com/honeyscript/llms-full.txt</a> (complete token-efficient Markdown reference) or <a href="/honeyscript/llms.txt">https://underlisted-x.com/honeyscript/llms.txt</a> (concise directory index).
+            </dd>
+          </dl>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <span>HTML+ &amp; HoneyScript v2.5.0 · 100% Open Source (<a href="/honeyscript/LICENSE.txt">MIT License</a>) · Don't break the internet or workflows. Extend it. · Underlisted X</span>
+    <span>
+      <a href="/honeyscript/">Home</a> ·
+      <a href="/honeyscript/studio/">Visual Honey IDE</a> ·
+      <a href="/honeyscript/downloads/">Downloads</a> ·
+      <a href="/honeyscript/school/">School Mode</a> ·
+      <a href="/honeyscript/llms.txt">llms.txt</a> ·
+      <a href="/honeyscript/llms-full.txt">llms-full.txt</a>
+    </span>
+  </footer>
+</body>
+</html>

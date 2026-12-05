@@ -1,0 +1,4 @@
+<!-- Hash-Pinned Shared Footer Component -->
+<define tag="site-footer" owner="Underlisted X">
+  <footer class="kit-footer">Built with HoneyScript (HTML+) v2.2 · Zero JavaScript · $owner</footer>
+</define>

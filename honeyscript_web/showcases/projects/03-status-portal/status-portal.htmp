@@ -1,0 +1,104 @@
+<!DOCTYPE html+>
+<html lang="en">
+  <head>
+    <title>HoneyStatus — Single-Binary Uptime &amp; Incident Portal</title>
+  </head>
+  <body>
+    <!-- Swap src=":memory:" to src="./status.hdb" when deploying via `honey build --exe status-portal.htmp --serve` -->
+    <db id="ops" src=":memory:" />
+
+    <var overall="All Systems Operational" uptime="99.98" checks="1" incident-count="0" open-incidents="0" />
+    <var service="Edge API" summary="" severity="minor" notice="Monitoring active." db-ready="false" last-id="0" resolved="0" />
+    <array services="Edge API — 99.99%, HTML+ Compiler — 100%, Email Relay — 99.97%, Embedded DB — 100%" />
+
+    <route path="/api/status" id="status-api" />
+
+    <main class="ops-shell">
+      <p class="kicker">SHOWCASE 03 · SINGLE-BINARY STATUS PORTAL (`honey build --exe --serve`)</p>
+      <h1 id="headline">$overall</h1>
+      <p id="metrics">Uptime: $uptime% · Health Checks: $checks · Open Incidents: $open-incidents</p>
+
+      <section class="panel">
+        <h2>Monitored Services</h2>
+        <each item="svc" in="$services">
+          <div class="svc-row">● $svc</div>
+        </each>
+      </section>
+
+      <section class="panel">
+        <h2>Log Operational Incident</h2>
+        <form id="incident-form">
+          <input id="svc-in" name="service" type="text" bind="$service" required="true" placeholder="Service name" />
+          <input id="sum-in" name="summary" type="text" bind="$summary" required="true" minlength="5" placeholder="Incident summary..." />
+          <input id="sev-in" name="severity" type="text" bind="$severity" required="true" placeholder="minor / major" />
+          <button id="log-btn" type="submit">Publish Incident</button>
+        </form>
+        <button id="resolve-btn">Resolve All Incidents</button>
+        <p id="ops-notice">$notice</p>
+      </section>
+    </main>
+
+    <style>
+      body { margin: 0; padding: 28px; background: #020504; color: #f4f7f5; font-family: Inter, system-ui, sans-serif; }
+      .ops-shell { max-width: 820px; margin: 0 auto; }
+      .kicker { font-family: monospace; font-size: 11px; letter-spacing: 0.16em; color: #34e89e; }
+      h1 { margin: 6px 0; font-weight: 500; color: #68f7b8; }
+      .panel { margin-top: 18px; padding: 18px; background: #08100c; border: 1px solid rgba(52, 232, 158, 0.22); }
+      .svc-row { padding: 9px 12px; margin-bottom: 6px; background: #030705; border: 1px solid rgba(52, 232, 158, 0.14); font-family: monospace; font-size: 13px; }
+      form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+      input { flex: 1; min-width: 160px; padding: 9px 11px; background: #030705; border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; }
+      button { padding: 9px 14px; border: 1px solid #34e89e; background: rgba(52, 232, 158, 0.14); color: #fff; cursor: pointer; font-weight: 600; }
+      #ops-notice { font-family: monospace; font-size: 13px; color: #68f7b8; margin: 10px 0 0; }
+    </style>
+
+    <rules>
+      body:load {
+        $db-ready: db-create($ops, "incidents", "service, summary, severity, state");
+        $open-incidents: db-count($ops, "incidents", "state", "open");
+      }
+
+      @every(30s) {
+        $checks: calc($checks + 1);
+      }
+
+      #incident-form:submit {
+        @if (valid-form("#incident-form")) {
+          $last-id: db-insert($ops, "incidents", trim($service), trim($summary), trim($severity), "open");
+          $incident-count: db-count($ops, "incidents");
+          $open-incidents: db-count($ops, "incidents", "state", "open");
+          $overall: concat("Degraded Performance — ", trim($service));
+          $notice: concat("Logged incident #", $last-id, " (", trim($severity), "): ", trim($summary));
+          $summary: "";
+        } @else {
+          $notice: form-error("#incident-form");
+        }
+      }
+
+      #resolve-btn:click {
+        $resolved: sql($ops, "UPDATE incidents SET state = ? WHERE state = ?", "resolved", "open");
+        $open-incidents: db-count($ops, "incidents", "state", "open");
+        $overall: "All Systems Operational";
+        $notice: concat("Resolved ", $resolved, " incident(s). Systems nominal.");
+      }
+
+      #status-api:request {
+        reply-json: { status: $overall, uptime: $uptime, checks: $checks, open_incidents: $open-incidents };
+      }
+    </rules>
+
+    <test name="logs incident, updates uptime heartbeat, and resolves cleanly">
+      tick: 30s;
+      assert: $checks == 2;
+      set: $service = "Email Relay";
+      set: $summary = "Elevated SMTP queue latency";
+      set: $severity = "major";
+      assert-valid: "#incident-form";
+      trigger: #incident-form:submit;
+      assert: $open-incidents == 1;
+      assert-text: #headline == "Degraded Performance — Email Relay";
+      trigger: #resolve-btn:click;
+      assert: $open-incidents == 0;
+      assert-text: #headline == "All Systems Operational";
+    </test>
+  </body>
+</html>

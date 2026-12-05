@@ -1,0 +1,22 @@
+# Rust build outputs
+**/target/
+**/*.rs.bk
+
+# Compiled release artifacts (hosted via GitHub Releases)
+**/*.exe
+**/*.pdb
+**/*.deb
+**/*.run
+**/*.vsix
+**/*.wasm
+honeyscript_web/downloads/honey-linux-x64
+honeyscript_web/downloads/VisualHoney-*-linux-x64
+honeyscript_web/downloads/*.zip
+
+# Local workspaces, DBs & OS files
+.honey_modules/
+*.hdb
+*.hdb.tmp
+.DS_Store
+Thumbs.db
+__pycache__/

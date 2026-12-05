@@ -1,0 +1,222 @@
+{
+  "HoneyScript Full Page": {
+    "prefix": "hny-app",
+    "body": [
+      "<!DOCTYPE html+>",
+      "<html>",
+      "<head>",
+      "  <title>${1:My HoneyScript App}</title>",
+      "  <link rel=\"include\" href=\"./tags.hny\" />",
+      "</head>",
+      "<body>",
+      "  <const tax=\"1.08\" />",
+      "  <var cash=\"500\" player=\"${2:Leon}\" />",
+      "",
+      "  <h1 id=\"title\">Welcome, $player!</h1>",
+      "  <p id=\"hud\">Cash: \\$$cash</p>",
+      "  <button id=\"earn-btn\">Hustle +\\$50</button>",
+      "",
+      "  <style>",
+      "    body { background: #020504; color: #f4f7f5; font-family: sans-serif; padding: 24px; }",
+      "    #hud { color: #34e89e; font-weight: bold; }",
+      "  </style>",
+      "  <rules>",
+      "    #earn-btn:click { $cash: calc($cash + 50); }",
+      "  </rules>",
+      "</body>",
+      "</html>"
+    ],
+    "description": "Scaffold a complete HoneyScript (HTML+) page"
+  },
+  "HoneyScript Variable": {
+    "prefix": "hny-var",
+    "body": [
+      "<var ${1:name}=\"${2:value}\" />"
+    ],
+    "description": "Declare strict typed reactive variable(s)"
+  },
+  "HoneyScript Constant": {
+    "prefix": "hny-const",
+    "body": [
+      "<const ${1:max-hp}=\"${2:100}\" />"
+    ],
+    "description": "Declare compile-time constant(s)"
+  },
+  "HoneyScript Function": {
+    "prefix": "hny-fn",
+    "body": [
+      "<function name=\"${1:my-action}\" args=\"${2:\\$amount}\">",
+      "  ${0}",
+      "</function>"
+    ],
+    "description": "Declare a HoneyScript HTML function with CSS logic"
+  },
+  "HoneyScript Short Function": {
+    "prefix": "hny-short-fn",
+    "body": [
+      "<fn name=\"${1:with-tax}\" args=\"${2:\\$price}\">",
+      "  return: round(calc(${2:\\$price} * ${3:\\$tax}));",
+      "</fn>"
+    ],
+    "description": "Declare a concise <fn> helper with return:"
+  },
+  "HoneyScript Custom Tag": {
+    "prefix": "hny-define",
+    "body": [
+      "<define tag=\"${1:my-card}\" name=\"\" role=\"Guest\">",
+      "  <var active=\"false\" />",
+      "  <div class=\"card\">",
+      "    <h3>$name</h3>",
+      "    <p class=\"status\">$role</p>",
+      "    <slot />",
+      "  </div>",
+      "</define>"
+    ],
+    "description": "Define a scoped reusable custom HTML tag"
+  },
+  "HoneyScript Each Loop": {
+    "prefix": "hny-each",
+    "body": [
+      "<each item=\"${1:member}\" in=\"\\$${2:crew}\">",
+      "  <p>$${1:member}</p>",
+      "</each>"
+    ],
+    "description": "Repeat HTML elements for every item in an <array>"
+  },
+  "HoneyScript Link Partial": {
+    "prefix": "hny-link",
+    "body": [
+      "<link rel=\"include\" href=\"./${1:header}.hny\" />"
+    ],
+    "description": "Include an external .hny or .htmp file"
+  },
+  "HoneyScript CSS If/Else": {
+    "prefix": "hny-if",
+    "body": [
+      "@if (${1:\\$cash >= 25}) {",
+      "  ${2}",
+      "} @else {",
+      "  ${3}",
+      "}"
+    ],
+    "description": "CSS @if / @else conditional block"
+  },
+  "HoneyScript CSS Switch": {
+    "prefix": "hny-switch",
+    "body": [
+      "@switch (${1:\\$rank}) {",
+      "  @case \"${2:VIP}\" { ${3} }",
+      "  @default { ${4} }",
+      "}"
+    ],
+    "description": "CSS @switch / @case / @default block"
+  },
+  "HoneyScript CSS Try/Catch": {
+    "prefix": "hny-try",
+    "body": [
+      "@try {",
+      "  ${1:load: \"slot1\";}",
+      "} @catch ($err) {",
+      "  #banner { color: red; content: \"Error: $err\"; }",
+      "}"
+    ],
+    "description": "CSS @try / @catch error handler"
+  },
+  "HoneyScript Fetch": {
+    "prefix": "hny-fetch",
+    "body": [
+      "<fetch id=\"${1:feed}\" url=\"${2:https://api.example.com/data}\" into=\"${3:live}\" />"
+    ],
+    "description": "Declare an API fetch with :loading and :error states"
+  },
+  "HoneyScript Reactive Rules Block": {
+    "prefix": "hny-rules",
+    "body": [
+      "<rules>",
+      "  #${1:btn}:${2|click,submit,enter,load,request|} {",
+      "    ${0}",
+      "  }",
+      "</rules>"
+    ],
+    "description": "Declare reactive behavior rules (keeps <style> pure declarative CSS)"
+  },
+  "HoneyScript Embedded ACID Database": {
+    "prefix": "hny-db",
+    "body": [
+      "<db id=\"${1:store}\" src=\"${2:./app.hdb}\" />"
+    ],
+    "description": "Attach a zero-dependency embedded ACID database"
+  },
+  "HoneyScript Declarative Test Suite": {
+    "prefix": "hny-test",
+    "body": [
+      "<test name=\"${1:verifies reactive state}\">",
+      "  trigger: #${2:btn}:click;",
+      "  assert: ${3:\\$count == 1};",
+      "</test>"
+    ],
+    "description": "Declare a built-in <test> suite run by `honey test` (stripped from builds)"
+  },
+  "HoneyScript AI/ML Tensor & Vector RAG": {
+    "prefix": "hny-ml",
+    "body": [
+      "<!DOCTYPE honey>",
+      "<db id=\"kb\" src=\":memory:\" />",
+      "<tensor id=\"x\" shape=\"1,2\" values=\"1.0, 2.0\" />",
+      "<tensor id=\"w\" shape=\"2,2\" values=\"0.5, -0.5, 1.0, 0.25\" />",
+      "<tensor id=\"pred\" shape=\"1,2\" />",
+      "<var top=\"0\" />",
+      "",
+      "<rules>",
+      "  body:load {",
+      "    $pred: matmul($x, $w);",
+      "    $top: argmax(softmax($pred));",
+      "  }",
+      "</rules>",
+      "",
+      "<eval name=\"verifies linear layer\">",
+      "  assert: $top == 0;",
+      "</eval>"
+    ],
+    "description": "Scaffold a HoneyScript (.hny) AI/ML Tensor & Eval program"
+  },
+  "HoneyScript GPU Shader & 3D Physics": {
+    "prefix": "hny-shader",
+    "body": [
+      "<!DOCTYPE honey>",
+      "<shader id=\"${1:neon-pbr}\" stage=\"fragment\" target=\"wgsl\">",
+      "  @fragment",
+      "  fn main() -> @location(0) vec4<f32> {",
+      "    return vec4<f32>(0.20, 0.91, 0.62, 1.0);",
+      "  }",
+      "</shader>",
+      "<var ok=\"false\" />",
+      "<rules>",
+      "  body:load { $ok: shader-valid(\"${1:neon-pbr}\"); }",
+      "</rules>"
+    ],
+    "description": "Scaffold a HoneyScript (.hny) GPU WGSL Shader block"
+  },
+  "HoneyScript Native Systems Binary": {
+    "prefix": "hny-native",
+    "body": [
+      "<!DOCTYPE html+>",
+      "<html>",
+      "<head><title>${1:Native Tool}</title></head>",
+      "<body>",
+      "  <const magic=\"0x484E\" />",
+      "  <var count=\"0\" type=\"u32\" atomic=\"true\" />",
+      "  <struct name=\"Packet\" magic=\"u16\" flags=\"u8\" len=\"u32\" packed=\"true\" />",
+      "  <arena name=\"pool\" bytes=\"65536\" />",
+      "  <buffer name=\"rx\" bytes=\"4096\" arena=\"pool\" />",
+      "",
+      "  <fn name=\"main\">",
+      "    $count: calc($count + 1);",
+      "    #out { content: \"Native OK: count=$count magic=$magic\"; }",
+      "  </fn>",
+      "</body>",
+      "</html>"
+    ],
+    "description": "Scaffold an opt-in zero-GC native systems .hny / .htmp binary"
+  }
+}

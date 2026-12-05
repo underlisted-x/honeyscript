@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HoneyKit — Hash-Pinned Zero-JS Static Component Site</title>
+  <style>
+    body { margin: 0; padding: 28px; background: #020504; color: #f4f7f5; font-family: Inter, system-ui, sans-serif; }
+    .kit-header { max-width: 900px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid rgba(52, 232, 158, 0.22); }
+    .brand { color: #34e89e; font-size: 18px; letter-spacing: 0.08em; }
+    .tag { font-family: monospace; font-size: 12px; color: #95a79e; }
+    .kit-main { max-width: 900px; margin: 0 auto; }
+    .lead { color: #a7b8af; margin-bottom: 24px; }
+    .kit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .kit-card { background: #08100c; border: 1px solid rgba(52, 232, 158, 0.22); padding: 18px; }
+    .card-badge { font-family: monospace; font-size: 11px; color: #34e89e; }
+    .kit-footer { max-width: 900px; margin: 32px auto 0; padding-top: 14px; border-top: 1px solid rgba(52, 232, 158, 0.16); color: #82948b; font-size: 13px; }
+  </style>
+</head>
+<body>
+    <div brand="HoneyKit" tagline="Hash-Pinned Zero-JS Components">
+      <header class="kit-header" style="align-items: center; border-bottom: 1px solid rgba(52, 232, 158, 0.22); display: flex; justify-content: space-between; margin: 0 auto 24px; max-width: 900px; padding-bottom: 14px">
+        <strong class="brand" style="color: #34e89e; font-size: 18px; letter-spacing: 0.08em">HoneyKit</strong>
+        <span class="tag" style="color: #95a79e; font-family: monospace; font-size: 12px">Hash-Pinned Zero-JS Components</span>
+      </header>
+    </div>
+    <main class="kit-main" style="margin: 0 auto; max-width: 900px">
+      <h1 id="hero-title">Zero Bundlers. Tamper-Proof Includes.</h1>
+      <p class="lead" style="color: #a7b8af; margin-bottom: 24px">Every component on this page is verified with constant-time SHA-256 W3C Subresource Integrity before parsing.</p>
+      <section class="kit-grid" style="display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr)">
+        <div badge="01 · SRI" desc="Verify every shared component with integrity=&amp;quot;sha256-...&amp;quot; generated via honey hash." title="Hash-Pinned Includes">
+          <article class="kit-card" style="background: #08100c; border: 1px solid rgba(52, 232, 158, 0.22); padding: 18px">
+            <span class="card-badge" style="color: #34e89e; font-family: monospace; font-size: 11px">01 · SRI</span>
+            <h3>Hash-Pinned Includes</h3>
+            <p>Verify every shared component with integrity=&amp;quot;sha256-...&amp;quot; generated via honey hash.</p>
+          </article>
+        </div>
+        <div badge="02 · 0 KB JS" desc="Compile with honey build --web --zero-js into pure semantic HTML and CSS." title="100/100 Static Output">
+          <article class="kit-card" style="background: #08100c; border: 1px solid rgba(52, 232, 158, 0.22); padding: 18px">
+            <span class="card-badge" style="color: #34e89e; font-family: monospace; font-size: 11px">02 · 0 KB JS</span>
+            <h3>100/100 Static Output</h3>
+            <p>Compile with honey build --web --zero-js into pure semantic HTML and CSS.</p>
+          </article>
+        </div>
+        <div badge="03 · SCOPED" desc="Author clean &lt;define&gt; components with props and &lt;slot /&gt; projection." title="Reusable Custom Tags">
+          <article class="kit-card" style="background: #08100c; border: 1px solid rgba(52, 232, 158, 0.22); padding: 18px">
+            <span class="card-badge" style="color: #34e89e; font-family: monospace; font-size: 11px">03 · SCOPED</span>
+            <h3>Reusable Custom Tags</h3>
+            <p>Author clean &lt;define&gt; components with props and &lt;slot /&gt; projection.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <div owner="Underlisted X">
+      <footer class="kit-footer" style="border-top: 1px solid rgba(52, 232, 158, 0.16); color: #82948b; font-size: 13px; margin: 32px auto 0; max-width: 900px; padding-top: 14px">Built with HoneyScript (HTML+) v2.2 · Zero JavaScript · Underlisted X</footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020504" />
+  <link rel="icon" type="image/png" href="/honeyscript/honey-icon.png" />
+  <title>Live HTML+ Sandbox — HoneyScript (HTML+)</title>
+  <meta name="description" content="Write and run live HoneyScript (HTML+) .hny and .htmp code right in your browser, compile Gmail/Outlook table emails, and inspect typed state. Don't break the internet or workflows. Extend it." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://underlisted-x.com/honeyscript/sandbox/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HoneyScript (HTML+)" />
+  <meta property="og:title" content="Live HTML+ Sandbox — HoneyScript (HTML+)" />
+  <meta property="og:description" content="Write and run live HoneyScript (HTML+) .hny and .htmp code right in your browser, compile Gmail/Outlook table emails, and inspect typed state." />
+  <meta property="og:url" content="https://underlisted-x.com/honeyscript/sandbox/" />
+  <meta property="og:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Live HTML+ Sandbox — HoneyScript (HTML+)" />
+  <meta name="twitter:description" content="Run .hny / .htmp live in your browser with pure <style>, reactive <rules>, and 0-JS Gmail table email output." />
+  <meta name="twitter:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <link rel="stylesheet" href="/honeyscript/assets/htmlplus.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="world-grid" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="particle-layer" id="particles" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/honeyscript/">
+        <img class="brand-icon" src="/honeyscript/honey-icon.png" alt="Honey AI" width="34" height="34" />
+        <div class="brand-text">
+          <strong>HONEYSCRIPT <b>HTML+</b></strong>
+          <span>.HNY / .HTMP · UNDERLISTED <i>X</i></span>
+        </div>
+      </a>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/honeyscript/">Home</a>
+        <a href="/honeyscript/showcases/">Showcases</a>
+        <a class="active" href="/honeyscript/sandbox/" aria-current="page">Sandbox</a>
+        <a href="/honeyscript/ecosystem/">Ecosystem</a>
+        <a href="/honeyscript/game/">3D Showcase</a>
+        <a href="/honeyscript/docs/">Docs</a>
+        <a href="/honeyscript/school/">School</a>
+        <a href="/honeyscript/downloads/">Downloads</a>
+        <a class="nav-cta" href="/honeyscript/studio/">Visual Honey IDE</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <div class="mobile-nav-inner">
+        <a href="/honeyscript/"><span>01</span>Home</a>
+        <a href="/honeyscript/showcases/"><span>02</span>7 Real Showcases</a>
+        <a class="active" href="/honeyscript/sandbox/"><span>03</span>Live Sandbox</a>
+        <a href="/honeyscript/ecosystem/"><span>03</span>Ecosystem &amp; Workflow</a>
+        <a href="/honeyscript/game/"><span>04</span>3D Showcase</a>
+        <a href="/honeyscript/docs/"><span>05</span>Documentation</a>
+        <a href="/honeyscript/school/"><span>06</span>School Mode</a>
+        <a href="/honeyscript/downloads/"><span>07</span>Downloads &amp; CLI</a>
+        <a href="/honeyscript/studio/"><span>08</span>Visual Honey IDE</a>
+        <a href="/"><span>09</span>Underlisted X</a>
+      </div>
+    </nav>
+
+    <main class="page-main">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">Live Browser Compiler · Zero Install</div>
+          <h1>Write HTML+. <em>Run it live.</em></h1>
+        </div>
+        <p>
+          Edit real <code>.hny</code> or <code>.htmp</code> markup below and watch it render instantaneously —
+          or switch output tabs to inspect Gmail/Outlook inline-CSS <code>&lt;table&gt;</code> email output and typed runtime state.
+        </p>
+      </div>
+
+      <section class="sandbox-shell" aria-label="Live HTML+ Browser Sandbox">
+        <div class="sandbox-bar">
+          <div class="preset-tabs" role="tablist" aria-label="Starter HTML+ presets">
+            <button class="preset-btn active" data-preset="counter" type="button">01 · VIP Counter</button>
+            <button class="preset-btn" data-preset="roster" type="button">02 · Crew &lt;each&gt;</button>
+            <button class="preset-btn" data-preset="theme" type="button">03 · Reactive UI</button>
+            <button class="preset-btn" data-preset="email" type="button">04 · Gmail Email</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="mini-btn" id="sbResetBtn" type="button">Reset</button>
+            <button class="mini-btn" id="sbCopyBtn" type="button">Copy Source</button>
+            <a class="mini-btn active" href="/honeyscript/ide/">Full IDE ↗</a>
+          </div>
+        </div>
+
+        <div class="sandbox-grid">
+          <div class="sandbox-pane editor-pane">
+            <div class="pane-head">
+              <div class="pane-head-left">
+                <span style="color:#fff;font-weight:600;" id="sbFilename">index.hny</span>
+                <span class="diag-badge" id="sbDiag">✓ 0 Errors</span>
+              </div>
+              <span style="font-size:10.5px;color:#687a72;">LIVE EDITOR · SANDBOXED</span>
+            </div>
+
+            <div class="editor-wrap">
+              <pre class="editor-gutter" id="sbGutter" aria-hidden="true">1</pre>
+              <textarea id="sbCode" spellcheck="false" aria-label="HTML+ live source code editor"></textarea>
+            </div>
+
+            <div class="snippet-strip">
+              <div class="snippet-pills">
+                <span style="font-family:var(--mono);font-size:10.5px;color:#6b7a73;margin-right:4px;">INSERT:</span>
+                <button class="mini-btn" data-insert='<var bonus="25" />' type="button">+ &lt;var&gt;</button>
+                <button class="mini-btn" data-insert='#boost:click { $cash: calc($cash + 100); }' type="button">+ :click</button>
+                <button class="mini-btn" data-insert='@if ($cash >= 700) { #status { content: "High Roller Unlocked!"; } }' type="button">+ @if</button>
+                <button class="mini-btn" data-insert='<each item="m" in="$crew"><p>$m</p></each>' type="button">+ &lt;each&gt;</button>
+              </div>
+              <span style="font-family:var(--mono);font-size:10.5px;color:#6b7a73;" id="sbLineCount">0 lines</span>
+            </div>
+          </div>
+
+          <div class="sandbox-pane">
+            <div class="pane-head">
+              <div class="pane-actions">
+                <button class="mini-btn active" data-out="web" type="button">Live Preview</button>
+                <button class="mini-btn" data-out="email" type="button">Email HTML</button>
+                <button class="mini-btn" data-out="state" type="button">State &amp; Output</button>
+              </div>
+              <span style="font-size:10.5px;color:var(--green);" id="sbOutMeta">Sandboxed</span>
+            </div>
+
+            <div class="preview-stage">
+              <iframe id="sbFrame" sandbox="allow-scripts" title="Live HoneyScript (HTML+) preview"></iframe>
+              <pre id="sbInspector"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>HoneyScript (HTML+) · Don't break the internet or workflows. Extend it. · Underlisted X</span>
+      <span>
+        <a href="/honeyscript/">Home</a> ·
+        <a href="/honeyscript/ecosystem/">Ecosystem</a> ·
+        <a href="/honeyscript/docs/">Docs</a> ·
+        <a href="/honeyscript/game/">3D Showcase</a> ·
+        <a href="/honeyscript/downloads/">Downloads</a> ·
+        <a href="/">Underlisted X</a>
+      </span>
+    </footer>
+  </div>
+
+  <script src="/honeyscript/assets/htmlplus.js"></script>
+  <script>
+    (function () {
+      const PRESETS = {
+        counter: {
+          file: "index.hny",
+          out: "web",
+          code: `<!DOCTYPE html+>
+<var cash="500" player="Leon" />
+
+<div class="card">
+  <span class="tag">LIVE HTML+ APP</span>
+  <h2 id="title">Welcome, $player</h2>
+  <p class="bal">Balance: \\$$cash</p>
+  <p id="status" class="muted">Click below to run pure CSS logic.</p>
+  <input type="text" bind="$player" placeholder="Change name..." />
+  <div class="row">
+    <button id="earn">Add \\$50</button>
+    <button id="spend" class="ghost">Spend \\$25</button>
+  </div>
+</div>
+
+<style>
+  body { margin: 0; padding: 20px; background: #040907; color: #f5f6f7; font-family: Inter, system-ui, sans-serif; }
+  .card { max-width: 420px; margin: 0 auto; padding: 20px; border: 1px solid rgba(52,232,158,.24); background: #08100c; }
+  .tag { font-size: 10px; letter-spacing: .16em; color: #34e89e; font-family: monospace; }
+  h2 { margin: 8px 0 6px; font-weight: 400; font-size: 22px; }
+  .bal { font-size: 26px; font-weight: 700; color: #34e89e; margin: 6px 0 8px; font-family: monospace; }
+  .muted { color: #8c9a93; font-size: 13px; margin: 0 0 14px; }
+  input { width: 100%; box-sizing: border-box; padding: 9px 11px; margin-bottom: 12px; background: #030705; border: 1px solid rgba(255,255,255,.16); color: #fff; font-size: 14px; }
+  .row { display: flex; gap: 8px; }
+  button { flex: 1; padding: 10px 12px; border: 1px solid #34e89e; background: rgba(52,232,158,.14); color: #fff; cursor: pointer; font-weight: 600; }
+  button.ghost { border-color: rgba(255,255,255,.2); background: transparent; }
+</style>
+
+<rules>
+  #earn:click {
+    $cash: calc($cash + 50);
+    @if ($cash >= 700) {
+      #status { content: "VIP High Roller tier unlocked!"; }
+    } @else {
+      #status { content: "Added $50 using pure <rules> calc()."; }
+    }
+  }
+  #spend:click {
+    @if ($cash >= 25) {
+      $cash: calc($cash - 25);
+      #status { content: "Spent $25 cleanly."; }
+    } @else {
+      #status { content: "Not enough balance!"; }
+    }
+  }
+</rules>`
+        },
+        roster: {
+          file: "roster.htmp",
+          out: "web",
+          code: `<!DOCTYPE html+>
+<array crew="Veronica, Leon, Bryce" />
+<var guest="" />
+
+<div class="card">
+  <span class="tag">NATIVE &lt;EACH&gt; LOOP</span>
+  <h2>Crew Roster ({len($crew)})</h2>
+  <div class="row">
+    <input type="text" bind="$guest" placeholder="Type a member name..." />
+    <button id="add-btn">Add</button>
+  </div>
+  <each item="member" in="$crew">
+    <div class="item">★ $member</div>
+  </each>
+</div>
+
+<style>
+  body { margin: 0; padding: 20px; background: #040907; color: #f5f6f7; font-family: Inter, system-ui, sans-serif; }
+  .card { max-width: 420px; margin: 0 auto; padding: 20px; border: 1px solid rgba(52,232,158,.24); background: #08100c; }
+  .tag { font-size: 10px; letter-spacing: .16em; color: #34e89e; font-family: monospace; }
+  h2 { margin: 8px 0 14px; font-weight: 400; font-size: 21px; }
+  .row { display: flex; gap: 8px; margin-bottom: 14px; }
+  input { flex: 1; min-width: 0; padding: 9px 11px; background: #030705; border: 1px solid rgba(255,255,255,.16); color: #fff; font-size: 14px; }
+  button { padding: 9px 16px; border: 1px solid #34e89e; background: rgba(52,232,158,.16); color: #fff; cursor: pointer; font-weight: 600; }
+  .item { padding: 9px 12px; margin-bottom: 6px; border: 1px solid rgba(52,232,158,.18); background: rgba(52,232,158,.05); font-family: monospace; font-size: 13px; }
+</style>
+
+<rules>
+  #add-btn:click {
+    @if ($guest != "") {
+      $crew: add($guest);
+      $guest: "";
+    }
+  }
+</rules>`
+        },
+        theme: {
+          file: "reactive.hny",
+          out: "web",
+          code: `<!DOCTYPE html+>
+<var mode="Honey Black & Green" count="0" />
+
+<div id="panel" class="card">
+  <span class="tag">PURE CSS STATE + @AFTER TIMER</span>
+  <h2 id="headline">Mode: $mode</h2>
+  <p id="note" class="muted">Switches clicked: $count</p>
+  <div class="row">
+    <button id="green-btn">Honey Green</button>
+    <button id="crimson-btn">Underlisted Red</button>
+    <button id="pulse-btn">2s Timer</button>
+  </div>
+</div>
+
+<style>
+  body { margin: 0; padding: 20px; background: #040907; color: #f5f6f7; font-family: Inter, system-ui, sans-serif; }
+  .card { max-width: 440px; margin: 0 auto; padding: 20px; border: 1px solid #34e89e; background: #08100c; transition: all .25s ease; }
+  .tag { font-size: 10px; letter-spacing: .16em; color: #34e89e; font-family: monospace; }
+  h2 { margin: 8px 0 6px; font-weight: 400; font-size: 21px; }
+  .muted { color: #9aa5a0; font-size: 13px; margin: 0 0 16px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { flex: 1 1 110px; padding: 9px 10px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.05); color: #fff; cursor: pointer; font-size: 12px; }
+</style>
+
+<rules>
+  #green-btn:click {
+    $mode: "Honey Black & Green";
+    $count: calc($count + 1);
+    #panel { border-color: #34e89e; background: #06110c; }
+  }
+  #crimson-btn:click {
+    $mode: "Underlisted Red";
+    $count: calc($count + 1);
+    #panel { border-color: #ff3b35; background: #160a0c; }
+  }
+  #pulse-btn:click {
+    #note { content: "Timer running... waiting 2s via @after(2s)"; }
+    @after(2s) {
+      #note { content: "Timer complete! Zero setTimeout() written."; }
+    }
+  }
+</rules>`
+        },
+        email: {
+          file: "promo.htmp",
+          out: "email",
+          code: `<!DOCTYPE html+>
+<var member="Alex" tier="Founding Builder" code="EXTEND-2026" />
+
+<div class="box">
+  <p class="eyebrow">HTML+ ZERO-JS EMAIL COMPILER</p>
+  <h1 class="heading">Welcome, $member.</h1>
+  <p class="copy">
+    Your $tier pass is live. This exact .htmp file compiles to Gmail, Apple Mail,
+    and Outlook table HTML with zero script tags and 100% inline styles.
+  </p>
+  <p class="badge">INVITE CODE: $code</p>
+  <button class="cta">Open HTML+ Docs</button>
+</div>
+
+<style>
+  body { background: #020504; color: #f5f6f7; font-family: Arial, sans-serif; }
+  .box { background: #08100c; border: 1px solid #1c3328; padding: 24px; }
+  .eyebrow { color: #34e89e; font-size: 11px; letter-spacing: 2px; margin: 0 0 10px 0; }
+  .heading { color: #ffffff; font-size: 24px; margin: 0 0 12px 0; font-weight: 400; }
+  .copy { color: #a3b2aa; font-size: 14px; line-height: 1.65; margin: 0 0 18px 0; }
+  .badge { color: #34e89e; font-family: monospace; font-size: 13px; margin: 0 0 20px 0; }
+  .cta { display: inline-block; background: #34e89e; color: #020504; padding: 12px 20px; text-decoration: none; font-weight: 700; font-size: 13px; }
+</style>`
+        }
+      };
+
+      const sbCode = document.getElementById("sbCode");
+      const sbGutter = document.getElementById("sbGutter");
+      const sbFrame = document.getElementById("sbFrame");
+      const sbInspector = document.getElementById("sbInspector");
+      const sbFilename = document.getElementById("sbFilename");
+      const sbDiag = document.getElementById("sbDiag");
+      const sbLineCount = document.getElementById("sbLineCount");
+      const sbOutMeta = document.getElementById("sbOutMeta");
+
+      let currentPreset = "counter";
+      let outputMode = "web";
+
+      function parseTyped(raw) {
+        const t = String(raw || "").trim();
+        if (t === "true") return { val: true, type: "bool" };
+        if (t === "false") return { val: false, type: "bool" };
+        if (/^-?\d+$/.test(t)) return { val: parseInt(t, 10), type: "int" };
+        if (/^-?\d+\.\d+$/.test(t)) return { val: parseFloat(t), type: "float" };
+        return { val: raw, type: "string" };
+      }
+
+      function extractState(src) {
+        const state = {}, types = {}, consts = new Set();
+        for (const m of src.matchAll(/<(var|const)\b([^>]*?)\/?>/gi)) {
+          const isConst = m[1].toLowerCase() === "const";
+          for (const a of m[2].matchAll(/\b([a-zA-Z_][a-zA-Z0-9_-]*)=["']([^"']*)["']/g)) {
+            if (["type", "scope", "id", "class"].includes(a[1])) continue;
+            const p = parseTyped(a[2]);
+            state[a[1]] = p.val; types[a[1]] = p.type;
+            if (isConst) consts.add(a[1]);
+          }
+        }
+        for (const m of src.matchAll(/<array\b([^>]*?)\/?>/gi)) {
+          for (const a of m[1].matchAll(/\b([a-zA-Z_][a-zA-Z0-9_-]*)=["']([^"']*)["']/g)) {
+            state[a[1]] = a[2].split(",").map((x) => x.trim()).filter(Boolean);
+            types[a[1]] = "array";
+          }
+        }
+        for (const m of src.matchAll(/<object\b([^>]*?)\/?>/gi)) {
+          const idm = m[1].match(/\bid=["']([^"']+)["']/i);
+          if (!idm) continue;
+          const obj = {};
+          for (const a of m[1].matchAll(/\b([a-zA-Z_][a-zA-Z0-9_-]*)=["']([^"']*)["']/g)) {
+            if (a[1] === "id" || a[1] === "scope") continue;
+            obj[a[1]] = parseTyped(a[2]).val;
+          }
+          state[idm[1]] = obj; types[idm[1]] = "object";
+        }
+        return { state, types, consts };
+      }
+
+      function getPath(obj, k) {
+        if (k.includes(".")) { const [a, b] = k.split("."); return obj[a] && obj[a][b] !== undefined ? obj[a][b] : undefined; }
+        return obj[k];
+      }
+
+      function interpStatic(text, state) {
+        return String(text)
+          .replace(/\\\$/g, "\u0000")
+          .replace(/\{\$?([a-zA-Z_][a-zA-Z0-9_.-]*(?:\([^}]*\))?)\}/g, (_, expr) => {
+            if (expr.startsWith("len(")) { const k = expr.slice(4, -1).replace(/^\$/, "").trim(); return state[k] ? state[k].length : 0; }
+            const v = getPath(state, expr); return v !== undefined ? v : "";
+          })
+          .replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)/g, (_, k) => { const v = getPath(state, k); return v !== undefined ? v : "$" + k; })
+          .replace(/\u0000/g, "$");
+      }
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function escStyle(css) {
+        return String(css).replace(/<\//gi, "\\3c /").replace(/<script/gi, "\\3c script").replace(/<!--/g, "\\3c !--");
+      }
+      function escScriptJson(obj) {
+        return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+      }
+      function sanitizeHtml(html) {
+        return String(html)
+          .replace(/<\s*(?:script|iframe|object|embed|base)\b[\s\S]*?(?:<\/\s*(?:script|iframe|object|embed)\s*>|\/>)/gi, "")
+          .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+          .replace(/\b(href|src|action)\s*=\s*(["'])\s*(?:javascript|vbscript|data)\s*:[\s\S]*?\2/gi, '$1="#"');
+      }
+      function replaceOutsideStrings(code, fn) {
+        return code.replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\$([a-zA-Z_][a-zA-Z0-9_.-]*))/g, (full, str, _v, name) => str ? str : fn(name));
+      }
+      function expandAfterBlocks(src) {
+        const re = /@after\(\s*(\d+(?:\.\d+)?)(ms|s)\s*\)\s*\{/g;
+        let out = src, m;
+        while ((m = re.exec(out)) !== null) {
+          const ms = m[2] === "ms" ? Number(m[1]) : Math.round(Number(m[1]) * 1000);
+          let i = m.index + m[0].length, depth = 1;
+          while (i < out.length && depth > 0) { if (out[i] === "{") depth++; else if (out[i] === "}") depth--; i++; }
+          const inner = expandAfterBlocks(out.slice(m.index + m[0].length, i - 1));
+          const repl = `setTimeout(()=>{ ${inner} }, ${ms});`;
+          out = out.slice(0, m.index) + repl + out.slice(i);
+          re.lastIndex = m.index + repl.length;
+        }
+        return out;
+      }
+
+      function hnyLogicToJs(cssBody) {
+        let js = cssBody.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "").replace(/\bcalc\(([^)]+)\)/g, "($1)");
+        js = expandAfterBlocks(js).replace(/@else\s+if\s*\(/g, "} else if (").replace(/@if\s*\(/g, "if (").replace(/@else\s*\{/g, "else {");
+        js = js.replace(/([#.][a-zA-Z0-9_-]+)\s*\{([^{}]+)\}/g, (_, sel, inner) => {
+          const lines = [];
+          for (const decl of inner.split(";")) {
+            const idx = decl.indexOf(":"); if (idx === -1) continue;
+            const prop = decl.slice(0, idx).trim(), val = decl.slice(idx + 1).trim();
+            if (prop === "content" && /^["']/.test(val)) lines.push(`_el.removeAttribute('data-hny-text'); _el.textContent = _hnyInterp(${val});`);
+            else lines.push(`_el.style.setProperty(${JSON.stringify(prop)}, ${/^["']/.test(val) ? val : JSON.stringify(val)});`);
+          }
+          return `document.querySelectorAll(${JSON.stringify(sel)}).forEach(_el=>{ ${lines.join(" ")} });`;
+        });
+        js = js.replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)\s*:\s*add\(\s*([^)]+)\s*\)\s*;/g, (_, k, v) =>
+          `{ const _a = Array.isArray(_hnyGet(${JSON.stringify(k)})) ? [..._hnyGet(${JSON.stringify(k)})] : []; _a.push(${v}); _hnySet(${JSON.stringify(k)}, _a); }`
+        );
+        js = js.replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)\s*:\s*remove\(\s*([^)]+)\s*\)\s*;/g, (_, k, v) =>
+          `{ const _a = (Array.isArray(_hnyGet(${JSON.stringify(k)})) ? _hnyGet(${JSON.stringify(k)}) : []).filter(_x => _x !== (${v})); _hnySet(${JSON.stringify(k)}, _a); }`
+        );
+        js = js.replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)\s*:\s*([^;]+);/g, (_, k, v) => `_hnySet(${JSON.stringify(k)}, ${v});`);
+        return replaceOutsideStrings(js, (k) => `_hnyGet(${JSON.stringify(k)})`);
+      }
+
+      function compileSandboxWeb(src) {
+        const { state, consts } = extractState(src);
+        const styles = [], events = [];
+        let body = src.replace(/<(style|rules)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, tag, css) => {
+          let rest = css; const evRe = /([#.\w-]+):(click|enter|input|submit)\s*\{/g; let m;
+          while ((m = evRe.exec(rest)) !== null) {
+            const start = m.index; let i = m.index + m[0].length, depth = 1;
+            while (i < rest.length && depth > 0) { if (rest[i] === "{") depth++; else if (rest[i] === "}") depth--; i++; }
+            events.push({ sel: m[1], ev: m[2], body: rest.slice(m.index + m[0].length, i - 1) });
+            rest = rest.slice(0, start) + rest.slice(i); evRe.lastIndex = start;
+          }
+          if (tag.toLowerCase() === "style") styles.push(rest);
+          return "";
+        });
+        body = sanitizeHtml(body.replace(/<!DOCTYPE\s+(?:html\+|honey)>/gi, "").replace(/<\/?(?:html|head|body)\b[^>]*>/gi, "").replace(/<title>[\s\S]*?<\/title>/gi, "").replace(/<test\b[^>]*>[\s\S]*?<\/test>/gi, "").replace(/<(?:var|const|array|object|db|file|link|fetch|route)\b[^>]*\/?>/gi, ""));
+        body = body.replace(/<each\b[^>]*\bitem=["']([^"']+)["'][^>]*\bin=["']\$?([^"']+)["'][^>]*>([\s\S]*?)<\/each>/gi, (_, iv, lv, tpl) => {
+          const arr = Array.isArray(state[lv]) ? state[lv] : [];
+          return `<div data-hny-each="${escHtml(lv)}" data-hny-item="${escHtml(iv)}" data-hny-tpl="${encodeURIComponent(tpl)}">` + arr.map((v) => tpl.replace(new RegExp("\\$" + iv + "\\b", "g"), escHtml(v))).join("") + `</div>`;
+        });
+        body = body.replace(/\bbind=["']\$?([^"']+)["']/g, 'data-hny-bind="$1"').replace(/\bif=["']([^"']+)["']/g, (_, cond) => `data-hny-if="${escHtml(cond)}"`);
+        body = body.replace(/(<(?:p|h[1-6]|span|div|strong|button|li)\b[^>]*>)([^<]*?(?:\$[a-zA-Z_]|\{len\()[^<]*)(<\/(?:p|h[1-6]|span|div|strong|button|li)>)/gi,
+          (_, open, txt, close) => open.replace(/>$/, ` data-hny-text="${escHtml(txt)}">`) + escHtml(interpStatic(txt, state)) + close
+        );
+        const evCode = events.map((e) => {
+          const js = hnyLogicToJs(e.body).replace(/<\/script/gi, "<\\/script");
+          if (e.ev === "enter") return `document.querySelectorAll(${escScriptJson(e.sel)}).forEach(el=>el.addEventListener('keydown',ev=>{if(ev.key==='Enter'){${js}}}));`;
+          return `document.querySelectorAll(${escScriptJson(e.sel)}).forEach(el=>el.addEventListener('${e.ev}',()=>{${js}}));`;
+        }).join("\n");
+        return `<!DOCTYPE html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><style>${escStyle(styles.join("\n"))}</style></head><body>${body}<script>(function(){const _S=${escScriptJson(state)};const _C=new Set(${escScriptJson([...consts])});function _hnyEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}function _hnyGet(k){if(k.includes('.')){const [a,b]=k.split('.');return(_S[a]&&_S[a][b]!==undefined)?_S[a][b]:'';}return _S[k];}function _hnySet(k,v){if(_C.has(k.split('.')[0]))return;if(k.includes('.')){const [a,b]=k.split('.');if(!_S[a])_S[a]={};_S[a][b]=v;}else{_S[k]=v;}_hnyRefresh();}function _hnyAtom(s){s=s.trim();if(s==='true')return true;if(s==='false')return false;if(/^-?\\d+(?:\\.\\d+)?$/.test(s))return Number(s);if((s.startsWith('"')&&s.endsWith('"'))||(s.startsWith("'")&&s.endsWith("'")))return s.slice(1,-1);if(s.startsWith('$'))return _hnyGet(s.slice(1));return _hnyGet(s)!==undefined?_hnyGet(s):s;}function _hnyEvalIf(expr){const m=expr.trim().match(/^(.+?)(==|!=|>=|<=|>|<)(.+)$/);if(!m)return Boolean(_hnyAtom(expr));const a=_hnyAtom(m[1]),b=_hnyAtom(m[3]);switch(m[2]){case '==':return a==b;case '!=':return a!=b;case '>=':return Number(a)>=Number(b);case '<=':return Number(a)<=Number(b);case '>':return Number(a)>Number(b);case '<':return Number(a)<Number(b);}return false;}function _hnyInterp(s){return String(s).replace(/\\\\\\$/g,'\\u0000').replace(/\\{\\$?([a-zA-Z0-9_.-]+(?:\\([^}]*\\))?)\\}/g,(_,e)=>{if(e.startsWith('len(')){const v=e.slice(4,-1).replace(/^\\$/,'').trim();const x=_hnyGet(v);return x?x.length:0;}const val=_hnyGet(e);return val!==undefined?val:'';}).replace(/\\$([a-zA-Z_][a-zA-Z0-9_.-]*)/g,(_,k)=>{const val=_hnyGet(k);return val!==undefined?val:'$'+k;}).replace(/\\u0000/g,'$');}function _hnyRefresh(){document.querySelectorAll('[data-hny-text]').forEach(el=>{el.textContent=_hnyInterp(el.getAttribute('data-hny-text'));});document.querySelectorAll('[data-hny-bind]').forEach(el=>{const k=el.getAttribute('data-hny-bind');if(document.activeElement!==el)el.value=_hnyGet(k)??'';});document.querySelectorAll('[data-hny-if]').forEach(el=>{el.style.display=_hnyEvalIf(el.getAttribute('data-hny-if'))?'':'none';});document.querySelectorAll('[data-hny-each]').forEach(el=>{const arr=_hnyGet(el.getAttribute('data-hny-each'))||[];const iv=el.getAttribute('data-hny-item');const tpl=decodeURIComponent(el.getAttribute('data-hny-tpl'));el.innerHTML=arr.map(v=>tpl.replace(new RegExp('\\\\$'+iv+'\\\\b','g'),_hnyEsc(v))).join('');});}document.querySelectorAll('[data-hny-bind]').forEach(el=>el.addEventListener('input',()=>_hnySet(el.getAttribute('data-hny-bind'),el.value)));${evCode}\n_hnyRefresh();})();<\/script></body></html>`;
+      }
+
+      function compileSandboxEmail(src) {
+        const { state } = extractState(src);
+        const cssRules = {};
+        let body = src.replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gi, (_, css) => {
+          for (const m of css.matchAll(/([#.\w-]+)\s*\{([^{}]+)\}/g)) cssRules[m[1].trim()] = m[2].trim().replace(/\s+/g, " ");
+          return "";
+        });
+        body = sanitizeHtml(body.replace(/<!DOCTYPE\s+(?:html\+|honey)>/gi, "").replace(/<\/?(?:html|head|body)\b[^>]*>/gi, "").replace(/<title>[\s\S]*?<\/title>/gi, "").replace(/<(?:rules|test)\b[^>]*>[\s\S]*?<\/(?:rules|test)>/gi, "").replace(/<(?:var|const|array|object|function|fn|link|fetch|route|db)\b[\s\S]*?(?:\/>|<\/(?:function|fn)>)/gi, ""))
+          .replace(/<each\b[^>]*\bitem=["']([^"']+)["'][^>]*\bin=["']\$?([^"']+)["'][^>]*>([\s\S]*?)<\/each>/gi, (_, iv, lv, tpl) => {
+            const arr = Array.isArray(state[lv]) ? state[lv] : [];
+            return arr.map((v) => tpl.replace(new RegExp("\\$" + iv + "\\b", "g"), escHtml(v))).join("\n");
+          });
+        body = interpStatic(body, state).replace(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi, '<a href="#"$1>$2</a>');
+        body = body.replace(/<([a-zA-Z0-9-]+)([^>]*?)\bclass=["']([^"']+)["']([^>]*)>/g, (full, tag, pre, cls, post) => {
+          const inline = cls.split(/\s+/).map((c) => cssRules["." + c] || "").filter(Boolean).join(" ");
+          return inline ? `<${tag}${pre} style="${escHtml(inline)}"${post}>` : full;
+        });
+        return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8"/></head><body style="margin:0;padding:18px 12px;${escHtml(cssRules.body || "background:#020504;color:#fff;font-family:Arial,sans-serif;")}"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560" style="max-width:560px;width:100%;"><tr><td>${body}</td></tr></table></td></tr></table></body></html>`;
+      }
+
+      function diagnoseSandbox(src) {
+        const { consts } = extractState(src);
+        for (const c of consts) if (new RegExp(`\\$${c}\\s*:`).test(src)) return { level: "err", msg: `✕ $${c} is locked with <const>` };
+        if (/<script\b/i.test(src)) return { level: "warn", msg: "⚠ <script> stripped — use CSS rules" };
+        const opens = (src.match(/\{/g) || []).length, closes = (src.match(/\}/g) || []).length;
+        if (opens !== closes) return { level: "err", msg: `✕ Unbalanced braces ({ ${opens} vs } ${closes})` };
+        return { level: "ok", msg: "✓ 0 Errors" };
+      }
+
+      function updateSandbox() {
+        const src = sbCode.value;
+        const lines = src.split("\n").length;
+        let g = ""; for (let i = 1; i <= lines; i++) g += i + (i < lines ? "\n" : "");
+        sbGutter.textContent = g;
+        sbLineCount.textContent = lines + " lines";
+
+        const diag = diagnoseSandbox(src);
+        sbDiag.textContent = diag.msg;
+        sbDiag.className = "diag-badge" + (diag.level === "err" ? " err" : diag.level === "warn" ? " warn" : "");
+
+        if (outputMode === "web") {
+          const out = compileSandboxWeb(src);
+          sbFrame.style.display = "block"; sbInspector.style.display = "none"; sbFrame.srcdoc = out;
+          sbOutMeta.textContent = `${(out.length / 1024).toFixed(1)} KB · Live Web`;
+        } else if (outputMode === "email") {
+          const out = compileSandboxEmail(src);
+          sbFrame.style.display = "block"; sbInspector.style.display = "none"; sbFrame.srcdoc = out;
+          sbOutMeta.textContent = "Table Email · 0 <script>";
+        } else {
+          const { state, types, consts } = extractState(src);
+          const emailOut = compileSandboxEmail(src);
+          const stateLines = Object.keys(state).map((k) => `  ${consts.has(k) ? "[const]" : "[var]  "} $${k} (${types[k]}) = ${JSON.stringify(state[k])}`).join("\n") || "  (none)";
+          sbFrame.style.display = "none"; sbInspector.style.display = "block";
+          sbInspector.textContent = `PARSED STATE\n${stateLines}\n\nCOMPILED ZERO-JS EMAIL / TABLE HTML (${emailOut.length} bytes)\n${emailOut}`;
+          sbOutMeta.textContent = "Typed State Inspector";
+        }
+      }
+
+      function setOutputMode(mode) {
+        outputMode = mode;
+        document.querySelectorAll("[data-out]").forEach((b) => b.classList.toggle("active", b.dataset.out === mode));
+        updateSandbox();
+      }
+
+      function loadPreset(key) {
+        if (!PRESETS[key]) key = "counter";
+        currentPreset = key;
+        const p = PRESETS[key];
+        document.querySelectorAll("[data-preset]").forEach((b) => b.classList.toggle("active", b.dataset.preset === key));
+        sbFilename.textContent = p.file;
+        sbCode.value = p.code;
+        setOutputMode(p.out);
+      }
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => btn.addEventListener("click", () => loadPreset(btn.dataset.preset)));
+      document.querySelectorAll("[data-out]").forEach((btn) => btn.addEventListener("click", () => setOutputMode(btn.dataset.out)));
+      sbCode.addEventListener("input", updateSandbox);
+      sbCode.addEventListener("scroll", () => { sbGutter.scrollTop = sbCode.scrollTop; });
+
+      document.querySelectorAll("[data-insert]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const snippet = "\n" + btn.dataset.insert + "\n";
+          const s = sbCode.selectionStart || sbCode.value.length;
+          const e = sbCode.selectionEnd || sbCode.value.length;
+          sbCode.value = sbCode.value.slice(0, s) + snippet + sbCode.value.slice(e);
+          sbCode.focus();
+          updateSandbox();
+        });
+      });
+
+      document.getElementById("sbResetBtn").addEventListener("click", () => loadPreset(currentPreset));
+      const sbCopyBtn = document.getElementById("sbCopyBtn");
+      sbCopyBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(sbCode.value).then(() => {
+          sbCopyBtn.textContent = "Copied!";
+          setTimeout(() => { sbCopyBtn.textContent = "Copy Source"; }, 1300);
+        }).catch(() => {});
+      });
+
+      const params = new URLSearchParams(window.location.search || "");
+      loadPreset(params.get("preset") || "counter");
+    })();
+  </script>
+</body>
+</html>

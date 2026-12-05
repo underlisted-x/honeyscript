@@ -1,0 +1,34 @@
+<!DOCTYPE honey>
+<html>
+<head>
+  <title>HoneyScript Native Packet Engine</title>
+</head>
+<body>
+  <const magic="0x484E" max-packets="5" />
+  <var flags="0x07" type="u32" />
+  <var processed="0" type="u32" atomic="true" />
+  <var simd-vec="1.0, 2.0, 3.0, 4.0" simd="f32x4" />
+
+  <struct name="Packet" magic="u16" flags="u8" opcode="u8" len="u32" packed="true" />
+  <arena name="frame-pool" bytes="65536" />
+  <buffer name="rx" bytes="4096" arena="frame-pool" />
+
+  <fn name="is-vip-bit" args="$f">
+    return: calc(($f & 0x04) >> 2);
+  </fn>
+
+  <fn name="main">
+    $vip: call(is-vip-bit, $flags);
+    @for ($i in 1..=$max-packets) {
+      $processed: calc($processed + $i);
+    }
+    #out { display: "HoneyScript Native Binary OK | magic=$magic | vip_bit=$vip | sum=$processed"; }
+  </fn>
+
+  <style>
+    #frame-pool:drop {
+      #out { display: "Zero-GC RAII :drop cleanup executed cleanly."; }
+    }
+  </style>
+</body>
+</html>

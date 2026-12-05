@@ -1,0 +1,22 @@
+<!DOCTYPE html+>
+<var guest="Maya Lin" pass-code="VIP-2026-003" venue="Underlisted X Studio · Main Stage" doors="8:00 PM" />
+<array perks="Priority Front-Row Entry, Live HTML+ v2.2 Demo Bar, Signed Starter Kit" />
+
+<section id="ticket">
+  <p class="eyebrow">VIP EVENT PASS · $pass-code</p>
+  <h1>You're In, $guest</h1>
+  <p class="meta">$venue · Doors: $doors</p>
+  <each item="perk" in="$perks">
+    <p class="row">★ $perk</p>
+  </each>
+  <a id="cta" href="https://underlisted-x.com/honeyscript/showcases/">Add Pass to Wallet</a>
+</section>
+
+<style>
+  body { background: #020504; color: #f4f7f5; font-family: Arial, sans-serif; }
+  #ticket { background: #08100c; border: 1px solid #34e89e; padding: 28px; }
+  .eyebrow { color: #34e89e; font-family: monospace; font-size: 12px; letter-spacing: 2px; }
+  .meta { color: #b8c6be; font-size: 14px; }
+  .row { color: #e4ede8; font-size: 14px; padding: 3px 0; }
+  #cta { background: #34e89e; color: #020504; padding: 12px 18px; font-weight: bold; text-decoration: none; }
+</style>

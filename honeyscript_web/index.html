@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020504" />
+  <link rel="icon" type="image/png" href="/honeyscript/honey-icon.png" />
+  <title>HoneyScript (HTML+) v2.5.0 — Don't break the internet or workflows. Extend it.</title>
+  <meta name="description" content="Don't break the internet or workflows. Extend it. HTML+ (.htmp) & HoneyScript (.hny) v2.5.0: one ~3 MB Rust binary delivering zero-JS web apps, Gmail emails, Go-style concurrency & WebSockets, Bytecode VM, union/generic types, Redis & PostgreSQL drivers, WASM imports, JSON/CSV/Regex/JWT stdlib, AI/ML tensors, GPU compute, and Visual Honey Desktop IDE." />
+  <meta name="keywords" content="HoneyScript, HTML+, .hny, .htmp, zero JavaScript, Go concurrency channels, RFC 6455 WebSockets, Bytecode VM, Redis PostgreSQL Rust driver, WASM module import, JSON JWT Regex stdlib, Gmail HTML email compiler, Visual Honey IDE, embedded ACID database" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://underlisted-x.com/honeyscript/" />
+  <link rel="alternate" type="text/markdown" title="HoneyScript (HTML+) AI / LLM Index" href="https://underlisted-x.com/honeyscript/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="HoneyScript (HTML+) Full LLM Spec" href="https://underlisted-x.com/honeyscript/llms-full.txt" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HoneyScript (HTML+)" />
+  <meta property="og:title" content="HoneyScript (HTML+) v2.5.0 — Don't break the internet or workflows. Extend it." />
+  <meta property="og:description" content="Don't break the internet or workflows. Extend it. One ~3 MB Rust binary: zero-JS web apps, Gmail emails, Go-style concurrency & WebSockets, Bytecode VM, Redis & PostgreSQL drivers, WASM imports, JSON/JWT/Regex stdlib, AI/ML & GPU compute." />
+  <meta property="og:url" content="https://underlisted-x.com/honeyscript/" />
+  <meta property="og:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:secure_url" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HoneyScript (HTML+) v2.5.0 — Don't break the internet or workflows. Extend it. Zero-JS web apps, concurrency, WebSockets, Bytecode VM, Redis/Postgres, WASM imports & embedded ACID <db>." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HoneyScript (HTML+) v2.5.0 — Don't break the internet or workflows. Extend it." />
+  <meta name="twitter:description" content="One ~3 MB Rust binary: zero-JS web apps, Gmail emails, Go-style concurrency & WebSockets, Bytecode VM, union/generic types, Redis/Postgres, WASM imports, AI/ML & GPU compute." />
+  <meta name="twitter:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta name="twitter:image:alt" content="HoneyScript (HTML+) v2.5.0 social preview card" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://underlisted-x.com/honeyscript/#website",
+        "name": "HoneyScript (HTML+)",
+        "url": "https://underlisted-x.com/honeyscript/",
+        "description": "Official home, documentation, Visual Honey Desktop & Web IDE, showcases, and AI/LLM specifications for HTML+ (.htmp) and HoneyScript (.hny) v2.5.0."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://underlisted-x.com/honeyscript/#software",
+        "name": "HoneyScript (HTML+)",
+        "alternateName": ["HTML+", "HTML Plus", "HoneyScript v2.5", "Visual Honey IDE"],
+        "slogan": "Don't break the internet or workflows. Extend it.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, Windows, Linux, macOS, Android",
+        "softwareVersion": "2.5.0",
+        "url": "https://underlisted-x.com/honeyscript/",
+        "downloadUrl": "https://underlisted-x.com/honeyscript/downloads/",
+        "license": "https://underlisted-x.com/honeyscript/LICENSE.txt",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Organization", "name": "Underlisted X", "url": "https://underlisted-x.com/honeyscript/" }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/honeyscript/assets/htmlplus.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="world-grid" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="particle-layer" id="particles" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/honeyscript/">
+        <img class="brand-icon" src="/honeyscript/honey-icon.png" alt="Honey AI" width="34" height="34" />
+        <div class="brand-text">
+          <strong>HONEYSCRIPT <b>HTML+</b></strong>
+          <span>.HNY / .HTMP · UNDERLISTED <i>X</i></span>
+        </div>
+      </a>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <a class="active" href="/honeyscript/" aria-current="page">Home</a>
+        <a href="/honeyscript/showcases/">Showcases</a>
+        <a href="/honeyscript/book/">Book</a>
+        <a href="/honeyscript/sandbox/">Sandbox</a>
+        <a href="/honeyscript/ecosystem/">Ecosystem</a>
+        <a href="/honeyscript/docs/">Docs</a>
+        <a href="/honeyscript/school/">School</a>
+        <a href="/honeyscript/downloads/">Downloads</a>
+        <a href="/honeyscript/game/">3D Demo</a>
+        <a class="nav-cta" href="/honeyscript/studio/">Visual Honey IDE</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <div class="mobile-nav-inner">
+        <a class="active" href="/honeyscript/"><span>01</span>Home</a>
+        <a href="/honeyscript/showcases/"><span>02</span>7 Real Showcases</a>
+        <a href="/honeyscript/book/"><span>03</span>Zero to HTML+ Book</a>
+        <a href="/honeyscript/sandbox/"><span>04</span>Live Sandbox</a>
+        <a href="/honeyscript/ecosystem/"><span>04</span>Ecosystem &amp; Workflow</a>
+        <a href="/honeyscript/docs/"><span>05</span>Documentation</a>
+        <a href="/honeyscript/school/"><span>06</span>School Mode</a>
+        <a href="/honeyscript/downloads/"><span>07</span>Downloads &amp; 1-Line CLI</a>
+        <a href="/honeyscript/game/"><span>08</span>3D Engine Showcase</a>
+        <a href="/honeyscript/studio/"><span>09</span>Visual Honey IDE</a>
+        <a href="/"><span>10</span>Underlisted X</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- SPLIT HERO + INTERACTIVE PRACTICAL-WEDGE LIVE GATEWAY -->
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow">HTML+ (.HTMP) &amp; HONEYSCRIPT (.HNY) · v2.5.0 · 100% OPEN SOURCE (MIT) · UNDERLISTED X</div>
+          <h1>Don't break the internet or workflows.<em>Extend it.</em></h1>
+          <p>
+            <strong>HTML+ (<code>.htmp</code>)</strong> <em>is</em> standard HTML5 and CSS3 — extended with reactive <code>&lt;rules&gt;</code>, embedded <code>&lt;db&gt;</code>, Gmail <code>&lt;table&gt;</code> emails, and zero-JS servers.
+            <strong>HoneyScript (<code>.hny</code>)</strong> is its full-power general-purpose superset — adding <strong>Go-style multi-core concurrency &amp; WebSockets</strong>, a <strong>flat Bytecode VM</strong>, <strong>JSON/CSV/Regex/JWT/LINQ/HTTP</strong>, <strong>union &amp; generic types</strong>, <strong>native Redis &amp; PostgreSQL drivers</strong>, <strong>WASM imports</strong>, <strong>AI/ML tensors</strong>, and <strong>GPU shaders &amp; compute</strong> in one ~3 MB binary.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="/honeyscript/showcases/">Explore 9 Showcases</a>
+            <a class="btn" href="/honeyscript/book/">Read Free Book</a>
+            <a class="btn" href="/honeyscript/downloads/">Install CLI (1-Line)</a>
+            <a class="btn" href="/honeyscript/docs/">Read Docs</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>HTML+ (.htmp)</strong>
+              <span>HTML5 &amp; CSS3 extended: pure <code>&lt;style&gt;</code>, reactive <code>&lt;rules&gt;</code>, forms, emails &amp; ACID <code>&lt;db&gt;</code>.</span>
+            </div>
+            <div class="meta-item">
+              <strong>HoneyScript (.hny)</strong>
+              <span><code>@spawn</code>, <code>&lt;channel&gt;</code>, WebSockets, Bytecode VM, Redis/Postgres, <code>&lt;import-wasm&gt;</code>, AI/ML &amp; WGSL <code>&lt;compute&gt;</code>.</span>
+            </div>
+            <div class="meta-item">
+              <strong>One Fast Binary (v2.5)</strong>
+              <span><code>honey init/add/bench/lsp/serve/test/eval</code> + Visual Honey Desktop IDE with Step Debugger.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hub" aria-label="Interactive HTML+ Gateway">
+          <div class="hub-shell" id="hubShell">
+            <div class="hub-head">
+              <div>
+                <h2>HTML+ Live Gateway</h2>
+                <p>Click any module to test live HTML+ behavior — zero bundlers required.</p>
+              </div>
+              <div class="hub-status">
+                <span class="status-dot"></span>
+                <span id="hubStatusText">Runtime live</span>
+              </div>
+            </div>
+
+            <div class="experience">
+              <div class="experience-nav" role="tablist" aria-label="HTML+ capabilities">
+                <button class="experience-tab active" data-target="state" type="button" role="tab" aria-selected="true">
+                  <span class="tab-index">01</span>&lt;rules&gt;
+                </button>
+                <button class="experience-tab" data-target="includes" type="button" role="tab" aria-selected="false">
+                  <span class="tab-index">02</span>Includes
+                </button>
+                <button class="experience-tab" data-target="email" type="button" role="tab" aria-selected="false">
+                  <span class="tab-index">03</span>HTML Email
+                </button>
+                <button class="experience-tab" data-target="formsdb" type="button" role="tab" aria-selected="false">
+                  <span class="tab-index">04</span>Forms &amp; DB
+                </button>
+                <button class="experience-tab" data-target="cli" type="button" role="tab" aria-selected="false">
+                  <span class="tab-index">05</span>Test &amp; CLI
+                </button>
+                <button class="experience-tab" data-target="scene3d" type="button" role="tab" aria-selected="false">
+                  <span class="tab-index">06</span>3D Stress Test
+                </button>
+              </div>
+
+              <div class="experience-stage">
+                <!-- 01: CLEAN <style> + <rules> SEPARATION -->
+                <article class="experience-panel active" data-panel="state" style="--tone:rgba(52,232,158,.22)">
+                  <div class="experience-bg"></div>
+                  <div class="experience-symbol">+</div>
+                  <div class="panel-top">
+                    <div class="kicker">01 / Pure &lt;style&gt; + Reactive &lt;rules&gt;</div>
+                    <h3>CSS stays visual. &lt;rules&gt; handles behavior.</h3>
+                    <p>Declare typed state with <code>&lt;var&gt;</code>, style visually in <code>&lt;style&gt;</code>, and wire events in <code>&lt;rules&gt;</code> using familiar selector syntax.</p>
+
+                    <div class="hub-widget">
+                      <div class="hub-widget-bar">
+                        <span>index.htmp</span>
+                        <b>LIVE DEMO · CLICK BELOW</b>
+                      </div>
+<pre class="hub-code"><span class="tk">&lt;var</span> cash=<span class="ts">"500"</span> player=<span class="ts">"Leon"</span> <span class="tk">/&gt;</span>
+<span class="tk">&lt;rules&gt;</span>
+  <span class="rule-flash" id="ruleEarn">#earn:click  { <span class="tv">$cash</span>: calc(<span class="tv">$cash</span> + 50); }</span>
+  <span class="rule-flash" id="ruleSpend">#spend:click { <span class="tv">$cash</span>: calc(<span class="tv">$cash</span> - 25); }</span>
+<span class="tk">&lt;/rules&gt;</span></pre>
+                      <div class="hub-live">
+                        <div class="hub-row">
+                          <div class="hub-stat">Welcome, <em id="demoPlayer">Leon</em> · Cash: <em id="demoCash">$500</em></div>
+                          <input class="hub-input" id="demoPlayerInput" type="text" value="Leon" maxlength="18" aria-label="Player name" placeholder="bind=$player" />
+                        </div>
+                        <div class="hub-row">
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button class="mini-btn active" id="demoEarn" type="button">#earn (+$50)</button>
+                            <button class="mini-btn" id="demoSpend" type="button">#spend (-$25)</button>
+                            <button class="mini-btn" id="demoReset" type="button">Reset</button>
+                          </div>
+                          <span id="demoTier" style="font-family:var(--mono);font-size:11px;color:var(--ok);">TIER: VIP</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <a class="experience-link" href="/honeyscript/sandbox/">Edit full code in Live Sandbox</a>
+                </article>
+
+                <!-- 02: HASH-PINNED INCLUDES & <each> LOOPS -->
+                <article class="experience-panel" data-panel="includes" style="--tone:rgba(76,144,226,.22)">
+                  <div class="experience-bg"></div>
+                  <div class="experience-symbol">&lt;/&gt;</div>
+                  <div class="panel-top">
+                    <div class="kicker">02 / Hash-Pinned Includes &amp; &lt;each&gt;</div>
+                    <h3>Zero-bundler partials with SHA-256 integrity.</h3>
+                    <p>Compose headers and components natively with <code>&lt;link rel="include" integrity="sha256-..."&gt;</code> and loop live lists with <code>&lt;each&gt;</code>.</p>
+
+                    <div class="hub-widget">
+                      <div class="hub-widget-bar">
+                        <span>partials.htmp</span>
+                        <b id="crewCountLabel">3 MEMBERS</b>
+                      </div>
+<pre class="hub-code"><span class="tk">&lt;link</span> rel=<span class="ts">"include"</span> href=<span class="ts">"./header.htmp"</span> integrity=<span class="ts">"sha256-..."</span> <span class="tk">/&gt;</span>
+<span class="tk">&lt;array</span> crew=<span class="ts">"<span id="crewCodeList">Veronica, Leon, Bryce</span>"</span> <span class="tk">/&gt;</span>
+<span class="tk">&lt;each</span> item=<span class="ts">"m"</span> in=<span class="ts">"$crew"</span><span class="tk">&gt;</span>&lt;vip-card name=<span class="ts">"$m"</span> /&gt;<span class="tk">&lt;/each&gt;</span></pre>
+                      <div class="hub-live">
+                        <div class="hub-chip-list" id="crewChips"></div>
+                        <div class="hub-row">
+                          <input class="hub-input" id="crewInput" type="text" placeholder="Add crew member..." maxlength="20" aria-label="New crew member name" />
+                          <button class="mini-btn active" id="crewAddBtn" type="button">$crew: add()</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <a class="experience-link" href="/honeyscript/docs/#html-reference">Read HTML+ tag reference</a>
+                </article>
+
+                <!-- 03: GMAIL & OUTLOOK EMAIL COMPILER -->
+                <article class="experience-panel" data-panel="email" style="--tone:rgba(52,232,158,.20)">
+                  <div class="experience-bg"></div>
+                  <div class="experience-symbol">@</div>
+                  <div class="panel-top">
+                    <div class="kicker">03 / Gmail, Apple Mail &amp; Outlook Ready</div>
+                    <h3>Stop hand-coding nested email tables.</h3>
+                    <p>Compile any clean <code>.htmp</code> layout directly into inline-CSS <code>&lt;table&gt;</code> HTML with zero <code>&lt;script&gt;</code> tags.</p>
+
+                    <div class="hub-widget">
+                      <div class="hub-widget-bar">
+                        <span>promo.htmp</span>
+                        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                          <button class="mini-btn active" id="emViewPreview" type="button">Inbox Preview</button>
+                          <button class="mini-btn" id="emViewTable" type="button">Table HTML</button>
+                        </div>
+                      </div>
+                      <div class="hub-live" id="emPreviewBox">
+                        <div class="email-mock">
+                          <div class="email-mock-head">
+                            <span>GMAIL / APPLE MAIL / OUTLOOK</span>
+                            <span>0 &lt;script&gt; · INLINE CSS</span>
+                          </div>
+                          <div style="font-size:15px;font-weight:600;color:#fff;margin-bottom:4px;">VIP Access Confirmed</div>
+                          <div style="color:#9aa5a0;font-size:12px;margin-bottom:10px;">Compiled straight from <code style="color:var(--green);">promo.htmp</code> with zero table boilerplate.</div>
+                          <span style="display:inline-block;padding:6px 12px;background:var(--green);color:#020504;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;">Claim Invite</span>
+                        </div>
+                      </div>
+<pre class="hub-code" id="emTableBox" style="display:none;border-bottom:0;">&lt;table role="presentation" width="600" cellpadding="0" cellspacing="0"&gt;
+  &lt;tr&gt;&lt;td style="background:#080f0c;padding:24px;color:#fff;"&gt;
+    &lt;h2 style="margin:0;color:#fff;"&gt;VIP Access Confirmed&lt;/h2&gt;
+    &lt;a href="#" style="background:#34e89e;color:#020504;padding:10px 18px;"&gt;Claim Invite&lt;/a&gt;
+  &lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+                    </div>
+                  </div>
+                  <a class="experience-link" href="/honeyscript/sandbox/?preset=email">Try Email Compiler in Sandbox</a>
+                </article>
+
+                <!-- 04: FIRST-CLASS FORMS + EMBEDDED ACID <db> -->
+                <article class="experience-panel" data-panel="formsdb" style="--tone:rgba(34,197,94,.22)">
+                  <div class="experience-bg"></div>
+                  <div class="experience-symbol">DB</div>
+                  <div class="panel-top">
+                    <div class="kicker">04 / Native Forms &amp; Embedded ACID &lt;db&gt;</div>
+                    <h3>Validate forms. Persist SQL safely.</h3>
+                    <p>Use <code>valid-form()</code> + <code>:submit</code> with built-in atomic <code>&lt;db&gt;</code> storage and parameterized <code>?</code> SQL — zero ORM or Node API needed.</p>
+
+                    <div class="hub-widget">
+                      <div class="hub-widget-bar">
+                        <span>signup.htmp</span>
+                        <b id="dbCountBadge">2 ROWS IN &lt;db&gt;</b>
+                      </div>
+<pre class="hub-code"><span class="tk">&lt;db</span> id=<span class="ts">"store"</span> src=<span class="ts">"./users.hdb"</span> <span class="tk">/&gt;</span>
+<span class="tk">&lt;rules&gt;</span>
+  #signup:submit {
+    @if (valid-form(<span class="ts">"#signup"</span>)) { $id: db-insert(<span class="tv">$store</span>, <span class="ts">"users"</span>, <span class="tv">$name</span>, <span class="tv">$email</span>); }
+  }
+<span class="tk">&lt;/rules&gt;</span></pre>
+                      <div class="hub-live">
+                        <div class="hub-row">
+                          <input class="hub-input" id="dbNameIn" type="text" placeholder="Name (min 2 chars)" maxlength="24" aria-label="User name" />
+                          <input class="hub-input" id="dbEmailIn" type="email" placeholder="you@domain.com" maxlength="48" aria-label="User email" />
+                          <button class="mini-btn active" id="dbSubmitBtn" type="button">:submit</button>
+                        </div>
+                        <div class="quiz-msg" id="dbMsg">Try submitting an invalid email or a valid user.</div>
+                        <div class="hub-chip-list" id="dbRowsList"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <a class="experience-link" href="/honeyscript/docs/#builtins">Inspect &lt;db&gt; &amp; Validation Docs</a>
+                </article>
+
+                <!-- 05: HOT RELOAD, FORMATTER, TEST RUNNER & CLI -->
+                <article class="experience-panel" data-panel="cli" style="--tone:rgba(255,59,53,.16)">
+                  <div class="experience-bg"></div>
+                  <div class="experience-symbol">$_</div>
+                  <div class="panel-top">
+                    <div class="kicker">05 / One Binary · Complete Dev Tooling</div>
+                    <h3>Hot reload, fmt, test, hash, and ship.</h3>
+                    <p>No <code>node_modules</code>. Install one verified binary on Windows or Linux and get every production workflow built in.</p>
+
+                    <div class="hub-widget">
+                      <div class="hub-widget-bar">
+                        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                          <button class="mini-btn active" data-cli="watch" type="button">serve --watch</button>
+                          <button class="mini-btn" data-cli="test" type="button">test</button>
+                          <button class="mini-btn" data-cli="fmt" type="button">fmt</button>
+                          <button class="mini-btn" data-cli="hash" type="button">hash</button>
+                          <button class="mini-btn" data-cli="exe" type="button">--exe</button>
+                        </div>
+                        <button class="mini-btn" id="copyCliBtn" type="button">Copy</button>
+                      </div>
+                      <pre class="term-out" id="cliTermOut">$ honey serve app.htmp --port 8080 --watch
+HoneyScript (HTML+ v2.2) Live Server running at http://127.0.0.1:8080
+Mode: Dev Watch Hot-Reload active (3 watched file(s)) · Sandboxed
+[watch] Reloaded app.htmp (v2, 3 file(s) watched)</pre>
+                    </div>
+                  </div>
+                  <a class="experience-link" href="/honeyscript/downloads/">Get 1-Line Windows &amp; Linux Installers</a>
+                </article>
+
+                <!-- 06: ENGINE STRESS TEST (3D SHOWCASE) -->
+                <article class="experience-panel" data-panel="scene3d" style="--tone:rgba(147,112,219,.20)">
+                  <div class="experience-bg"></div>
+                  <div class="experience-symbol">3D</div>
+                  <div class="panel-top">
+                    <div class="kicker">06 / Engine Stress Test · Optional Showcase</div>
+                    <h3>How far can HTML+ push?</h3>
+                    <p>HTML+ starts with websites, emails, and zero-JS servers — and to prove the runtime has zero ceiling, we built <strong>Jetston Boulevard</strong> (2048px shadows, 2K matte PBR, True AgX cinema grading, floating touch stick) in pure <code>.hny</code>.</p>
+
+                    <div class="hub-widget">
+                      <div class="hub-widget-bar">
+                        <span>jetston-rush.hny · SHOWCASE</span>
+                        <b>WEBGL2 · AGX CINEMA</b>
+                      </div>
+<pre class="hub-code" style="border-bottom:0;"><span class="tk">&lt;scene</span> sky=<span class="ts">"sunset"</span> tonemap=<span class="ts">"agx"</span> shadows=<span class="ts">"2048"</span><span class="tk">&gt;</span>
+  <span class="tk">&lt;road</span> texture=<span class="ts">"real_asphalt"</span> lanes=<span class="ts">"4"</span> <span class="tk">/&gt;</span>
+  <span class="tk">&lt;model</span> id=<span class="ts">"car"</span> src=<span class="ts">"./assets/player_car.glb"</span> x=<span class="ts">"$car-x"</span> <span class="tk">/&gt;</span>
+<span class="tk">&lt;/scene&gt;</span>
+<span class="tk">&lt;thumbstick</span> mode=<span class="ts">"floating"</span> bind-x=<span class="ts">"$steer-x"</span> <span class="tk">/&gt;</span></pre>
+                    </div>
+                  </div>
+                  <a class="experience-link" href="/honeyscript/game/">Play Jetston Boulevard + inspect source</a>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLEAN PORTAL DIRECTORY TO EACH DEDICATED SECTION PAGE -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Explore HTML+</div>
+            <h2>Every workflow, <em>dedicated.</em></h2>
+          </div>
+          <p>
+            Start with the live browser sandbox or 1-line CLI installer, read the AI-ready static spec,
+            or explore the interactive school and WebGL2 engine showcase.
+          </p>
+        </div>
+
+        <div class="portal-grid">
+          <a class="portal-card" href="/honeyscript/sandbox/">
+            <div>
+              <span class="card-index">01 / LIVE SANDBOX</span>
+              <h3>Browser Compiler</h3>
+              <p>Edit live .htmp / .hny files with pure &lt;style&gt; + reactive &lt;rules&gt;, compile Gmail table emails, and inspect typed state.</p>
+            </div>
+            <div class="portal-foot"><span>Open Sandbox</span><span>↗</span></div>
+          </a>
+
+          <a class="portal-card" href="/honeyscript/downloads/#visual-honey-desktop">
+            <div>
+              <span class="card-index">02 / DESKTOP IDE &amp; CLI v2.3</span>
+              <h3>Visual Honey Desktop &amp; CLI</h3>
+              <p>Download Visual Honey Desktop IDE for Windows, Linux &amp; macOS, Workload Installers, VS Code v2.3.0 (.vsix), or HoneyCode Android APK.</p>
+            </div>
+            <div class="portal-foot"><span>Get Desktop IDE &amp; CLI</span><span>↗</span></div>
+          </a>
+
+          <a class="portal-card" href="/honeyscript/docs/">
+            <div>
+              <span class="card-index">03 / DOCUMENTATION</span>
+              <h3>Official Spec &amp; AI Docs</h3>
+              <p>Complete zero-JS static reference plus llms.txt and llms-full.txt built for developers, search engines, and coding agents.</p>
+            </div>
+            <div class="portal-foot"><span>Read Docs</span><span>↗</span></div>
+          </a>
+
+          <a class="portal-card" href="/honeyscript/ecosystem/">
+            <div>
+              <span class="card-index">04 / ECOSYSTEM</span>
+              <h3>Workflow &amp; Architecture</h3>
+              <p>Compare HTML+ side-by-side with traditional JS stacks and explore every tool in the platform.</p>
+            </div>
+            <div class="portal-foot"><span>View Ecosystem</span><span>↗</span></div>
+          </a>
+
+          <a class="portal-card" href="/honeyscript/school/">
+            <div>
+              <span class="card-index">05 / SCHOOL MODE</span>
+              <h3>10 Interactive Lessons</h3>
+              <p>Auto-graded hands-on browser academy taking complete beginners from first &lt;var&gt; to real apps and emails.</p>
+            </div>
+            <div class="portal-foot"><span>Start Learning</span><span>↗</span></div>
+          </a>
+
+          <a class="portal-card" href="/honeyscript/game/">
+            <div>
+              <span class="card-index">06 / ENGINE SHOWCASE</span>
+              <h3>Jetston Boulevard 3D</h3>
+              <p>See how far the engine stretches: a WebGL2 driving game with AgX cinema grading and floating touch controls in pure .hny.</p>
+            </div>
+            <div class="portal-foot"><span>Launch 3D Demo</span><span>↗</span></div>
+          </a>
+        </div>
+      </section>
+
+      <!-- TWO LANGUAGES, ONE ECOSYSTEM (HTML+ vs HONEYSCRIPT) -->
+      <section class="section" aria-label="HTML+ and HoneyScript Architecture" style="padding-top:12px;">
+        <div class="section-head">
+          <div class="eyebrow">TWO LANGUAGES · ONE SHARED ECOSYSTEM</div>
+          <h2>HTML+ for the Web. <em>HoneyScript for the Heavy Lifting.</em></h2>
+          <p class="section-lead">
+            Just as TypeScript feels like a first-class language inside the JavaScript ecosystem, <strong>HoneyScript (<code>.hny</code>)</strong> is the dedicated superset language inside the <strong>HTML+ (<code>.htmp</code>)</strong> ecosystem.
+          </p>
+        </div>
+        <div class="portal-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+          <a class="portal-card" href="/honeyscript/book/">
+            <div>
+              <span class="card-index">CORE LANGUAGE · .HTMP · &lt;!DOCTYPE html+&gt;</span>
+              <h3>HTML+ — Web, Emails &amp; Everyday Apps</h3>
+              <p>Literally standard <strong>HTML5 &amp; CSS3</strong> extended with <code>&lt;var&gt;</code>, <code>&lt;rules&gt;</code>, <code>&lt;form&gt;:submit</code>, embedded ACID <code>&lt;db&gt;</code>, hash-pinned <code>&lt;link rel="include"&gt;</code>, and <code>&lt;test&gt;</code>. Ideal for beginners, web apps, static sites, and Gmail/Outlook emails.</p>
+            </div>
+            <div class="portal-foot"><span>Read Zero to Web Dev Book</span><span>↗</span></div>
+          </a>
+          <a class="portal-card" href="/honeyscript/docs/#honeyscript-superset">
+            <div>
+              <span class="card-index">SUPERSET LANGUAGE · .HNY · &lt;!DOCTYPE honey&gt;</span>
+              <h3>HoneyScript — AI/ML, Graphics &amp; Deep Systems</h3>
+              <p>Pre-loaded out of the box with <code>&lt;tensor&gt;</code> linear algebra, zero-dep Vector RAG (<code>db-vec-search</code>), <code>&lt;model&gt;</code> / <code>&lt;agent&gt;</code> / <code>&lt;tool&gt;</code>, <code>&lt;eval&gt;</code> suites, WGSL/GLSL <code>&lt;shader&gt;</code> validation, <code>vec3-*</code> &amp; 3D physics, plus native compilation (<code>--native</code> / <code>--wasm</code>).</p>
+            </div>
+            <div class="portal-foot"><span>Explore HoneyScript v2.3 Spec</span><span>↗</span></div>
+          </a>
+        </div>
+      </section>
+
+      <!-- VISUAL HONEY DESKTOP IDE WORKFLOW SCREENSHOTS -->
+      <section class="section" aria-label="Visual Honey Desktop IDE Workflow Screenshots" style="padding-top:12px;">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">VISUAL HONEY DESKTOP IDE · WINDOWS · LINUX · MACOS</div>
+            <h2>Visual Studio workflows, <em>zero Electron bloat.</em></h2>
+          </div>
+          <p>
+            A ~2 MB native Rust-powered Visual Studio clone with Toolbox, Solution Explorer, Properties, live Rust compiler previews,
+            <code>honey fmt</code>, and real <code>&lt;test&gt;</code> / <code>&lt;eval&gt;</code> execution across all 6 templates.
+          </p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:18px;">
+          <a href="/honeyscript/downloads/#workflow-screenshots" style="display:block;text-decoration:none;background:#07100c;border:1px solid rgba(52,232,158,.28);overflow:hidden;">
+            <img src="/honeyscript/assets/screenshots/vh-07-guided-intellisense.png?v=233" alt="Visual Honey Desktop Teacher-Grade Guided IntelliSense and Color Syntax" width="1440" height="900" loading="lazy" style="display:block;width:100%;height:auto;border-bottom:1px solid rgba(52,232,158,.2);" />
+            <div style="padding:12px 14px;">
+              <div style="font-family:var(--mono);font-size:11px;color:#34e89e;margin-bottom:4px;">01 · TEACHER INTELLISENSE</div>
+              <div style="font-size:14.5px;font-weight:600;color:#fff;margin-bottom:4px;">Learn to Code as You Type</div>
+              <div style="font-size:12.5px;color:#9eb3a8;">Plain-English Coach Bar, Mentor autocomplete cards, live examples &amp; 1-click Auto-Fix.</div>
+            </div>
+          </a>
+
+          <a href="/honeyscript/downloads/#workflow-screenshots" style="display:block;text-decoration:none;background:#07100c;border:1px solid rgba(52,232,158,.28);overflow:hidden;">
+            <img src="/honeyscript/assets/screenshots/vh-03-ai-ml-eval.png?v=233" alt="Visual Honey Desktop Color-Coded HoneyScript AI/ML and Eval Runner" width="1440" height="900" loading="lazy" style="display:block;width:100%;height:auto;border-bottom:1px solid rgba(52,232,158,.2);" />
+            <div style="padding:12px 14px;">
+              <div style="font-family:var(--mono);font-size:11px;color:#34e89e;margin-bottom:4px;">02 · COLOR SYNTAX · DARK MODE</div>
+              <div style="font-size:14.5px;font-weight:600;color:#fff;margin-bottom:4px;">Obsidian Shell + Live Designer</div>
+              <div style="font-size:12.5px;color:#9eb3a8;">Color-coded tags, reactive <code>$vars</code>, WGSL shaders, tensors &amp; 0 ms Rust evals.</div>
+            </div>
+          </a>
+
+          <a href="/honeyscript/downloads/#workflow-screenshots" style="display:block;text-decoration:none;background:#07100c;border:1px solid rgba(52,232,158,.28);overflow:hidden;">
+            <img src="/honeyscript/assets/screenshots/vh-06-light-mode.png?v=233" alt="Visual Honey Desktop Light Mode with Color-Coded Syntax" width="1440" height="900" loading="lazy" style="display:block;width:100%;height:auto;border-bottom:1px solid rgba(52,232,158,.2);" />
+            <div style="padding:12px 14px;">
+              <div style="font-family:var(--mono);font-size:11px;color:#34e89e;margin-bottom:4px;">03 · DAYLIGHT LIGHT MODE</div>
+              <div style="font-size:14.5px;font-weight:600;color:#fff;margin-bottom:4px;">1-Click Dark &amp; Light Themes</div>
+              <div style="font-size:12.5px;color:#9eb3a8;">Harmonious syntax highlighting tuned for both Obsidian Dark and Daylight Light clarity.</div>
+            </div>
+          </a>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn primary" href="/honeyscript/downloads/#visual-honey-desktop">Download Visual Honey Desktop (Win · Linux · Mac)</a>
+          <a class="btn" href="/honeyscript/downloads/#workflow-screenshots">Inspect All 7 Workflow Screenshots →</a>
+          <a class="btn" href="/honeyscript/studio/">Try Web Edition in Browser</a>
+        </div>
+      </section>
+
+      <!-- LIGHT-BEAM CLOSING CTA -->
+      <section class="cta">
+        <div class="cta-inner">
+          <div class="eyebrow" style="justify-content:center;">HTML+ &amp; HoneyScript v2.3.0 · Underlisted X</div>
+          <h2>Don't break the internet or workflows. <em>Extend it.</em></h2>
+          <p>
+            Keep native HTML5, keep pure CSS3 in <code>&lt;style&gt;</code>, keep SEO and email clients working —
+            while unlocking typed state, <code>&lt;rules&gt;</code> reactivity, embedded <code>&lt;db&gt;</code>, and built-in testing in one fast binary.
+          </p>
+          <div class="cta-actions">
+            <a class="btn primary" href="/honeyscript/downloads/">Install CLI (1-Line)</a>
+            <a class="btn" href="/honeyscript/sandbox/">Try Live Sandbox</a>
+            <a class="btn" href="/honeyscript/docs/">Read Documentation</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>HTML+ &amp; HoneyScript v2.3.0 · Don't break the internet or workflows. Extend it. · Underlisted X</span>
+      <span>
+        <a href="/honeyscript/sandbox/">Sandbox</a> ·
+        <a href="/honeyscript/ecosystem/">Ecosystem</a> ·
+        <a href="/honeyscript/docs/">Docs</a> ·
+        <a href="/honeyscript/downloads/">Downloads</a> ·
+        <a href="/honeyscript/game/">3D Demo</a> ·
+        <a href="/honeyscript/llms.txt">llms.txt</a> ·
+        <a href="/">Underlisted X</a>
+      </span>
+    </footer>
+  </div>
+
+  <script src="/honeyscript/assets/htmlplus.js"></script>
+  <script>
+    (function () {
+      const tabs = [...document.querySelectorAll(".experience-tab")];
+      const panels = [...document.querySelectorAll(".experience-panel")];
+      const hubShell = document.getElementById("hubShell");
+      const hubStatusText = document.getElementById("hubStatusText");
+      let cycleIndex = 0;
+      let cyclePaused = false;
+
+      function activateHubTab(tab, userInitiated) {
+        const target = tab.dataset.target;
+        tabs.forEach((item, idx) => {
+          const on = item === tab;
+          item.classList.toggle("active", on);
+          item.setAttribute("aria-selected", String(on));
+          if (on) cycleIndex = idx;
+        });
+        panels.forEach((panel) => {
+          panel.classList.toggle("active", panel.dataset.panel === target);
+        });
+        if (userInitiated) {
+          cyclePaused = true;
+          hubStatusText.textContent = "Interactive mode";
+        }
+      }
+
+      tabs.forEach((tab) => tab.addEventListener("click", () => activateHubTab(tab, true)));
+
+      setInterval(() => {
+        if (cyclePaused || document.hidden || window.innerWidth < 768) return;
+        cycleIndex = (cycleIndex + 1) % tabs.length;
+        activateHubTab(tabs[cycleIndex], false);
+      }, 7500);
+
+      hubShell.addEventListener("mouseenter", () => { cyclePaused = true; });
+      hubShell.addEventListener("focusin", () => { cyclePaused = true; });
+
+      // 01: Live <rules>
+      let demoCash = 500;
+      const demoCashEl = document.getElementById("demoCash");
+      const demoPlayerEl = document.getElementById("demoPlayer");
+      const demoPlayerInput = document.getElementById("demoPlayerInput");
+      const demoTierEl = document.getElementById("demoTier");
+      const ruleEarnEl = document.getElementById("ruleEarn");
+      const ruleSpendEl = document.getElementById("ruleSpend");
+
+      function flashRule(el) {
+        if (!el) return;
+        el.classList.remove("hit");
+        void el.offsetWidth;
+        el.classList.add("hit");
+        setTimeout(() => el.classList.remove("hit"), 420);
+      }
+
+      function renderDemoCash() {
+        demoCashEl.textContent = "$" + demoCash;
+        if (demoCash >= 700) {
+          demoTierEl.textContent = "TIER: HIGH ROLLER";
+          demoTierEl.style.color = "#34e89e";
+        } else if (demoCash >= 400) {
+          demoTierEl.textContent = "TIER: VIP";
+          demoTierEl.style.color = "#68f7b8";
+        } else {
+          demoTierEl.textContent = "TIER: GUEST";
+          demoTierEl.style.color = "#9aa5a0";
+        }
+      }
+
+      document.getElementById("demoEarn").addEventListener("click", () => { demoCash += 50; renderDemoCash(); flashRule(ruleEarnEl); });
+      document.getElementById("demoSpend").addEventListener("click", () => { demoCash = Math.max(0, demoCash - 25); renderDemoCash(); flashRule(ruleSpendEl); });
+      document.getElementById("demoReset").addEventListener("click", () => {
+        demoCash = 500; demoPlayerInput.value = "Leon"; demoPlayerEl.textContent = "Leon"; renderDemoCash();
+      });
+      demoPlayerInput.addEventListener("input", () => { demoPlayerEl.textContent = demoPlayerInput.value.trim() || "Guest"; });
+
+      // 02: Crew <each>
+      let crewList = ["Veronica", "Leon", "Bryce"];
+      const crewChips = document.getElementById("crewChips");
+      const crewCodeList = document.getElementById("crewCodeList");
+      const crewCountLabel = document.getElementById("crewCountLabel");
+      const crewInput = document.getElementById("crewInput");
+
+      function renderCrew() {
+        crewChips.innerHTML = "";
+        crewList.forEach((name, idx) => {
+          const chip = document.createElement("span");
+          chip.className = "hub-chip";
+          const label = document.createElement("span");
+          label.textContent = name;
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.textContent = "×";
+          rm.setAttribute("aria-label", "Remove " + name);
+          rm.addEventListener("click", () => { crewList.splice(idx, 1); renderCrew(); });
+          chip.appendChild(label);
+          chip.appendChild(rm);
+          crewChips.appendChild(chip);
+        });
+        crewCodeList.textContent = crewList.join(", ");
+        crewCountLabel.textContent = crewList.length + (crewList.length === 1 ? " MEMBER" : " MEMBERS");
+      }
+      renderCrew();
+
+      function addCrewMember() {
+        const val = crewInput.value.trim();
+        if (!val || crewList.length >= 8) return;
+        crewList.push(val);
+        crewInput.value = "";
+        renderCrew();
+      }
+      document.getElementById("crewAddBtn").addEventListener("click", addCrewMember);
+      crewInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addCrewMember(); });
+
+      // 03: Email toggle
+      const emViewPreview = document.getElementById("emViewPreview");
+      const emViewTable = document.getElementById("emViewTable");
+      const emPreviewBox = document.getElementById("emPreviewBox");
+      const emTableBox = document.getElementById("emTableBox");
+
+      emViewPreview.addEventListener("click", () => {
+        emViewPreview.classList.add("active"); emViewTable.classList.remove("active");
+        emPreviewBox.style.display = ""; emTableBox.style.display = "none";
+      });
+      emViewTable.addEventListener("click", () => {
+        emViewTable.classList.add("active"); emViewPreview.classList.remove("active");
+        emPreviewBox.style.display = "none"; emTableBox.style.display = "";
+      });
+
+      // 04: Interactive Forms + Embedded <db> demo
+      const dbRows = [
+        { id: 1, name: "Veronica", email: "v@underlisted-x.com" },
+        { id: 2, name: "Leon", email: "leon@underlisted-x.com" }
+      ];
+      const dbNameIn = document.getElementById("dbNameIn");
+      const dbEmailIn = document.getElementById("dbEmailIn");
+      const dbMsg = document.getElementById("dbMsg");
+      const dbRowsList = document.getElementById("dbRowsList");
+      const dbCountBadge = document.getElementById("dbCountBadge");
+
+      function renderDbRows() {
+        dbRowsList.innerHTML = "";
+        dbRows.forEach((r) => {
+          const chip = document.createElement("span");
+          chip.className = "hub-chip";
+          chip.textContent = `#${r.id} ${r.name} (${r.email})`;
+          dbRowsList.appendChild(chip);
+        });
+        dbCountBadge.textContent = `${dbRows.length} ROWS IN <db>`;
+      }
+      renderDbRows();
+
+      function submitDbDemo() {
+        const nm = dbNameIn.value.trim();
+        const em = dbEmailIn.value.trim();
+        if (nm.length < 2) {
+          dbMsg.style.color = "#f87171";
+          dbMsg.textContent = 'form-error("#signup") → name must be at least 2 characters.';
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(em)) {
+          dbMsg.style.color = "#f87171";
+          dbMsg.textContent = 'form-error("#signup") → email must be a valid email address.';
+          return;
+        }
+        const nextId = dbRows.length + 1;
+        dbRows.push({ id: nextId, name: nm, email: em });
+        if (dbRows.length > 5) dbRows.shift();
+        dbNameIn.value = "";
+        dbEmailIn.value = "";
+        dbMsg.style.color = "#68f7b8";
+        dbMsg.textContent = `✓ valid-form("#signup") == true · db-insert() committed row #${nextId} atomically.`;
+        renderDbRows();
+      }
+      document.getElementById("dbSubmitBtn").addEventListener("click", submitDbDemo);
+      dbEmailIn.addEventListener("keydown", (e) => { if (e.key === "Enter") submitDbDemo(); });
+
+      // 05: CLI Deck
+      const CLI_MODES = {
+        watch: {
+          cmd: "honey serve app.htmp --port 8080 --watch",
+          out: "$ honey serve app.htmp --port 8080 --watch\nHoneyScript (HTML+ v2.2) Live Server running at http://127.0.0.1:8080\nMode: Dev Watch Hot-Reload active (3 watched file(s)) · Sandboxed\n[watch] Reloaded app.htmp (v2, 3 file(s) watched)"
+        },
+        test: {
+          cmd: "honey test app.htmp",
+          out: "$ honey test app.htmp\nFile: app.htmp\n  [PASS] signup form rejects invalid email (0 ms)\n  [PASS] valid submit inserts row into <db> (1 ms)\nSummary: 2 passed, 0 failed"
+        },
+        fmt: {
+          cmd: "honey fmt app.htmp --check",
+          out: "$ honey fmt app.htmp --check\nOK: 'app.htmp' is formatted cleanly."
+        },
+        hash: {
+          cmd: "honey hash ./components/header.htmp",
+          out: "$ honey hash ./components/header.htmp\nintegrity=\"sha256-4hbTTkchsBd8aec4PeyUnBZp+8aTmZLPcn3xyHqjAW4=\"\nsha256-hex: e216d34e4721b0177c69e7383dec949c1669fbc6939992cf727df1c87aa3016e"
+        },
+        exe: {
+          cmd: "honey build --exe app.htmp -o app.exe",
+          out: "$ honey build --exe app.htmp -o app.exe\n→ Bundled HTML+ payload into self-contained native executable\n→ Zero Node.js · Zero runtime install · Ready to ship"
+        }
+      };
+      let activeCli = "watch";
+      const cliTermOut = document.getElementById("cliTermOut");
+      const copyCliBtn = document.getElementById("copyCliBtn");
+
+      document.querySelectorAll("[data-cli]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCli = btn.dataset.cli;
+          document.querySelectorAll("[data-cli]").forEach((b) => b.classList.toggle("active", b === btn));
+          cliTermOut.textContent = CLI_MODES[activeCli].out;
+        });
+      });
+      copyCliBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(CLI_MODES[activeCli].cmd).then(() => {
+          copyCliBtn.textContent = "Copied!";
+          setTimeout(() => { copyCliBtn.textContent = "Copy"; }, 1300);
+        }).catch(() => {});
+      });
+    })();
+  </script>
+</body>
+</html>

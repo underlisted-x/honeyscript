@@ -1,0 +1,4 @@
+<header class="site-header">
+  <h1>$club.name — $club.district</h1>
+  <p id="hud">Cash: \$$cash | Crew: {len($crew)} | Heat: $club.heat</p>
+</header>

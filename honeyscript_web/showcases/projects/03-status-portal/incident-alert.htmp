@@ -1,0 +1,22 @@
+<!DOCTYPE html+>
+<var service="Email Relay" severity="MAJOR" summary="Elevated SMTP queue latency in US-West" incident-id="INC-408" />
+<array updates="19:02 UTC — Investigating elevated queue depth, 19:09 UTC — Rerouted traffic to secondary pool, 19:14 UTC — Latency back to nominal 18ms" />
+
+<section id="alert-box">
+  <p class="badge">STATUS ALERT · $severity · $incident-id</p>
+  <h1>$service Incident Update</h1>
+  <p class="lead">$summary</p>
+  <each item="entry" in="$updates">
+    <p class="row">• $entry</p>
+  </each>
+  <a id="cta" href="https://underlisted-x.com/honeyscript/showcases/">View Live Status Portal</a>
+</section>
+
+<style>
+  body { background: #020504; color: #f4f7f5; font-family: Arial, sans-serif; }
+  #alert-box { background: #08100c; border: 1px solid #34e89e; padding: 26px; }
+  .badge { color: #34e89e; font-family: monospace; font-size: 12px; letter-spacing: 2px; }
+  .lead { color: #d8e3dd; font-size: 15px; }
+  .row { color: #a7b8af; font-size: 13px; padding: 4px 0; }
+  #cta { background: #34e89e; color: #020504; padding: 12px 18px; font-weight: bold; text-decoration: none; }
+</style>

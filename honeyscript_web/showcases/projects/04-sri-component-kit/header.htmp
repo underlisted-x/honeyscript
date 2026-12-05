@@ -1,0 +1,7 @@
+<!-- Hash-Pinned Shared Header Component -->
+<define tag="site-header" brand="HoneyKit" tagline="Zero-JS Static Architecture">
+  <header class="kit-header">
+    <strong class="brand">$brand</strong>
+    <span class="tag">$tagline</span>
+  </header>
+</define>

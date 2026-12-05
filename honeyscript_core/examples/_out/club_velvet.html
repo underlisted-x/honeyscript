@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Club Velvet — VIP Door</title>
+  <style>
+    body { background: #0f0f14; color: #f5f5f5; font-family: sans-serif; padding: 24px; }
+    #hud { color: gold; font-weight: bold; }
+    .card { background: #191926; padding: 12px 16px; border-radius: 10px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1 data-hny-text="$club.name — $club.district">Club Velvet — Jetston Downtown</h1>
+    <p id="hud" style="color: gold; font-weight: bold" data-hny-text="Cash: \$$cash | Crew: {len($crew)} | Heat: $club.heat">Cash: $500 | Crew: 3 | Heat: 0</p>
+  </header>
+  <p id="banner">Door ready.</p>
+  <div id="vip-status" data-hny-if="($get(&quot;vip-open&quot;) == true)">
+    <p>VIP Lounge is currently OPEN.</p>
+  </div>
+  <section class="controls">
+    <input data-hny-bind="guest-name" id="guest-input" placeholder="Guest name..." type="text" />
+    <button id="admit-btn" data-hny-text="Admit (\$$cover + tax)">Admit ($45.5 + tax)</button>
+    <button id="toggle-vip-btn">Close VIP</button>
+  </section>
+  <section class="guest-list">
+    <div name="Veronica" paid="false" role="VIP">
+      <div class="card" style="background: #191926; border-radius: 10px; margin: 10px 0; padding: 12px 16px">
+        <h3 data-hny-text="$name">Veronica</h3>
+        <span class="badge" data-hny-text="$role">VIP</span>
+        <p class="status">Waiting at door</p>
+        <button class="checkin-btn">Check In</button>
+      </div>
+    </div>
+    <div name="Leon" paid="false" role="VIP">
+      <div class="card" style="background: #191926; border-radius: 10px; margin: 10px 0; padding: 12px 16px">
+        <h3 data-hny-text="$name">Leon</h3>
+        <span class="badge" data-hny-text="$role">VIP</span>
+        <p class="status">Waiting at door</p>
+        <button class="checkin-btn">Check In</button>
+      </div>
+    </div>
+    <div name="Bryce" paid="false" role="VIP">
+      <div class="card" style="background: #191926; border-radius: 10px; margin: 10px 0; padding: 12px 16px">
+        <h3 data-hny-text="$name">Bryce</h3>
+        <span class="badge" data-hny-text="$role">VIP</span>
+        <p class="status">Waiting at door</p>
+        <button class="checkin-btn">Check In</button>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <p>Built in pure HTML + CSS with HoneyScript (.hny) — Zero JavaScript.</p>
+  </footer>
+
+<script>
+// HoneyScript (HTSL) v2 Compiled Reactive Runtime (zero dependencies)
+(function(){
+  const $S = {"cash":500.0,"club":{"district":"Jetston Downtown","heat":0.0,"name":"Club Velvet"},"cover":45.5,"crew":["Veronica","Leon","Bryce"],"guest-name":"","tax":1.08,"vip-open":true};
+  const $C = new Set(["tax"]);
+  function $get(k){ if(k.includes('.')){ const [a,b]=k.split('.'); return ($S[a]&&$S[a][b]!==undefined)?$S[a][b]:''; } return $S[k]; }
+  function $set(k,v){ const root=k.split('.')[0]; if($C.has(root)) throw new Error('Cannot reassign constant $'+root); if(k.includes('.')){ const [a,b]=k.split('.'); if(!$S[a]||typeof $S[a]!=='object') $S[a]={}; $S[a][b]=v; } else { $S[k]=v; } $refresh(); }
+  function $interp(s){ return String(s).replace(/\\\$/g,'\u0000').replace(/\{\$?([a-zA-Z0-9_.-]+(?:\([^}]*\))?)\}/g,(_,expr)=>{ if(expr.startsWith('len(')){ const v=expr.slice(4,-1).replace(/^\$/,'').trim(); const x=$get(v); return x?x.length:0; } const val=$get(expr); return val!==undefined?val:''; }).replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)/g,(_,k)=>{ const val=$get(k); return val!==undefined?val:'$'+k; }).replace(/\u0000/g,'$'); }
+  function len(x){ return x ? x.length : 0; }
+  function round(x){ return Math.round(Number(x)||0); }
+  function floor(x){ return Math.floor(Number(x)||0); }
+  function ceil(x){ return Math.ceil(Number(x)||0); }
+  function abs(x){ return Math.abs(Number(x)||0); }
+  function min(a,b){ return Math.min(Number(a)||0, Number(b)||0); }
+  function max(a,b){ return Math.max(Number(a)||0, Number(b)||0); }
+  function random(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+  function lowercase(s){ return String(s).toLowerCase(); }
+  function uppercase(s){ return String(s).toUpperCase(); }
+  function $refresh(){
+    document.querySelectorAll('[data-hny-text]').forEach(el=>{ el.textContent = $interp(el.getAttribute('data-hny-text')); });
+    document.querySelectorAll('[data-hny-bind]').forEach(el=>{ const k=el.getAttribute('data-hny-bind'); if(document.activeElement!==el) el.value = $get(k)??''; });
+    document.querySelectorAll('[data-hny-if]').forEach(el=>{ try{ el.style.display = (new Function('$get','$S','len','return Boolean('+el.getAttribute('data-hny-if')+')'))($get,$S,len)?'':'none'; }catch(_){} });
+  }
+  const $F = {};
+  $F["with-tax"] = function(_p_amount) {
+    return round((_p_amount * $get("tax")));
+  };
+  $F["admit-guest"] = function() {
+    if (($get("vip-open") == false)) {
+      document.querySelectorAll("#banner").forEach(_el => {
+        _el.style.setProperty("color", String("red"));
+        _el.removeAttribute('data-hny-text'); _el.textContent = $interp("VIP is closed right now.");
+      });
+} else if ((len($get("guest-name")) == 0)) {
+      document.querySelectorAll("#banner").forEach(_el => {
+        _el.style.setProperty("color", String("orange"));
+        _el.removeAttribute('data-hny-text'); _el.textContent = $interp("Enter a guest name first.");
+      });
+    } else {
+      $set("total", ($F["with-tax"]?$F["with-tax"]($get("cover")):null));
+      $set("cash", ($get("cash") + $get("total")));
+      $set("club.heat", ($get("club.heat") + 1));
+      { const _a = Array.isArray($get("crew")) ? [...$get("crew")] : []; _a.push($get("guest-name")); $set("crew", _a); }
+      $set("guest-name", "");
+      localStorage.setItem('hny:' + "velvet-door", JSON.stringify($S));
+      document.querySelectorAll("#banner").forEach(_el => {
+        _el.style.setProperty("color", String("gold"));
+        _el.removeAttribute('data-hny-text'); _el.textContent = $interp("Guest admitted!");
+      });
+      setTimeout(()=> {
+        document.querySelectorAll("#banner").forEach(_el => {
+          _el.style.setProperty("color", String("white"));
+          _el.removeAttribute('data-hny-text'); _el.textContent = $interp("Door ready.");
+        });
+      }, 3000);
+    }
+  };
+  document.querySelectorAll('[data-hny-bind]').forEach(el=>{
+    el.addEventListener('input', ()=>{ $set(el.getAttribute('data-hny-bind'), el.value); });
+  });
+  document.querySelectorAll(".checkin-btn").forEach(el=>el.addEventListener('click', ()=> {
+      if($F["toggle-entry"]) $F["toggle-entry"]();
+  }));
+  document.querySelectorAll("#admit-btn").forEach(el=>el.addEventListener('click', ()=> {
+      if($F["admit-guest"]) $F["admit-guest"]();
+  }));
+  document.querySelectorAll("#guest-input").forEach(el=>el.addEventListener('keydown', e=>{
+    if(e.key==='Enter'){
+      if($F["admit-guest"]) $F["admit-guest"]();
+    }
+  }));
+  document.querySelectorAll("#toggle-vip-btn").forEach(el=>el.addEventListener('click', ()=> {
+      if (($get("vip-open") == true)) {
+        $set("vip-open", false);
+        document.querySelectorAll("#toggle-vip-btn").forEach(_el => {
+          _el.removeAttribute('data-hny-text'); _el.textContent = $interp("Open VIP");
+        });
+      } else {
+        $set("vip-open", true);
+        document.querySelectorAll("#toggle-vip-btn").forEach(_el => {
+          _el.removeAttribute('data-hny-text'); _el.textContent = $interp("Close VIP");
+        });
+      }
+  }));
+  $refresh();
+})();
+</script>
+</body>
+</html>

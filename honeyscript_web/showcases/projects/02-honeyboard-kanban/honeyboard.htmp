@@ -1,0 +1,160 @@
+<!DOCTYPE html+>
+<html lang="en">
+  <head>
+    <title>HoneyBoard — Zero-JS Kanban &amp; Issue Tracker</title>
+  </head>
+  <body>
+    <!-- Swap src=":memory:" to src="./board.hdb" for crash-safe atomic disk persistence -->
+    <db id="board" src=":memory:" />
+
+    <var title="" priority="High" filter="All" search="" status-msg="Board ready." db-ready="false" />
+    <var backlog-count="0" active-count="0" done-count="0" total-count="0" last-id="0" moved="0" />
+    <array backlog="Design Zero-JS Landing, Audit SRI Hashes" active="Ship HTML+ v2.2" done="Release Linux ELF" />
+    <array matched-rows="" />
+
+    <route path="/api/tickets" id="tickets-api" />
+
+    <main class="board-shell">
+      <header class="board-head">
+        <p class="kicker">SHOWCASE 02 · ZERO-JS KANBAN BENCHMARK</p>
+        <h1>HoneyBoard Issue Tracker</h1>
+        <p id="counts">Total: $total-count · Backlog: $backlog-count · Active: $active-count · Done: $done-count</p>
+      </header>
+
+      <form id="new-ticket" class="ticket-form">
+        <input id="title-in" name="title" type="text" bind="$title" required="true" minlength="3" placeholder="New ticket title..." />
+        <input id="prio-in" name="priority" type="text" bind="$priority" required="true" placeholder="High / Medium / Low" />
+        <button id="add-ticket-btn" type="submit">Create Ticket</button>
+      </form>
+
+      <div class="controls">
+        <button id="promote-btn">Move Next → Active</button>
+        <button id="complete-btn">Complete Active → Done</button>
+        <button id="filter-high-btn">Filter: High Priority</button>
+        <button id="filter-all-btn">Show All</button>
+      </div>
+
+      <p id="feedback">$status-msg</p>
+
+      <section class="columns">
+        <div class="col">
+          <h2>Backlog ($backlog-count)</h2>
+          <each item="t" in="$backlog">
+            <div class="card">$t</div>
+          </each>
+        </div>
+        <div class="col">
+          <h2>In Progress ($active-count)</h2>
+          <each item="t" in="$active">
+            <div class="card active">$t</div>
+          </each>
+        </div>
+        <div class="col">
+          <h2>Done ($done-count)</h2>
+          <each item="t" in="$done">
+            <div class="card done">$t</div>
+          </each>
+        </div>
+      </section>
+    </main>
+
+    <style>
+      body { margin: 0; padding: 28px; background: #020504; color: #f4f7f5; font-family: Inter, system-ui, sans-serif; }
+      .board-shell { max-width: 980px; margin: 0 auto; }
+      .kicker { font-family: monospace; font-size: 11px; letter-spacing: 0.16em; color: #34e89e; margin: 0 0 8px; }
+      h1 { margin: 0 0 8px; font-weight: 500; }
+      .ticket-form { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 12px; }
+      input { flex: 1; min-width: 180px; padding: 10px 12px; background: #08100c; border: 1px solid rgba(52, 232, 158, 0.28); color: #fff; }
+      button { padding: 10px 16px; border: 1px solid #34e89e; background: rgba(52, 232, 158, 0.14); color: #fff; cursor: pointer; font-weight: 600; }
+      .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+      #feedback { font-family: monospace; font-size: 13px; color: #68f7b8; margin: 0 0 18px; }
+      .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .col { background: #08100c; border: 1px solid rgba(52, 232, 158, 0.18); padding: 14px; }
+      .col h2 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; color: #34e89e; }
+      .card { padding: 10px 12px; margin-bottom: 8px; background: #030705; border: 1px solid rgba(255, 255, 255, 0.1); font-size: 13px; }
+      .card.active { border-color: #34e89e; }
+      .card.done { opacity: 0.7; border-color: rgba(104, 247, 184, 0.35); }
+    </style>
+
+    <rules>
+      body:load {
+        $db-ready: db-create($board, "tickets", "title, priority, stage");
+        $last-id: db-insert($board, "tickets", "Design Zero-JS Landing", "High", "backlog");
+        $last-id: db-insert($board, "tickets", "Audit SRI Hashes", "Medium", "backlog");
+        $last-id: db-insert($board, "tickets", "Ship HTML+ v2.2", "High", "active");
+        $last-id: db-insert($board, "tickets", "Release Linux ELF", "Low", "done");
+        $backlog-count: db-count($board, "tickets", "stage", "backlog");
+        $active-count: db-count($board, "tickets", "stage", "active");
+        $done-count: db-count($board, "tickets", "stage", "done");
+        $total-count: db-count($board, "tickets");
+      }
+
+      #new-ticket:submit {
+        @if (valid-form("#new-ticket")) {
+          $last-id: db-insert($board, "tickets", trim($title), trim($priority), "backlog");
+          $backlog: add(trim($title));
+          $backlog-count: db-count($board, "tickets", "stage", "backlog");
+          $total-count: db-count($board, "tickets");
+          $status-msg: concat("Created ticket #", $last-id, ": ", trim($title));
+          $title: "";
+        } @else {
+          $status-msg: form-error("#new-ticket");
+        }
+      }
+
+      #promote-btn:click {
+        $moved: sql($board, "UPDATE tickets SET stage = ? WHERE stage = ?", "active", "backlog");
+        $backlog-count: db-count($board, "tickets", "stage", "backlog");
+        $active-count: db-count($board, "tickets", "stage", "active");
+        $status-msg: concat("Promoted ", $moved, " backlog ticket(s) to Active.");
+      }
+
+      #complete-btn:click {
+        $moved: sql($board, "UPDATE tickets SET stage = ? WHERE stage = ?", "done", "active");
+        $active-count: db-count($board, "tickets", "stage", "active");
+        $done-count: db-count($board, "tickets", "stage", "done");
+        $status-msg: concat("Completed ", $moved, " active ticket(s).");
+      }
+
+      #filter-high-btn:click {
+        $filter: "High";
+        $matched-rows: sql($board, "SELECT title, stage FROM tickets WHERE priority = ? ORDER BY id DESC", "High");
+        $status-msg: concat("High-priority matches: ", len($matched-rows));
+      }
+
+      #filter-all-btn:click {
+        $filter: "All";
+        $matched-rows: db-query($board, "tickets");
+        $status-msg: concat("Showing all ", len($matched-rows), " ticket(s).");
+      }
+
+      #tickets-api:request {
+        reply-json: { total: $total-count, backlog: $backlog-count, active: $active-count, done: $done-count, filter: $filter };
+      }
+    </rules>
+
+    <test name="rejects short ticket title via native form validation">
+      set: $title = "ab";
+      set: $priority = "High";
+      trigger: #new-ticket:submit;
+      assert-invalid: "#new-ticket";
+      assert: $total-count == 4;
+    </test>
+
+    <test name="creates ticket, filters High priority via SQL, and advances stages">
+      set: $title = "Zero-JS Showcase";
+      set: $priority = "High";
+      assert-valid: "#new-ticket";
+      trigger: #new-ticket:submit;
+      assert: $total-count == 5;
+      assert: $backlog-count == 3;
+      trigger: #filter-high-btn:click;
+      assert-contains: #feedback "High-priority matches: 3";
+      trigger: #promote-btn:click;
+      assert: $backlog-count == 0;
+      assert: $active-count == 4;
+      trigger: #complete-btn:click;
+      assert: $done-count == 5;
+    </test>
+  </body>
+</html>

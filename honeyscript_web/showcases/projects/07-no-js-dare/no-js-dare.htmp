@@ -1,0 +1,105 @@
+<!DOCTYPE html+>
+<html lang="en">
+  <head>
+    <title>Turn Off JavaScript — Live HTML+ Zero-JS Dare</title>
+  </head>
+  <body>
+    <!-- Served live under Content-Security-Policy: script-src 'none' -->
+    <db id="dare" src=":memory:" />
+
+    <var clicks="0" guest-name="" guest-email="" active-tab="overview" status="JavaScript is NOT running on this page." />
+    <var db-ready="false" row-count="2" last-id="0" />
+    <array visitors="Ada Lovelace (ada@honeyscript.dev), Grace Hopper (grace@honeyscript.dev)" />
+
+    <main class="dare-shell">
+      <p class="kicker">SHOWCASE 07 · CONTENT-SECURITY-POLICY: SCRIPT-SRC 'NONE'</p>
+      <h1>Turn Off JavaScript. Try Breaking This App.</h1>
+      <p id="dare-status">$status</p>
+
+      <div class="stat-row">
+        <button id="boost-btn">Server Counter +1 ($clicks)</button>
+        <button id="tab-overview">Tab: Overview</button>
+        <button id="tab-db">Tab: Live DB ($row-count)</button>
+      </div>
+
+      <form id="dare-form" class="card">
+        <input id="d-name" name="name" type="text" bind="$guest-name" required="true" minlength="2" placeholder="Your handle..." />
+        <input id="d-email" name="email" type="email" bind="$guest-email" required="true" placeholder="you@domain.com" />
+        <button id="d-submit" type="submit">Commit Row With Zero JS</button>
+      </form>
+
+      <section class="card">
+        <h2>Committed Zero-JS Guestbook ($row-count rows)</h2>
+        <each item="v" in="$visitors">
+          <div class="row">✓ $v</div>
+        </each>
+      </section>
+    </main>
+
+    <style>
+      body { margin: 0; padding: 28px; background: #020504; color: #f4f7f5; font-family: Inter, system-ui, sans-serif; }
+      .dare-shell { max-width: 720px; margin: 0 auto; }
+      .kicker { font-family: monospace; font-size: 11px; letter-spacing: 0.16em; color: #34e89e; }
+      .stat-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+      .card { margin: 16px 0; padding: 18px; background: #08100c; border: 1px solid rgba(52, 232, 158, 0.25); }
+      input { display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; margin-bottom: 10px; background: #030705; border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; }
+      button { padding: 10px 16px; border: 1px solid #34e89e; background: rgba(52, 232, 158, 0.15); color: #fff; cursor: pointer; font-weight: 600; }
+      .row { padding: 8px 10px; margin-bottom: 6px; background: #030705; font-family: monospace; font-size: 13px; }
+      #dare-status { font-family: monospace; color: #68f7b8; }
+    </style>
+
+    <rules>
+      body:load {
+        $db-ready: db-create($dare, "signers", "name, email");
+        $last-id: db-insert($dare, "signers", "Ada Lovelace", "ada@honeyscript.dev");
+        $last-id: db-insert($dare, "signers", "Grace Hopper", "grace@honeyscript.dev");
+        $row-count: db-count($dare, "signers");
+      }
+
+      #boost-btn:click {
+        $clicks: calc($clicks + 1);
+        $status: concat("Zero-JS click #", $clicks, " executed cleanly on the server.");
+      }
+
+      #tab-overview:click {
+        $active-tab: "overview";
+        $status: "Switched to Overview tab without client-side JavaScript.";
+      }
+
+      #tab-db:click {
+        $active-tab: "db";
+        $status: concat("Inspecting ", $row-count, " live rows in embedded <db>.");
+      }
+
+      #dare-form:submit {
+        @if (valid-form("#dare-form")) {
+          $last-id: db-insert($dare, "signers", trim($guest-name), lower(trim($guest-email)));
+          $row-count: db-count($dare, "signers");
+          $visitors: add(concat(trim($guest-name), " (", lower(trim($guest-email)), ")"));
+          $status: concat("Committed row #", $last-id, " with 0 bytes of JavaScript!");
+          $guest-name: "";
+          $guest-email: "";
+        } @else {
+          $status: form-error("#dare-form");
+        }
+      }
+    </rules>
+
+    <test name="runs counter, tabs, validation, and DB commits with zero JS">
+      trigger: #boost-btn:click;
+      trigger: #boost-btn:click;
+      assert: $clicks == 2;
+      trigger: #tab-db:click;
+      assert: $active-tab == "db";
+      set: $guest-name = "Linus";
+      set: $guest-email = "bad-email";
+      trigger: #dare-form:submit;
+      assert-invalid: "#dare-form";
+      set: $guest-email = "linus@kernel.org";
+      assert-valid: "#dare-form";
+      trigger: #dare-form:submit;
+      assert: $row-count == 3;
+      assert-contains: #dare-status "Committed row #3";
+    </test>
+  </body>
+</html>

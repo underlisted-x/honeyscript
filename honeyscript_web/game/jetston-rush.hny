@@ -1,0 +1,527 @@
+<!DOCTYPE html+>
+<html lang="en">
+<head>
+  <title>Jetston Boulevard — Triple-A Pure HoneyScript (HTML+) 3D Driving Game</title>
+</head>
+<body>
+  <!-- Strict immutable constants & continuous analog driving state -->
+  <const road-edge="5.2" cruise-mph="118" max-gas-mph="192" min-brake-mph="68" turbo-mph="235" />
+  <var phase="title" key="" score="0" best="0" mph="118" top-mph="118"
+       boost="100" turbo="false" gas="false" brake="false"
+       key-left="false" key-right="false" steer-x="0" steer-y="0" steer-in="0"
+       car-x="0" tilt="0" hearts="3" invuln="0" misses="0" rings="0" road-z="0"
+       t1-x="-4.3" t1-z="-78" t2-x="4.3" t2-z="-142" t3-x="0" t3-z="-208"
+       orb-x="4.3" orb-z="-108" rank="ROOKIE DRIVER"
+       atmo-idx="0" atmo="golden-hour" atmo-label="GOLDEN HOUR" />
+
+  <!-- Triple-A HoneyScript 3D Scene (2048px PCF Shadows · AgX Cinema · Goddess Veronica Assets) -->
+  <scene id="viewport" atmosphere="$atmo" shadows="2048" tonemap="agx-cinema" bloom="0.22" grain="0.015">
+    <camera id="cam" mode="chase" distance="6.9" height="2.38" fov="56" speed="$mph" />
+
+    <!-- Real 2K 4-Channel PBR Sun-Baked Asphalt & Concrete Sidewalk from Goddess Veronica -->
+    <road id="avenue" width="13.8" scroll="$road-z"
+          albedo="./assets/real_asphalt_color.jpg"
+          normal="./assets/real_asphalt_normal.jpg"
+          roughness="./assets/real_asphalt_rough.jpg"
+          ao="./assets/real_asphalt_ao.jpg"
+          sidewalk-albedo="./assets/real_sidewalk_color.jpg"
+          sidewalk-normal="./assets/real_sidewalk_normal.jpg"
+          sidewalk-roughness="./assets/real_sidewalk_rough.jpg"
+          sidewalk-ao="./assets/real_sidewalk_ao.jpg" />
+
+    <!-- Repeating Jetston Boulevard Scenery (.glb from Goddess Veronica) -->
+    <scenery id="palms" model="./assets/kit_prop_palm_3d.glb" side="both" spacing="26" offset="9.4" scale="1.0" />
+    <scenery id="lamps" model="./assets/kit_prop_streetlamp_3d.glb" side="both" spacing="32" offset="7.8" scale="1.0" />
+    <scenery id="onyx" model="./assets/kit_bldg_onyx.glb" side="left" spacing="68" offset="19.5" scale="1.0" />
+    <scenery id="condo" model="./assets/kit_bldg_miami_condo_pink.glb" side="right" spacing="68" offset="19.5" scale="1.0" />
+    <scenery id="towers" model="./assets/kit_bldg_skyline_tower.glb" side="both" spacing="84" offset="40.0" scale="1.0" />
+
+    <!-- Hero Gold Muscle Car (Live Steering, Roll, Brake Lights & Nitro) + Traffic -->
+    <model id="hero" src="./assets/veh_modern_muscle_gold.glb" x="$car-x" y="0" z="0" yaw="180" roll="$tilt" boost="$turbo" brake="$brake" />
+    <model id="taxi" src="./assets/veh_city_taxi.glb" x="$t1-x" y="0" z="$t1-z" yaw="180" />
+    <model id="jpd" src="./assets/veh_jpd_cruiser.glb" x="$t2-x" y="0" z="$t2-z" yaw="180" siren="true" />
+    <model id="sedan" src="./assets/veh_modern_sedan_blue.glb" x="$t3-x" y="0" z="$t3-z" yaw="180" />
+
+    <!-- Brushed-Gold Street Boost Checkpoint -->
+    <checkpoint id="boost-gate" x="$orb-x" y="1.05" z="$orb-z" />
+  </scene>
+
+  <!-- Helper functions -->
+  <fn name="lane-to-x" args="$idx">
+    return: calc($idx * 4.3);
+  </fn>
+
+  <fn name="rank-for" args="$pts">
+    @if ($pts >= 2500) { return: "JETSTON LEGEND"; }
+    @else if ($pts >= 1400) { return: "MIDNIGHT ACE"; }
+    @else if ($pts >= 650) { return: "BOULEVARD PRO"; }
+    @else { return: "ROOKIE DRIVER"; }
+  </fn>
+
+  <!-- Core 3D Analog Driving Physics in Native CSS+ -->
+  <function name="sync-hud">
+    #nitro-fill { width: concat(round($boost), "%"); }
+    @if ($turbo == true) {
+      #nitro-fill { background: linear-gradient(90deg, #f5c542, #fde68a); }
+      #mph-val    { color: #f5c542; }
+    } @else if ($brake == true) {
+      #nitro-fill { background: linear-gradient(90deg, #b48224, #e5b84b); }
+      #mph-val    { color: #f87171; }
+    } @else {
+      #nitro-fill { background: linear-gradient(90deg, #b48224, #e5b84b); }
+      #mph-val    { color: #fafafa; }
+    }
+  </function>
+
+  <function name="fire-nitro">
+    @if ($phase == "play" && $boost >= 20 && $turbo == false) {
+      $turbo: true;
+      $brake: false;
+      call: sync-hud();
+      #feed { color: #f5c542; content: "NITRO ENGAGED — 235 MPH (2x Score)"; }
+    }
+  </function>
+
+  <function name="start-run">
+    $phase: "play";
+    $score: 0;
+    $mph: $cruise-mph;
+    $top-mph: $cruise-mph;
+    $boost: 100;
+    $turbo: false;
+    $gas: false;
+    $brake: false;
+    $key-left: false;
+    $key-right: false;
+    $steer-x: 0;
+    $steer-y: 0;
+    $car-x: 0;
+    $tilt: 0;
+    $hearts: 3;
+    $invuln: 0;
+    $misses: 0;
+    $rings: 0;
+    $t1-x: -4.3; $t1-z: -78;
+    $t2-x: 4.3;  $t2-z: -144;
+    $t3-x: 0;    $t3-z: -210;
+    $orb-x: 4.3; $orb-z: -108;
+    call: sync-hud();
+    #feed { color: #e5b84b; content: "Left Thumbstick or A/D to carve · Right Pedals or W/S/Space for Gas, Brake & Nitro"; }
+  </function>
+
+  <function name="finish-run">
+    $phase: "over";
+    $turbo: false;
+    $gas: false;
+    $brake: false;
+    $rank: call(rank-for, $score);
+    @if ($score > $best) { $best: $score; }
+    save: "jetston-sunset-best";
+  </function>
+
+  <function name="take-hit">
+    @if ($invuln <= 0) {
+      $hearts: calc($hearts - 1);
+      $invuln: 38;
+      $turbo: false;
+      $mph: 92;
+      call: sync-hud();
+      #feed { color: #f87171; content: "TRAFFIC IMPACT — Chassis integrity at $hearts"; }
+      @if ($hearts <= 0) {
+        call: finish-run();
+      }
+    }
+  </function>
+
+  <function name="game-tick">
+    @if ($phase == "play") {
+      @if ($invuln > 0) { $invuln: calc($invuln - 1); }
+
+      /* Combine Analog Thumbstick ($steer-x) + Continuous Held Keyboard ($key-left/$key-right) */
+      $steer-in: $steer-x;
+      @if ($key-left == true)  { $steer-in: calc($steer-in - 1); }
+      @if ($key-right == true) { $steer-in: calc($steer-in + 1); }
+      $steer-in: max(-1, min(1, $steer-in));
+
+      /* Smooth continuous carving across the 13.8m boulevard */
+      $car-x: max(calc(0 - $road-edge), min($road-edge, calc($car-x + calc($steer-in * 0.36))));
+      $tilt: calc($steer-in * -5.5);
+
+      /* Fluid Throttle, Brake & Nitro Acceleration Physics */
+      @if ($turbo == true) {
+        $boost: max(0, calc($boost - 1.75));
+        $mph: min($turbo-mph, calc($mph + 6.5));
+        $score: calc($score + 5);
+        @if ($boost <= 0) {
+          $turbo: false;
+          #feed { color: #d4d4d8; content: "Nitro spent — hit Gold Checkpoints to recharge."; }
+        }
+      } @else if ($brake == true || $steer-y < -0.55) {
+        $boost: min(100, calc($boost + 0.35));
+        $mph: max($min-brake-mph, calc($mph - 4.8));
+        $score: calc($score + 1);
+      } @else if ($gas == true || $steer-y > 0.55) {
+        $boost: min(100, calc($boost + 0.35));
+        $mph: min($max-gas-mph, calc($mph + 3.2));
+        $score: calc($score + 3);
+      } @else {
+        $boost: min(100, calc($boost + 0.30));
+        @if ($mph > $cruise-mph) { $mph: max($cruise-mph, calc($mph - 1.4)); }
+        @else { $mph: min($cruise-mph, calc($mph + 1.8)); }
+        $score: calc($score + 2);
+      }
+
+      $mph: round($mph);
+      @if ($mph > $top-mph) { $top-mph: $mph; }
+      @if ($score > $best) { $best: $score; }
+      call: sync-hud();
+
+      $road-z: calc($road-z + calc($mph * 0.015));
+
+      /* Advance Traffic #1 (Jetston Taxi) */
+      $t1-z: calc($t1-z + calc($mph * 0.0115));
+      @if ($t1-z > -4.5 && $t1-z < 4.5 && abs(calc($t1-x - $car-x)) < 2.0) {
+        $t1-z: -195;
+        $t1-x: call(lane-to-x, random(-1, 1));
+        call: take-hit();
+      } @else if ($t1-z > 12) {
+        @if (abs(calc($t1-x - $car-x)) < 4.4) {
+          $misses: calc($misses + 1);
+          $score: calc($score + 75);
+          #feed { color: #e5b84b; content: "CLEAN PASS ON TAXI  +75 pts"; }
+        }
+        $t1-z: calc(-165 - random(0, 45));
+        $t1-x: call(lane-to-x, random(-1, 1));
+      }
+
+      /* Advance Traffic #2 (JPD Police Cruiser) */
+      $t2-z: calc($t2-z + calc($mph * 0.013));
+      @if ($t2-z > -4.7 && $t2-z < 4.7 && abs(calc($t2-x - $car-x)) < 2.0) {
+        $t2-z: -210;
+        $t2-x: call(lane-to-x, random(-1, 1));
+        call: take-hit();
+      } @else if ($t2-z > 12) {
+        @if (abs(calc($t2-x - $car-x)) < 4.4) {
+          $misses: calc($misses + 1);
+          $score: calc($score + 100);
+          #feed { color: #93c5fd; content: "EVADED JPD CRUISER  +100 pts"; }
+        }
+        $t2-z: calc(-175 - random(0, 50));
+        $t2-x: call(lane-to-x, random(-1, 1));
+      }
+
+      /* Advance Traffic #3 (Midnight Blue Sedan) */
+      $t3-z: calc($t3-z + calc($mph * 0.011));
+      @if ($t3-z > -4.5 && $t3-z < 4.5 && abs(calc($t3-x - $car-x)) < 2.0) {
+        $t3-z: -225;
+        $t3-x: call(lane-to-x, random(-1, 1));
+        call: take-hit();
+      } @else if ($t3-z > 12) {
+        $t3-z: calc(-185 - random(0, 55));
+        $t3-x: call(lane-to-x, random(-1, 1));
+      }
+
+      /* Advance Gold Boost Checkpoint */
+      $orb-z: calc($orb-z + calc($mph * 0.0145));
+      @if ($orb-z > -3.4 && $orb-z < 3.4 && abs(calc($orb-x - $car-x)) < 2.35) {
+        $rings: calc($rings + 1);
+        $score: calc($score + 150);
+        $boost: min(100, calc($boost + 35));
+        $orb-z: calc(-150 - random(0, 55));
+        $orb-x: call(lane-to-x, random(-1, 1));
+        call: sync-hud();
+        #feed { color: #4ade80; content: "GOLD CHECKPOINT  +150 pts & +35% Nitro"; }
+      } @else if ($orb-z > 12) {
+        $orb-z: calc(-145 - random(0, 60));
+        $orb-x: call(lane-to-x, random(-1, 1));
+      }
+    }
+  </function>
+
+  <function name="cycle-atmosphere">
+    $atmo-idx: calc(calc($atmo-idx + 1) % 4);
+    @if ($atmo-idx == 0) { $atmo: "golden-hour"; $atmo-label: "GOLDEN HOUR"; }
+    @else if ($atmo-idx == 1) { $atmo: "daylight"; $atmo-label: "LATE AFTERNOON"; }
+    @else if ($atmo-idx == 2) { $atmo: "midnight"; $atmo-label: "MIDNIGHT NOIR"; }
+    @else { $atmo: "rainstorm"; $atmo-label: "RAINSTORM"; }
+    #feed { color: #e5b84b; content: "ATMOSPHERE -> $atmo-label (AgX Cinema + 2048px Shadows)"; }
+  </function>
+
+  <function name="handle-keydown">
+    @if ($key == "t" || $key == "T") {
+      call: cycle-atmosphere();
+    } @else if ($phase == "play") {
+      @if ($key == "ArrowLeft" || $key == "a" || $key == "A") { $key-left: true; }
+      @else if ($key == "ArrowRight" || $key == "d" || $key == "D") { $key-right: true; }
+      @else if ($key == "ArrowUp" || $key == "w" || $key == "W") { $gas: true; }
+      @else if ($key == "ArrowDown" || $key == "s" || $key == "S") { $brake: true; $turbo: false; }
+      @else if ($key == "Space" || $key == "Shift") { call: fire-nitro(); }
+    } @else if ($key == "Enter" || $key == "Space") {
+      call: start-run();
+    }
+  </function>
+
+  <function name="handle-keyup">
+    @if ($key == "ArrowLeft" || $key == "a" || $key == "A") { $key-left: false; }
+    @else if ($key == "ArrowRight" || $key == "d" || $key == "D") { $key-right: false; }
+    @else if ($key == "ArrowUp" || $key == "w" || $key == "W") { $gas: false; }
+    @else if ($key == "ArrowDown" || $key == "s" || $key == "S") { $brake: false; }
+  </function>
+
+  <!-- Minimal Cinema HUD -->
+  <header id="hud">
+    <div class="pill-stat">
+      <span class="lbl">SCORE</span>
+      <strong id="score-val" class="val gold">$score</strong>
+    </div>
+    <div class="pill-stat">
+      <span class="lbl">SPEED</span>
+      <strong id="mph-val" class="val">$mph MPH</strong>
+    </div>
+    <div class="pill-stat">
+      <span class="lbl">NITRO</span>
+      <div id="nitro-track"><div id="nitro-fill"></div></div>
+    </div>
+    <div class="pill-stat">
+      <span class="lbl">CHASSIS</span>
+      <strong class="val ruby">$hearts</strong>
+    </div>
+    <div class="pill-stat">
+      <span class="lbl">BEST</span>
+      <strong class="val muted">$best</strong>
+    </div>
+  </header>
+
+  <!-- Live Status Pill + Time-of-Day Switcher -->
+  <div id="top-bar">
+    <p id="feed">Cruising Jetston Boulevard — press DRIVE NOW or T to switch time of day.</p>
+    <button id="atmo-btn" class="atmo-pill">$atmo-label (T)</button>
+  </div>
+
+  <!-- Title Screen Overlay -->
+  <section id="title-overlay" class="overlay" if="$phase == 'title'">
+    <div class="card">
+      <span class="badge">PURE HONEYSCRIPT · AGX CINEMA · GODDESS VERONICA ASSETS</span>
+      <h1>JETSTON BOULEVARD</h1>
+      <p class="sub">
+        2K matte asphalt PBR, 2048px soft PCF shadows, Rayleigh volumetric clouds, Troy Sobotka AgX grading, and fluid Goddess Veronica-style multi-touch steering and pedals.
+      </p>
+      <p class="keys">Touch: Analog Thumbstick + Gas / Brake / Nitro  ·  Keys: WASD / Arrows + Space</p>
+      <button id="start-btn" class="cta">DRIVE NOW</button>
+    </div>
+  </section>
+
+  <!-- Game Over Overlay -->
+  <section id="over-overlay" class="overlay" if="$phase == 'over'">
+    <div class="card">
+      <span class="badge">$rank</span>
+      <h1>RUN COMPLETE</h1>
+      <div class="summary">
+        <div><span class="lbl">SCORE</span><strong class="big gold">$score</strong></div>
+        <div><span class="lbl">CLEAN PASSES</span><strong class="big">$misses</strong></div>
+        <div><span class="lbl">TOP SPEED</span><strong class="big">$top-mph</strong></div>
+      </div>
+      <button id="retry-btn" class="cta">DRIVE AGAIN</button>
+    </div>
+  </section>
+
+  <!-- Goddess Veronica-Style Touch-Location Analog Steering (Entire Left Half) + Translucent Right Pedals -->
+  <thumbstick id="steer-stick" mode="floating" bind-x="$steer-x" bind-y="$steer-y" if="$phase == 'play'" />
+
+  <div id="right-rig" if="$phase == 'play'">
+    <button id="nitro-btn" class="nitro-trigger">NITRO</button>
+    <div class="pedal-row">
+      <button id="brake-pedal" class="pedal pedal-brake">
+        <span class="pedal-grip"></span>
+        <span class="pedal-txt">BRAKE</span>
+      </button>
+      <button id="gas-pedal" class="pedal pedal-gas">
+        <span class="pedal-grip"></span>
+        <span class="pedal-txt">GAS</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Pure CSS3 HUD, Analog Thumbstick & Sculpted Driving Pedal Styling + Reactive Wiring -->
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    body {
+      margin: 0; width: 100vw; height: 100vh; overflow: hidden; touch-action: none;
+      background: #0a0908; color: #fafafa;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    }
+    #viewport { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+    #hud {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+      pointer-events: none;
+    }
+    .pill-stat {
+      background: rgba(10, 10, 12, 0.44); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 10px;
+      padding: 7px 8px; text-align: center;
+    }
+    .lbl {
+      display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.09em;
+      color: #a1a1aa; margin-bottom: 2px;
+    }
+    .val { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .gold { color: #e5b84b; }
+    .ruby { color: #f87171; }
+    .muted { color: #d4d4d8; }
+
+    #nitro-track {
+      width: 100%; height: 7px; margin-top: 6px; border-radius: 999px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    #nitro-fill {
+      width: 100%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #b48224, #e5b84b);
+      transition: width 0.1s linear;
+    }
+
+    #top-bar {
+      position: fixed; top: 68px; left: 12px; right: 12px; z-index: 22;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    #feed {
+      margin: 0; padding: 5px 12px; border-radius: 999px;
+      background: rgba(10, 10, 12, 0.42); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 11.5px; color: rgba(244, 244, 245, 0.88);
+    }
+    .atmo-pill {
+      pointer-events: auto; padding: 6px 13px; border-radius: 999px; cursor: pointer;
+      background: rgba(10, 10, 12, 0.46); backdrop-filter: blur(8px);
+      border: 1px solid rgba(229, 184, 75, 0.36); color: #e5b84b;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      opacity: 0.72; transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .atmo-pill:hover { opacity: 1; transform: scale(1.04); background: rgba(229, 184, 75, 0.16); }
+
+    .overlay {
+      position: fixed; inset: 0; z-index: 15; padding: 24px;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.62));
+    }
+    .card {
+      width: 100%; max-width: 440px; text-align: center; padding: 28px 26px;
+      border-radius: 16px; background: rgba(10, 10, 12, 0.82); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .badge {
+      padding: 4px 12px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em; color: #e5b84b;
+      background: rgba(229, 184, 75, 0.12); border: 1px solid rgba(229, 184, 75, 0.34);
+    }
+    h1 { margin: 0; font-size: 34px; letter-spacing: -0.035em; line-height: 1.04; }
+    .sub { margin: 0; font-size: 13.5px; color: #d4d4d8; line-height: 1.55; }
+    .keys { margin: 0; font-size: 11.5px; color: #e5b84b; font-weight: 600; }
+
+    .summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin: 6px 0;
+    }
+    .summary div {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 10px; padding: 10px 6px;
+    }
+    .big { font-size: 20px; font-weight: 700; }
+
+    .cta {
+      margin-top: 4px; padding: 12px 32px; border-radius: 999px; border: none;
+      background: #fafafa; color: #050505;
+      font-size: 13.5px; font-weight: 800; letter-spacing: 0.05em; cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .cta:hover { transform: scale(1.04); background: #e5b84b; }
+
+    /* Full Left-Half Touch-Location-Driven Floating Steering Zone */
+    #steer-stick {
+      position: fixed; left: 0; top: 112px; bottom: 0; width: 52vw; z-index: 18;
+    }
+
+    /* Translucent Right-Side Multi-Touch Pedal Rig (Subtle at rest, crisp on touch!) */
+    #right-rig {
+      position: fixed; right: 16px; bottom: 16px; z-index: 20;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+      pointer-events: none;
+    }
+    .nitro-trigger {
+      pointer-events: auto; padding: 9px 22px; border-radius: 999px; cursor: pointer; touch-action: none;
+      background: linear-gradient(135deg, rgba(245, 207, 107, 0.62), rgba(201, 146, 32, 0.58));
+      backdrop-filter: blur(6px); color: #fafafa;
+      border: 1px solid rgba(255, 240, 190, 0.45);
+      font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+      opacity: 0.44; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      transition: transform 0.08s ease, opacity 0.14s ease;
+    }
+    .nitro-trigger.hny-pressed { transform: scale(0.93); opacity: 0.92; background: #e5b84b; color: #050505; }
+
+    .pedal-row { display: flex; align-items: flex-end; gap: 14px; }
+    .pedal {
+      pointer-events: auto; border-radius: 16px; cursor: pointer; touch-action: none;
+      backdrop-filter: blur(6px); color: rgba(250, 250, 250, 0.9);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 14px 12px 12px;
+      opacity: 0.36;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      transition: transform 0.07s ease, opacity 0.14s ease, border-color 0.1s ease, background 0.1s ease;
+    }
+    .pedal-brake {
+      width: 78px; height: 84px;
+      background: linear-gradient(180deg, rgba(44, 18, 22, 0.42), rgba(16, 8, 10, 0.56));
+      border: 1.5px solid rgba(248, 113, 113, 0.42);
+    }
+    .pedal-gas {
+      width: 74px; height: 118px;
+      background: linear-gradient(180deg, rgba(36, 32, 22, 0.42), rgba(12, 11, 10, 0.56));
+      border: 1.5px solid rgba(229, 184, 75, 0.48);
+    }
+    .pedal.hny-pressed { transform: scale(0.94) translateY(3px); opacity: 0.88; }
+    .pedal-brake.hny-pressed { background: rgba(239, 68, 68, 0.48); border-color: #f87171; }
+    .pedal-gas.hny-pressed { background: rgba(229, 184, 75, 0.42); border-color: #f5c542; }
+    .pedal-grip {
+      width: 70%; height: 22px; border-radius: 4px;
+      background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0px, rgba(255, 255, 255, 0.26) 3px, transparent 3px, transparent 7px);
+      pointer-events: none;
+    }
+    .pedal-txt {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.11em; pointer-events: none;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Reactive Event Wiring & 30 Hz Analog Driving Physics Loop */
+    body:load {
+      @try {
+        load: "jetston-sunset-best";
+        $phase: "title";
+        $score: 0;
+        $mph: $cruise-mph;
+        $boost: 100;
+        $turbo: false;
+        $gas: false;
+        $brake: false;
+        $hearts: 3;
+        $car-x: 0;
+      } @catch ($err) {
+        $best: 0;
+      }
+    }
+    body:keydown         { call: handle-keydown(); }
+    body:keyup           { call: handle-keyup(); }
+    #start-btn:click     { call: start-run(); }
+    #retry-btn:click     { call: start-run(); }
+    #atmo-btn:click      { call: cycle-atmosphere(); }
+    #gas-pedal:press     { $gas: true; }
+    #gas-pedal:release   { $gas: false; }
+    #brake-pedal:press   { $brake: true; $turbo: false; }
+    #brake-pedal:release { $brake: false; }
+    #nitro-btn:press     { call: fire-nitro(); }
+    @every(33ms)         { call: game-tick(); }
+  </style>
+</body>
+</html>

@@ -1,0 +1,28 @@
+name: CI — HoneyScript & HTML+ (Underlisted X)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run full release test suite (38 tests)
+        working-directory: honeyscript_core
+        run: cargo test --release
+      - name: Build CLI & Visual Honey IDE
+        working-directory: honeyscript_core
+        run: cargo build --release --bins

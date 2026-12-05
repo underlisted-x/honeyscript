@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/png" href="/honeyscript/honey-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HoneyCode — HoneyScript (HTML+) Web IDE</title>
+  <meta name="description" content="HoneyCode Web IDE for HoneyScript (HTML+) — Don't break the internet or workflows. Extend it." />
+  <link rel="canonical" href="https://underlisted-x.com/honeyscript/ide/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HoneyScript (HTML+)" />
+  <meta property="og:title" content="HoneyCode — HoneyScript (HTML+) Web IDE" />
+  <meta property="og:description" content="Zero-install browser IDE for HoneyScript (HTML+) with live Web & Gmail Email preview and instant templates." />
+  <meta property="og:url" content="https://underlisted-x.com/honeyscript/ide/" />
+  <meta property="og:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HoneyCode — HoneyScript (HTML+) Web IDE" />
+  <meta name="twitter:description" content="Zero-install HTML+ browser IDE — Don't break the internet or workflows. Extend it." />
+  <meta name="twitter:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <style>
+    :root {
+      --bg: #000000;
+      --sidebar: #060608;
+      --activity: #030304;
+      --tabbar: #08080a;
+      --hover: #141418;
+      --active: #1a1a20;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #e4e4e7;
+      --muted: #71717a;
+      --accent: #34e89e;
+      --green: #4ade80;
+      --red: #f87171;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%; margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* 1. Single 38px VS Code Title Bar */
+    .titlebar {
+      height: 38px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; background: var(--activity); border-bottom: 1px solid var(--border);
+      font-size: 12px; user-select: none; flex-shrink: 0;
+    }
+    .tb-left, .tb-right { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 7px; font-weight: 600; color: #fff; }
+    .brand-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .tb-link {
+      color: var(--muted); padding: 4px 8px; border-radius: 5px; font-size: 11.5px;
+      cursor: pointer; background: transparent; border: none;
+    }
+    .tb-link:hover { color: #fff; background: var(--hover); }
+    .tb-pill {
+      background: #ffffff; color: #000000; padding: 3px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600;
+    }
+    .tb-pill:hover { background: #e4e4e7; }
+
+    /* 2. Main VS Code Workbench (Activity + Sidebar + Editor + Preview) */
+    .workbench { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+
+    /* Far-Left 44px Activity Bar */
+    .activitybar {
+      width: 44px; background: var(--activity); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; padding-top: 6px; gap: 4px;
+      flex-shrink: 0;
+    }
+    .act-btn {
+      width: 34px; height: 34px; border-radius: 6px; border: none; background: transparent;
+      color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 15px; position: relative;
+    }
+    .act-btn:hover { color: #fff; background: var(--hover); }
+    .act-btn.active { color: #fff; background: var(--active); }
+    .act-btn.active::before {
+      content: ""; position: absolute; left: -5px; top: 7px; bottom: 7px;
+      width: 2px; background: var(--accent); border-radius: 2px;
+    }
+
+    /* Collapsible 235px Left Sidebar */
+    .sidebar {
+      width: 235px; background: var(--sidebar); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; min-height: 0; flex-shrink: 0;
+    }
+    .sidebar.collapsed { display: none; }
+    .sb-header {
+      height: 34px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; font-size: 11px; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.07em; border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .sb-body { flex: 1; overflow-y: auto; padding: 8px; }
+    .sb-item {
+      width: 100%; text-align: left; background: transparent; border: none; color: #a1a1aa;
+      padding: 6px 9px; border-radius: 6px; font-size: 12.5px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px;
+    }
+    .sb-item:hover { background: var(--hover); color: #fff; }
+    .sb-item.active { background: var(--active); color: #fff; font-weight: 500; }
+    .sb-section {
+      font-size: 10.5px; color: #52525b; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 10px 9px 4px; font-weight: 600;
+    }
+
+    /* School & Guide cards inside Sidebar */
+    .sb-card {
+      background: #0c0c10; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; margin-bottom: 10px; font-size: 12px;
+    }
+    .sb-card h4 { margin: 0 0 4px; font-size: 12.5px; color: #fff; font-weight: 600; }
+    .sb-card p { margin: 0 0 8px; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+    .step-row { font-size: 11.5px; color: var(--muted); padding: 3px 0; display: flex; gap: 6px; }
+    .step-row.done { color: var(--green); }
+    .sb-btn-row { display: flex; gap: 6px; margin-top: 8px; }
+    .sb-btn {
+      flex: 1; background: var(--active); color: #fff; border: 1px solid var(--border);
+      padding: 5px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 500; cursor: pointer;
+    }
+    .sb-btn:hover { border-color: var(--border-strong); }
+    .sb-btn.primary { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+
+    /* Center Editor + Right Preview Split */
+    .panes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-width: 0; min-height: 0; }
+    .panes.no-preview { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .sidebar { position: absolute; left: 44px; top: 38px; bottom: 24px; z-index: 15; }
+      .panes { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+    }
+
+    .pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
+    .pane.editor-pane { border-right: 1px solid var(--border); }
+    .tabbar {
+      height: 34px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--tabbar); border-bottom: 1px solid var(--border);
+      padding: 0 8px 0 0; flex-shrink: 0;
+    }
+    .tabs { display: flex; height: 100%; }
+    .tab {
+      height: 100%; padding: 0 14px; display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--muted); background: transparent; border: none;
+      border-right: 1px solid var(--border); cursor: pointer; position: relative;
+    }
+    .tab:hover { color: #fff; }
+    .tab.active { color: #fff; background: var(--bg); }
+    .tab.active::top, .tab.active::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1.5px; background: var(--accent);
+    }
+
+    .editor-wrap { flex: 1; display: flex; min-height: 0; background: var(--bg); }
+    .gutter {
+      width: 44px; padding: 14px 8px; background: var(--bg); color: #3f3f46;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px; line-height: 1.6; text-align: right; user-select: none; overflow: hidden;
+    }
+    textarea#code {
+      flex: 1; background: var(--bg); color: #e4e4e7; border: none; outline: none; resize: none;
+      padding: 14px 16px 14px 8px; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px; line-height: 1.6; tab-size: 2; white-space: pre; overflow: auto;
+    }
+
+    iframe#previewFrame { flex: 1; width: 100%; border: none; background: #000; }
+    pre#consoleView {
+      flex: 1; margin: 0; padding: 14px; overflow: auto; display: none;
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.6;
+      color: #a1a1aa; background: var(--bg);
+    }
+
+    /* 3. Single 24px VS Code Status Bar */
+    .statusbar {
+      height: 24px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; background: var(--activity); border-top: 1px solid var(--border);
+      font-size: 11px; color: var(--muted); flex-shrink: 0; gap: 12px;
+    }
+    .sb-status-left, .sb-status-right { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+    .sb-status-mid { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #52525b; }
+    .status-ok { color: var(--green); }
+    .status-err { color: var(--red); }
+    .status-warn { color: var(--amber); }
+    .fix-link {
+      background: var(--accent); color: #000; border: none; border-radius: 3px;
+      padding: 1px 6px; font-size: 10.5px; font-weight: 700; cursor: pointer; display: none;
+    }
+
+    @media (max-width: 860px) {
+      .titlebar { padding: 0 10px; gap: 8px; }
+      .tb-right a { display: none; }
+      .sidebar {
+        position: fixed; top: 38px; bottom: 24px; left: 44px; z-index: 35;
+        width: min(250px, calc(100vw - 56px)); box-shadow: 12px 0 38px rgba(0, 0, 0, .86);
+      }
+      .panes { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 1fr 1fr; }
+      .panes.no-preview { grid-template-rows: 1fr; }
+      .pane.editor-pane { border-right: none; border-bottom: 1px solid var(--border); }
+      .sb-status-mid { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. SINGLE 38PX TITLE BAR -->
+  <header class="titlebar">
+    <div class="tb-left">
+      <a class="brand" href="/honeyscript/">
+        <span class="brand-dot"></span>
+        <span>HoneyCode</span>
+      </a>
+      <span style="color:#3f3f46;">/</span>
+      <span id="tbFile" style="color:var(--muted);">index.hny</span>
+    </div>
+    <div class="tb-right">
+      <button id="btnExportHny" class="tb-link">Export .hny</button>
+      <button id="btnExportHtml" class="tb-link">Export .html</button>
+      <a class="tb-link" href="/honey-code.apk">Android APK</a>
+      <a class="tb-pill" href="/honeyscript/downloads/honeyscript-2.3.0.vsix">VS Code Extension</a>
+    </div>
+  </header>
+
+  <!-- 2. VS CODE WORKBENCH -->
+  <div class="workbench">
+    <!-- Far-Left 44px Activity Bar -->
+    <aside class="activitybar">
+      <button id="actExplorer" class="act-btn active" title="Explorer & Templates">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </button>
+      <button id="actSchool" class="act-btn" title="School Mode (Guided Missions)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+      </button>
+      <button id="actGuide" class="act-btn" title="Guided Next Steps">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg>
+      </button>
+    </aside>
+
+    <!-- Collapsible 235px Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sb-header">
+        <span id="sbTitle">Explorer</span>
+        <button id="btnCloseSidebar" type="button" title="Close side panel (Ctrl+B)" aria-label="Close side panel" style="background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:4px;">✕</button>
+      </div>
+      <div id="sbBody" class="sb-body"></div>
+    </aside>
+
+    <!-- Center Editor + Right Preview -->
+    <main id="panes" class="panes">
+      <section class="pane editor-pane">
+        <div class="tabbar">
+          <div class="tabs">
+            <button class="tab active" id="activeTabName">index.hny</button>
+          </div>
+          <button id="btnTogglePreview" class="tb-link">Split Preview</button>
+        </div>
+        <div class="editor-wrap">
+          <div id="gutter" class="gutter">1</div>
+          <textarea id="code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        </div>
+      </section>
+
+      <section id="previewPane" class="pane">
+        <div class="tabbar">
+          <div class="tabs">
+            <button id="tabWeb" class="tab active">Web</button>
+            <button id="tabEmail" class="tab">Email</button>
+            <button id="tabConsole" class="tab">State &amp; HTML</button>
+          </div>
+          <span id="previewMeta" style="font-size:11px;color:var(--muted);padding-right:6px;">Live</span>
+        </div>
+        <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
+        <pre id="consoleView"></pre>
+      </section>
+    </main>
+  </div>
+
+  <!-- 3. SINGLE 24PX VS CODE STATUS BAR -->
+  <footer class="statusbar">
+    <div class="sb-status-left">
+      <span id="diagText" class="status-ok">✓ 0 Errors</span>
+      <button id="btnAutofix" class="fix-link">Auto-Fix</button>
+    </div>
+    <div id="lineCoachText" class="sb-status-mid">Pure HTML + CSS</div>
+    <div class="sb-status-right">
+      <span id="cursorPos">Ln 1, Col 1</span>
+      <span>HoneyScript / HTML+ (.hny, .htmp)</span>
+    </div>
+  </footer>
+
+  <script>
+    const TEMPLATES = [
+      { id: "beginner", file: "index.hny", label: "5-Line Beginner App", code: `<!DOCTYPE html+>\n<html>\n<head>\n  <title>5-Line App</title>\n</head>\n<body>\n  <var cash="500" player="Leon" />\n\n  <h1>Welcome, $player!</h1>\n  <p id="hud">Cash: \\$$cash (Cover: $50)</p>\n  <button id="earn">Add \\$50</button>\n  <button id="spend">Spend \\$25</button>\n  <p id="status">Ready.</p>\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 24px; }\n    #hud { color: #34e89e; font-size: 20px; font-weight: 600; }\n    button { background: #fff; color: #000; border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; margin-right: 8px; cursor: pointer; }\n    #earn:click { $cash: calc($cash + 50); #status { color: #4ade80; content: "Earned $50."; } }\n    #spend:click {\n      @if ($cash >= 25) {\n        $cash: calc($cash - 25);\n        #status { color: #a1a1aa; content: "Spent $25."; }\n      } @else {\n        #status { color: #f87171; content: "Not enough cash."; }\n      }\n    }\n  </style>\n</body>\n</html>` },
+      { id: "club", file: "club_velvet.htmp", label: "Club Velvet VIP Door", code: `<!DOCTYPE html+>\n<html>\n<head>\n  <title>Club Velvet — VIP Door</title>\n</head>\n<body>\n  <const tax="1.08" />\n  <var cash="500" cover="45.50" vip-open="true" guest-name="" />\n  <array crew="Veronica, Leon, Bryce" />\n  <object id="club" name="Club Velvet" district="Jetston Downtown" heat="0" />\n\n  <fn name="with-tax" args="$amount">\n    return: round(calc($amount * $tax));\n  </fn>\n\n  <function name="admit-guest">\n    @if ($vip-open == false) {\n      #banner { color: #f87171; content: "VIP is closed."; }\n    } @else if (len($guest-name) == 0) {\n      #banner { color: #fbbf24; content: "Enter a guest name first."; }\n    } @else {\n      $total: call(with-tax, $cover);\n      $cash: calc($cash + $total);\n      $club.heat: calc($club.heat + 1);\n      $crew: add($guest-name);\n      $guest-name: "";\n      #banner { color: #4ade80; content: "Guest admitted."; }\n      @after(3s) { #banner { color: #a1a1aa; content: "Door ready."; } }\n    }\n  </function>\n\n  <h1>$club.name — $club.district</h1>\n  <p id="hud">Cash: \\$$cash | Crew: {len($crew)} | Heat: $club.heat</p>\n  <p id="banner">Door ready.</p>\n\n  <div id="vip-lounge" if="$vip-open == true"><p style="color:#4ade80;">● VIP Open</p></div>\n\n  <input id="guest-input" type="text" bind="$guest-name" placeholder="Guest name..." />\n  <button id="admit-btn">Admit</button>\n  <button id="toggle-vip-btn">Close VIP</button>\n\n  <each item="member" in="$crew">\n    <div class="card"><strong>$member</strong> — VIP</div>\n  </each>\n\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 24px; }\n    #hud { color: #34e89e; font-weight: 600; }\n    .card { background: #0e0e11; border: 1px solid #222; padding: 10px 14px; border-radius: 8px; margin: 8px 0; }\n    input { padding: 8px 12px; border-radius: 8px; border: 1px solid #2a2a32; background: #0a0a0c; color: #fff; }\n    button { background: #fff; color: #000; border: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; margin: 4px; cursor: pointer; }\n    #admit-btn:click { call: admit-guest(); }\n    #guest-input:enter { call: admit-guest(); }\n    #toggle-vip-btn:click {\n      @if ($vip-open == true) { $vip-open: false; #toggle-vip-btn { content: "Open VIP"; } }\n      @else { $vip-open: true; #toggle-vip-btn { content: "Close VIP"; } }\n    }\n  </style>\n</body>\n</html>` },
+      { id: "email", file: "promo_email.hny", label: "VIP Promo Email", mode: "email", code: `<!DOCTYPE html+>\n<html>\n<head>\n  <title>Underlisted X — VIP Invite</title>\n</head>\n<body>\n  <const brand="Underlisted X" venue="Club Velvet" />\n  <var guest="Leon" cover="45.50" />\n  <array perks="Priority VIP Entry, Backstage Meet & Greet, Limited Drop" />\n\n  <header class="hero">\n    <h1>$brand Presents: $venue</h1>\n    <p>Hey $guest, your VIP pass is reserved (Cover: \\$$cover).</p>\n  </header>\n\n  <section class="card">\n    <h2>Included Tonight</h2>\n    <each item="perk" in="$perks">\n      <p class="perk">• $perk</p>\n    </each>\n    <button class="cta" href="https://underlisted-x.com">Claim VIP Pass</button>\n  </section>\n\n  <style>\n    body { background: #000000; color: #fafafa; font-family: Arial, sans-serif; }\n    .hero { background: #0c0c0f; color: #34e89e; padding: 24px; text-align: center; }\n    .card { background: #08080a; color: #ffffff; padding: 20px; }\n    .perk { color: #a1a1aa; }\n    .cta { background: #ffffff; color: #000000; padding: 11px 22px; border-radius: 999px; text-decoration: none; font-weight: bold; display: inline-block; }\n  </style>\n</body>\n</html>` },
+      { id: "clicker", file: "clicker.hny", label: "Mini Clicker Game", code: `<!DOCTYPE html+>\n<html>\n<body>\n  <var honey="0" power="1" cost="10" />\n  <h1>Honey Clicker</h1>\n  <p id="score">Honey: $honey (Power: $power/tap)</p>\n  <button id="tap-btn">Harvest +$power</button>\n  <button id="upgrade-btn">Upgrade ($cost)</button>\n  <p id="tip">Tap Harvest to start.</p>\n  <style>\n    body { background: #000; color: #fff; font-family: -apple-system, sans-serif; padding: 28px; text-align: center; }\n    #score { font-size: 22px; color: #34e89e; font-weight: 600; }\n    button { background: #fff; color: #000; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 600; margin: 6px; cursor: pointer; }\n    #tap-btn:click { $honey: calc($honey + $power); }\n    #upgrade-btn:click {\n      @if ($honey >= $cost) {\n        $honey: calc($honey - $cost); $power: calc($power + 1); $cost: calc($cost * 2);\n        #tip { color: #4ade80; content: "Upgraded power."; }\n      } @else {\n        #tip { color: #f87171; content: "Need more honey."; }\n      }\n    }\n  </style>\n</body>\n</html>` },
+      { id: "todo", file: "tasks.htmp", label: "Crew Task Board", code: `<!DOCTYPE html+>\n<html>\n<body>\n  <var new-task="" />\n  <array tasks="Launch HTML+, Build Web IDE, Ship HoneyCode APK" />\n  <h1>Tasks ({len($tasks)})</h1>\n  <input id="task-in" type="text" bind="$new-task" placeholder="Add a task..." />\n  <button id="add-btn">Add</button>\n  <each item="t" in="$tasks"><div class="row">☐ $t</div></each>\n  <style>\n    body { background: #000; color: #fafafa; font-family: -apple-system, sans-serif; padding: 24px; }\n    .row { background: #0d0d10; border: 1px solid #222; padding: 10px 14px; border-radius: 8px; margin: 8px 0; }\n    input { padding: 8px 12px; border-radius: 8px; border: 1px solid #2a2a32; background: #0a0a0c; color: #fff; }\n    button { background: #fff; color: #000; border: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; cursor: pointer; }\n    #add-btn:click { @if (len($new-task) > 0) { $tasks: add($new-task); $new-task: ""; } }\n  </style>\n</body>\n</html>` }
+    ];
+
+    const MISSIONS = [
+      {
+        title: "1. First 5-Line App",
+        desc: "Store a value in <var>, show $cash, and make #earn:click add 50.",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <!-- Step 1: Add <var cash="500" /> -->\n\n  <p id="hud">Cash: \\$$cash</p>\n  <button id="earn">Add \\$50</button>\n\n  <style>\n    body { background: #000; color: #fff; font-family: sans-serif; padding: 24px; }\n    button { background: #fff; color: #000; border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; }\n    /* Step 3: Add #earn:click { $cash: calc($cash + 50); } */\n  </style>\n</body>\n</html>`,
+        steps: [
+          { label: "Declare <var cash=\"500\" />", test: (s) => /<var\b[^>]*\bcash=/.test(s), insert: `  <var cash="500" />\n` },
+          { label: "Show $cash in HTML", test: (s) => /\$cash\b/.test(s), insert: `  <p id="hud">Cash: \\$$cash</p>\n` },
+          { label: "Wire #earn:click + calc()", test: (s) => /#earn:click\s*\{[\s\S]*\$cash\s*:\s*calc\(/.test(s), insert: `    #earn:click { $cash: calc($cash + 50); }\n` }
+        ]
+      },
+      {
+        title: "2. Rules (@if / @else)",
+        desc: "Check @if ($cash >= 25) before spending, with an @else warning.",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <var cash="30" />\n  <p id="hud">Cash: \\$$cash</p>\n  <p id="msg">Ready.</p>\n  <button id="buy">Buy (\\$25)</button>\n\n  <style>\n    body { background: #000; color: #fff; font-family: sans-serif; padding: 24px; }\n    button { background: #fff; color: #000; border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; }\n    #buy:click {\n      /* Add @if ($cash >= 25) { ... } @else { ... } */\n    }\n  </style>\n</body>\n</html>`,
+        steps: [
+          { label: "Check @if ($cash >= 25)", test: (s) => /@if\s*\([^)]*\$cash/.test(s), insert: `      @if ($cash >= 25) {\n        $cash: calc($cash - 25);\n        #msg { color: #4ade80; content: "Purchased."; }\n      } @else {\n        #msg { color: #f87171; content: "Not enough cash."; }\n      }\n` },
+          { label: "Add @else fallback", test: (s) => /@else\s*\{/.test(s), insert: `      @else { #msg { color: #f87171; content: "Not enough cash."; } }\n` }
+        ]
+      },
+      {
+        title: "3. Arrays & <each>",
+        desc: "Create a list with <array> and render each item with <each>.",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <!-- Step 1: <array crew="Veronica, Leon, Bryce" /> -->\n  <h1>VIP List</h1>\n  <!-- Step 2: <each item="member" in="$crew"><p>$member</p></each> -->\n  <style>body { background: #000; color: #fff; font-family: sans-serif; padding: 24px; }</style>\n</body>\n</html>`,
+        steps: [
+          { label: "Declare <array crew=\"...\" />", test: (s) => /<array\b[^>]*\bcrew=/.test(s), insert: `  <array crew="Veronica, Leon, Bryce" />\n` },
+          { label: "Loop with <each>", test: (s) => /<each\b[^>]*\bin=["']\$?crew["']/.test(s), insert: `  <each item="member" in="$crew">\n    <p>• $member</p>\n  </each>\n` }
+        ]
+      },
+      {
+        title: "4. Functions (<function>)",
+        desc: "Define <function name=\"bonus\"> and call it from #go:click.",
+        starter: `<!DOCTYPE html+>\n<html>\n<body>\n  <var score="0" />\n  <!-- Step 1: <function name="bonus">...</function> -->\n  <p id="hud">Score: $score</p>\n  <button id="go">Run Bonus</button>\n  <style>\n    body { background: #000; color: #fff; font-family: sans-serif; padding: 24px; }\n    button { background: #fff; color: #000; border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; }\n    #go:click { /* Step 2: call: bonus(); */ }\n  </style>\n</body>\n</html>`,
+        steps: [
+          { label: "Declare <function name=\"bonus\">", test: (s) => /<(?:function|fn)\b[^>]*\bname=["']bonus["']/.test(s), insert: `  <function name="bonus">\n    $score: calc($score + 100);\n  </function>\n` },
+          { label: "Call with call: bonus();", test: (s) => /call\s*:\s*bonus\s*\(/.test(s), insert: `    call: bonus();\n` }
+        ]
+      },
+      {
+        title: "5. HTML Email Build",
+        desc: "Switch to the Email tab to compile zero-<script> table HTML.",
+        starter: TEMPLATES[2].code,
+        steps: [
+          { label: "Use <const> for brand", test: (s) => /<const\b/.test(s), insert: `  <const brand="Underlisted X" />\n` },
+          { label: "Open Email preview tab", test: () => previewMode === "email", insert: "" }
+        ]
+      }
+    ];
+
+    const codeEl = document.getElementById("code");
+    const gutterEl = document.getElementById("gutter");
+    const sidebar = document.getElementById("sidebar");
+    const sbTitle = document.getElementById("sbTitle");
+    const sbBody = document.getElementById("sbBody");
+    const panes = document.getElementById("panes");
+    const previewPane = document.getElementById("previewPane");
+    const previewFrame = document.getElementById("previewFrame");
+    const consoleView = document.getElementById("consoleView");
+    const previewMeta = document.getElementById("previewMeta");
+    const diagText = document.getElementById("diagText");
+    const btnAutofix = document.getElementById("btnAutofix");
+    const lineCoachText = document.getElementById("lineCoachText");
+    const cursorPos = document.getElementById("cursorPos");
+    const tbFile = document.getElementById("tbFile");
+    const activeTabName = document.getElementById("activeTabName");
+
+    let sidebarTab = "explorer"; // explorer | school | guide
+    let activeTemplateId = "beginner";
+    let previewMode = "web";
+    let missionIdx = 0;
+    let activeFix = null;
+    let lastCompiledHtml = "";
+
+    function parseTyped(raw) {
+      const t = String(raw || "").trim();
+      if (t === "true") return { val: true, type: "bool" };
+      if (t === "false") return { val: false, type: "bool" };
+      if (/^-?\d+$/.test(t)) return { val: parseInt(t, 10), type: "int" };
+      if (/^-?\d+\.\d+$/.test(t)) return { val: parseFloat(t), type: "float" };
+      return { val: raw, type: "string" };
+    }
+
+    function extractStateAndMeta(src) {
+      const state = {}, types = {}, consts = new Set(), ids = [], buttons = [];
+      for (const m of src.matchAll(/<(var|const)\b([^>]*?)\/?>/gi)) {
+        const isConst = m[1].toLowerCase() === "const";
+        for (const a of m[2].matchAll(/\b([a-zA-Z_][a-zA-Z0-9_-]*)=["']([^"']*)["']/g)) {
+          if (["type","scope","atomic","simd","readonly","id","class"].includes(a[1])) continue;
+          const p = parseTyped(a[2]);
+          state[a[1]] = p.val; types[a[1]] = p.type;
+          if (isConst) consts.add(a[1]);
+        }
+      }
+      for (const m of src.matchAll(/<array\b([^>]*?)\/?>/gi)) {
+        for (const a of m[1].matchAll(/\b([a-zA-Z_][a-zA-Z0-9_-]*)=["']([^"']*)["']/g)) {
+          state[a[1]] = a[2].split(",").map(x => x.trim()).filter(Boolean);
+          types[a[1]] = "array";
+        }
+      }
+      for (const m of src.matchAll(/<object\b([^>]*?)\/?>/gi)) {
+        const attrs = m[1];
+        const idm = attrs.match(/\bid=["']([^"']+)["']/i);
+        const bare = !idm && attrs.match(/^\s*([a-zA-Z_][a-zA-Z0-9_-]*)(?!\s*=)/);
+        const objName = idm ? idm[1] : (bare ? bare[1] : null);
+        if (!objName) continue;
+        const obj = {};
+        for (const a of attrs.matchAll(/\b([a-zA-Z_][a-zA-Z0-9_-]*)=["']([^"']*)["']/g)) {
+          if (a[1] === "id" || a[1] === "scope") continue;
+          obj[a[1]] = parseTyped(a[2]).val;
+        }
+        state[objName] = obj; types[objName] = "object";
+      }
+      for (const m of src.matchAll(/<([a-zA-Z][a-zA-Z0-9_-]*)[^>]*?\bid=["']([^"']+)["']/g)) {
+        ids.push({ tag: m[1].toLowerCase(), id: m[2] });
+        if (m[1].toLowerCase() === "button") buttons.push(m[2]);
+      }
+      return { state, types, consts, ids, buttons };
+    }
+
+    function getPath(obj, k) {
+      if (k.includes(".")) { const [a, b] = k.split("."); return obj[a] && obj[a][b] !== undefined ? obj[a][b] : undefined; }
+      return obj[k];
+    }
+
+    function interpStatic(text, state) {
+      return String(text)
+        .replace(/\\\$/g, "\u0000")
+        .replace(/\{\$?([a-zA-Z_][a-zA-Z0-9_.-]*(?:\([^}]*\))?)\}/g, (_, expr) => {
+          if (expr.startsWith("len(")) { const k = expr.slice(4, -1).replace(/^\$/, "").trim(); return state[k] ? state[k].length : 0; }
+          const v = getPath(state, expr); return v !== undefined ? v : "";
+        })
+        .replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)/g, (_, k) => { const v = getPath(state, k); return v !== undefined ? v : "$" + k; })
+        .replace(/\u0000/g, "$");
+    }
+
+    function hnyLogicToJs(cssBody) {
+      let js = cssBody
+        .replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")
+        .replace(/\bcalc\(([^)]+)\)/g, "($1)")
+        .replace(/\bcall\(\s*([a-zA-Z0-9_-]+)\s*(?:,\s*([^)]+))?\)/g, (_, fn, args) => `$F[${JSON.stringify(fn)}](${args || ""})`)
+        .replace(/\bcall\s*:\s*([a-zA-Z0-9_-]+)\s*\(([^)]*)\)\s*;/g, (_, fn, args) => `$F[${JSON.stringify(fn)}](${args});`)
+        .replace(/\breturn\s*:\s*([^;]+);/g, "return $1;")
+        .replace(/@after\(\s*(\d+(?:\.\d+)?)(ms|s)\s*\)\s*\{/g, (_, n, u) => `setTimeout(()=>{/*ms:${u==='ms'?n:n*1000}*/`)
+        .replace(/@else\s+if\s*\(/g, "} else if (")
+        .replace(/@if\s*\(/g, "if (")
+        .replace(/@else\s*\{/g, "else {");
+      js = js.replace(/setTimeout\(\(\)=>\{\/\*ms:(\d+)\*\/([\s\S]*?)\}/g, "setTimeout(()=>{$2}, $1)");
+      js = js.replace(/([#.][a-zA-Z0-9_-]+)\s*\{([^{}]+)\}/g, (_, sel, inner) => {
+        const lines = [];
+        for (const decl of inner.split(";")) {
+          const idx = decl.indexOf(":"); if (idx === -1) continue;
+          const prop = decl.slice(0, idx).trim(), val = decl.slice(idx + 1).trim();
+          if ((prop === "content" || prop === "display") && /^["']/.test(val)) lines.push(`_el.removeAttribute('data-hny-text'); _el.textContent = $interp(${val});`);
+          else lines.push(`_el.style.setProperty(${JSON.stringify(prop)}, ${/^["']/.test(val) ? val : JSON.stringify(val)});`);
+        }
+        return `document.querySelectorAll(${JSON.stringify(sel)}).forEach(_el=>{ ${lines.join(" ")} });`;
+      });
+      js = js.replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)\s*:\s*add\(\s*([^)]+)\s*\)\s*;/g, (_, k, v) =>
+        `{ const _a = Array.isArray($get(${JSON.stringify(k)})) ? [...$get(${JSON.stringify(k)})] : []; _a.push(${v}); $set(${JSON.stringify(k)}, _a); }`
+      );
+      js = js.replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)\s*:\s*add\s+([^;]+);/g, (_, k, v) =>
+        `{ const _a = Array.isArray($get(${JSON.stringify(k)})) ? [...$get(${JSON.stringify(k)})] : []; _a.push(${v}); $set(${JSON.stringify(k)}, _a); }`
+      );
+      js = js.replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)\s*:\s*([^;]+);/g, (_, k, v) => `$set(${JSON.stringify(k)}, ${v});`);
+      js = js.replace(/\$([a-zA-Z_][a-zA-Z0-9_.-]*)/g, (_, k) => `$get(${JSON.stringify(k)})`);
+      return js;
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function escStyle(css) { return String(css).replace(/<\/style/gi, "<\\/style"); }
+    function escScriptJson(obj) { return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026"); }
+    function sanitizePreviewHtml(html) {
+      return String(html)
+        .replace(/<\s*(?:script|iframe|object|embed|base)\b[\s\S]*?(?:<\/\s*(?:script|iframe|object|embed)\s*>|\/>)/gi, "")
+        .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+        .replace(/\b(href|src|action)\s*=\s*(["'])\s*(?:javascript|vbscript|data)\s*:[\s\S]*?\2/gi, '$1="#"');
+    }
+
+    function compileWeb(src) {
+      const { state, consts } = extractStateAndMeta(src);
+      const styles = [], events = [], fns = [];
+      let body = src.replace(/<(?:function|fn)\b([^>]*)>([\s\S]*?)<\/(?:function|fn)>/gi, (_, attrs, inner) => {
+        const nm = (attrs.match(/\bname=["']([^"']+)["']/) || [])[1];
+        const params = ((attrs.match(/\bargs=["']([^"']+)["']/) || [])[1] || "").split(",").map(s => s.trim().replace(/^\$/, "")).filter(Boolean);
+        if (nm) fns.push({ name: nm, params, body: inner });
+        return "";
+      });
+      body = body.replace(/<(style|rules)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, tag, css) => {
+        let rest = css; const evRe = /([#.\w-]+):(click|enter|input|submit)\s*\{/g; let m;
+        while ((m = evRe.exec(rest)) !== null) {
+          const start = m.index; let i = m.index + m[0].length, depth = 1;
+          while (i < rest.length && depth > 0) { if (rest[i] === "{") depth++; else if (rest[i] === "}") depth--; i++; }
+          events.push({ sel: m[1], ev: m[2], body: rest.slice(m.index + m[0].length, i - 1) });
+          rest = rest.slice(0, start) + rest.slice(i); evRe.lastIndex = start;
+        }
+        if (tag.toLowerCase() === "style") styles.push(rest);
+        return "";
+      });
+      body = body.replace(/<!DOCTYPE\s+(?:html\+|honey)>/gi, "").replace(/<\/?(?:html|head|body)\b[^>]*>/gi, "").replace(/<title>[\s\S]*?<\/title>/gi, "").replace(/<(?:var|const|array|object|link|fetch|route)\b[^>]*\/?>/gi, "");
+      body = sanitizePreviewHtml(body);
+      body = body.replace(/<each\b[^>]*\bitem=["']([^"']+)["'][^>]*\bin=["']\$?([^"']+)["'][^>]*>([\s\S]*?)<\/each>/gi, (_, iv, lv, tpl) => {
+        const arr = Array.isArray(state[lv]) ? state[lv] : [];
+        return `<div data-hny-each="${escHtml(lv)}" data-hny-item="${escHtml(iv)}" data-hny-tpl="${encodeURIComponent(tpl)}">` + arr.map(v => tpl.replace(new RegExp("\\$" + iv + "\\b", "g"), escHtml(v))).join("") + `</div>`;
+      });
+      body = body.replace(/\bbind=["']\$?([^"']+)["']/g, 'data-hny-bind="$1"');
+      body = body.replace(/\bif=["']([^"']+)["']/g, (_, cond) => `data-hny-if="${escHtml(cond)}"`);
+      body = body.replace(/(<(?:p|h[1-6]|span|div|strong|button|li)\b[^>]*>)([^<]*?(?:\$[a-zA-Z_]|\{len\()[^<]*)(<\/(?:p|h[1-6]|span|div|strong|button|li)>)/gi,
+        (_, open, txt, close) => open.replace(/>$/, ` data-hny-text="${escHtml(txt)}">`) + escHtml(interpStatic(txt, state)) + close
+      );
+      const fnCode = fns.map(f => {
+        let js = hnyLogicToJs(f.body).replace(/<\/script/gi, "<\\/script");
+        for (const p of f.params) js = js.replace(new RegExp(`\\$get\\(${JSON.stringify(p)}\\)`, "g"), p);
+        return `  $F[${escScriptJson(f.name)}] = function(${f.params.join(", ")}) {\n${js}\n  };`;
+      }).join("\n");
+      const evCode = events.map(e => {
+        const js = hnyLogicToJs(e.body).replace(/<\/script/gi, "<\\/script");
+        if (e.ev === "enter") return `  document.querySelectorAll(${escScriptJson(e.sel)}).forEach(el=>el.addEventListener('keydown', e=>{ if(e.key==='Enter'){ ${js} } }));`;
+        return `  document.querySelectorAll(${escScriptJson(e.sel)}).forEach(el=>el.addEventListener('${e.ev}', ()=>{ ${js} }));`;
+      }).join("\n");
+      return `<!DOCTYPE html><html><head><meta charset="utf-8" /><style>${escStyle(styles.join("\n"))}</style></head><body>${body}<script>(function(){const $S=${escScriptJson(state)};const $C=new Set(${escScriptJson([...consts])});const $F={};function $esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}function $get(k){if(k.includes('.')){const [a,b]=k.split('.');return ($S[a]&&$S[a][b]!==undefined)?$S[a][b]:'';}return $S[k];}function $set(k,v){const r=k.split('.')[0];if($C.has(r))return;if(k.includes('.')){const [a,b]=k.split('.');if(!$S[a])$S[a]={};$S[a][b]=v;}else{$S[k]=v;}$refresh();}function len(x){return x?x.length:0;}function round(x){return Math.round(Number(x)||0);}function $atom(s){s=s.trim();if(s==='true')return true;if(s==='false')return false;if(/^-?\\d+(?:\\.\\d+)?$/.test(s))return Number(s);if((s.startsWith('"')&&s.endsWith('"'))||(s.startsWith("'")&&s.endsWith("'")))return s.slice(1,-1);if(s.startsWith('$'))return $get(s.slice(1));return $get(s)!==undefined?$get(s):s;}function $evalIf(expr){const m=expr.trim().match(/^(.+?)(==|!=|>=|<=|>|<)(.+)$/);if(!m)return Boolean($atom(expr));const a=$atom(m[1]),b=$atom(m[3]);switch(m[2]){case '==':return a==b;case '!=':return a!=b;case '>=':return Number(a)>=Number(b);case '<=':return Number(a)<=Number(b);case '>':return Number(a)>Number(b);case '<':return Number(a)<Number(b);}return false;}function $interp(s){return String(s).replace(/\\\\\\$/g,'\\u0000').replace(/\\{\\$?([a-zA-Z0-9_.-]+(?:\\([^}]*\\))?)\\}/g,(_,e)=>{if(e.startsWith('len(')){const v=e.slice(4,-1).replace(/^\\$/,'').trim();const x=$get(v);return x?x.length:0;}const val=$get(e);return val!==undefined?val:'';}).replace(/\\$([a-zA-Z_][a-zA-Z0-9_.-]*)/g,(_,k)=>{const val=$get(k);return val!==undefined?val:'$'+k;}).replace(/\\u0000/g,'$');}function $refresh(){document.querySelectorAll('[data-hny-text]').forEach(el=>{el.textContent=$interp(el.getAttribute('data-hny-text'));});document.querySelectorAll('[data-hny-bind]').forEach(el=>{const k=el.getAttribute('data-hny-bind');if(document.activeElement!==el)el.value=$get(k)??'';});document.querySelectorAll('[data-hny-if]').forEach(el=>{el.style.display=$evalIf(el.getAttribute('data-hny-if'))?'':'none';});document.querySelectorAll('[data-hny-each]').forEach(el=>{const arr=$get(el.getAttribute('data-hny-each'))||[];const iv=el.getAttribute('data-hny-item');const tpl=decodeURIComponent(el.getAttribute('data-hny-tpl'));el.innerHTML=arr.map(v=>tpl.replace(new RegExp('\\\\$'+iv+'\\\\b','g'),$esc(v))).join('');});}document.querySelectorAll('[data-hny-bind]').forEach(el=>el.addEventListener('input',()=>$set(el.getAttribute('data-hny-bind'),el.value)));${fnCode}\n${evCode}\n$refresh();})();<\/script></body></html>`;
+    }
+
+    function compileEmail(src) {
+      const { state } = extractStateAndMeta(src);
+      const cssRules = {};
+      let body = src.replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gi, (_, css) => {
+        for (const m of css.matchAll(/([#.\w-]+)\s*\{([^{}]+)\}/g)) cssRules[m[1].trim()] = m[2].trim().replace(/\s+/g, " ");
+        return "";
+      }).replace(/<(?:rules|test)\b[^>]*>[\s\S]*?<\/(?:rules|test)>/gi, "");
+      body = body.replace(/<!DOCTYPE\s+(?:html\+|honey)>/gi, "").replace(/<\/?(?:html|head|body)\b[^>]*>/gi, "").replace(/<title>[\s\S]*?<\/title>/gi, "")
+        .replace(/<(?:var|const|array|object|db|file|function|fn|link|fetch|route)\b[\s\S]*?(?:\/>|<\/(?:function|fn)>)/gi, "");
+      body = sanitizePreviewHtml(body)
+        .replace(/<each\b[^>]*\bitem=["']([^"']+)["'][^>]*\bin=["']\$?([^"']+)["'][^>]*>([\s\S]*?)<\/each>/gi, (_, iv, lv, tpl) => {
+          const arr = Array.isArray(state[lv]) ? state[lv] : [];
+          return arr.map(v => tpl.replace(new RegExp("\\$" + iv + "\\b", "g"), escHtml(v))).join("\n");
+        });
+      body = interpStatic(body, state).replace(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi, "<a$1>$2</a>");
+      body = body.replace(/<([a-zA-Z0-9-]+)([^>]*?)\bclass=["']([^"']+)["']([^>]*)>/g, (full, tag, pre, cls, post) => {
+        const inline = cls.split(/\s+/).map(c => cssRules["." + c] || "").filter(Boolean).join(" ");
+        return inline ? `<${tag}${pre} style="${escHtml(inline)}"${post}>` : full;
+      });
+      return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="UTF-8" /></head><body style="margin:0;padding:24px 12px;${escHtml(cssRules.body || "background:#000;color:#fff;font-family:Arial,sans-serif;")}"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="max-width:600px;width:100%;"><tr><td>${body}</td></tr></table></td></tr></table></body></html>`;
+    }
+
+    function renderSidebar() {
+      sbBody.innerHTML = "";
+      if (sidebarTab === "explorer") {
+        sbTitle.textContent = "Explorer";
+        const sec = document.createElement("div");
+        sec.className = "sb-section";
+        sec.textContent = "Starter Templates";
+        sbBody.appendChild(sec);
+        for (const t of TEMPLATES) {
+          const b = document.createElement("button");
+          b.className = "sb-item" + (t.id === activeTemplateId ? " active" : "");
+          const ext = t.file.endsWith(".htmp") ? ".htmp" : ".hny";
+          b.innerHTML = `<span>${t.file}</span><span style="font-size:10.5px;color:#52525b;">${ext}</span>`;
+          b.title = t.label;
+          b.onclick = () => {
+            activeTemplateId = t.id;
+            tbFile.textContent = t.file;
+            activeTabName.textContent = t.file;
+            codeEl.value = t.code;
+            setPreviewMode(t.mode || "web");
+            onCodeChanged();
+            renderSidebar();
+          };
+          sbBody.appendChild(b);
+        }
+      } else if (sidebarTab === "school") {
+        sbTitle.textContent = "School Mode";
+        const m = MISSIONS[missionIdx];
+        const card = document.createElement("div");
+        card.className = "sb-card";
+        let stepsHtml = "";
+        for (const st of m.steps) {
+          const ok = st.test(codeEl.value);
+          stepsHtml += `<div class="step-row ${ok ? "done" : ""}"><span>${ok ? "✓" : "○"}</span><span>${st.label}</span></div>`;
+        }
+        card.innerHTML = `<h4>${m.title}</h4><p>${m.desc}</p>${stepsHtml}<div class="sb-btn-row"><button class="sb-btn primary" id="sbHint">Insert Step</button><button class="sb-btn" id="sbNext">Next →</button></div>`;
+        sbBody.appendChild(card);
+        card.querySelector("#sbHint").onclick = () => {
+          const next = m.steps.find(st => !st.test(codeEl.value));
+          if (!next) return;
+          if (!next.insert) { setPreviewMode("email"); return; }
+          insertAtCursor(next.insert);
+        };
+        card.querySelector("#sbNext").onclick = () => loadMission((missionIdx + 1) % MISSIONS.length);
+
+        const sec = document.createElement("div");
+        sec.className = "sb-section";
+        sec.textContent = "All Missions";
+        sbBody.appendChild(sec);
+        MISSIONS.forEach((ms, idx) => {
+          const b = document.createElement("button");
+          b.className = "sb-item" + (idx === missionIdx ? " active" : "");
+          b.textContent = ms.title;
+          b.onclick = () => loadMission(idx);
+          sbBody.appendChild(b);
+        });
+      } else if (sidebarTab === "guide") {
+        sbTitle.textContent = "Guided Next Steps";
+        const { state, ids, buttons } = extractStateAndMeta(codeEl.value);
+        const firstVar = Object.keys(state)[0] || "cash";
+        const firstBtn = buttons[0] || "earn";
+        const firstHud = (ids.find(x => x.tag === "p" || x.tag === "h1") || { id: "status" }).id;
+        const actions = [
+          { label: "Store a Value (<var>)", insert: `\n  <var score="0" />\n` },
+          { label: "Add a Button", insert: `\n  <button id="action-btn">Click Me</button>\n` },
+          { label: `When #${firstBtn} clicked`, insert: `\n    #${firstBtn}:click { $${firstVar}: calc($${firstVar} + 10); }\n` },
+          { label: `Update $${firstVar} (+50)`, insert: ` $${firstVar}: calc($${firstVar} + 50); ` },
+          { label: `Change #${firstHud} text`, insert: ` #${firstHud} { content: "Updated."; } ` },
+          { label: `Add @if ($${firstVar} >= 25)`, insert: `\n      @if ($${firstVar} >= 25) {\n        #${firstHud} { content: "Allowed."; }\n      } @else {\n        #${firstHud} { content: "Not enough."; }\n      }\n` },
+          { label: "Add 3s Timer (@after)", insert: `\n      @after(3s) { #${firstHud} { content: "Ready."; } }\n` },
+          { label: "Repeat List (<each>)", insert: `\n  <each item="item" in="$crew">\n    <p>$item</p>\n  </each>\n` }
+        ];
+        for (const a of actions) {
+          const b = document.createElement("button");
+          b.className = "sb-item";
+          b.textContent = a.label;
+          b.onclick = () => insertAtCursor(a.insert);
+          sbBody.appendChild(b);
+        }
+      }
+    }
+
+    function setSidebar(tab) {
+      if (sidebarTab === tab && !sidebar.classList.contains("collapsed")) {
+        sidebar.classList.add("collapsed");
+        document.querySelectorAll(".act-btn").forEach(b => b.classList.remove("active"));
+        return;
+      }
+      sidebarTab = tab;
+      sidebar.classList.remove("collapsed");
+      document.getElementById("actExplorer").classList.toggle("active", tab === "explorer");
+      document.getElementById("actSchool").classList.toggle("active", tab === "school");
+      document.getElementById("actGuide").classList.toggle("active", tab === "guide");
+      renderSidebar();
+    }
+
+    function loadMission(idx) {
+      missionIdx = idx;
+      tbFile.textContent = `mission_${idx + 1}.hny`;
+      activeTabName.textContent = `mission_${idx + 1}.hny`;
+      codeEl.value = MISSIONS[idx].starter;
+      onCodeChanged();
+      renderSidebar();
+    }
+
+    function insertAtCursor(txt) {
+      const s = codeEl.selectionStart || 0, e = codeEl.selectionEnd || 0;
+      codeEl.value = codeEl.value.slice(0, s) + txt + codeEl.value.slice(e);
+      codeEl.selectionStart = codeEl.selectionEnd = s + txt.length;
+      codeEl.focus();
+      onCodeChanged();
+    }
+
+    function runCoachDiagnostics(src) {
+      const { consts } = extractStateAndMeta(src);
+      activeFix = null;
+      for (const c of consts) {
+        if (new RegExp(`\\$${c}\\s*:`).test(src)) {
+          activeFix = { label: `Make $${c} <var>`, apply: (s) => s.replace(/<const\b/, "<var") };
+          return { level: "err", msg: `✕ $${c} is locked with <const>` };
+        }
+      }
+      const m = src.match(/(\$[a-zA-Z_][a-zA-Z0-9_.-]*\s*:\s*)(\$[a-zA-Z_][a-zA-Z0-9_.-]*\s*[+\-*/]\s*[^;]+);/);
+      if (m && !m[2].includes("calc(")) {
+        activeFix = { label: "Wrap in calc()", apply: (s) => s.replace(m[0], `${m[1]}calc(${m[2].trim()});`) };
+        return { level: "warn", msg: "⚠ Wrap math inside calc(...)" };
+      }
+      const opens = (src.match(/\{/g) || []).length, closes = (src.match(/\}/g) || []).length;
+      if (opens > closes) {
+        activeFix = { label: "Add '}'", apply: (s) => s + "\n}" };
+        return { level: "err", msg: `✕ ${opens - closes} unclosed '{'` };
+      }
+      return { level: "ok", msg: "✓ 0 Errors" };
+    }
+
+    function updateCursorAndCoach() {
+      const pos = codeEl.selectionStart || 0;
+      const before = codeEl.value.slice(0, pos).split("\n");
+      const ln = before.length, col = before[before.length - 1].length + 1;
+      cursorPos.textContent = `Ln ${ln}, Col ${col}`;
+      const line = (codeEl.value.split("\n")[ln - 1] || "").trim();
+      let tip = "Pure HTML + CSS";
+      if (line.startsWith("<var ")) tip = "Declares reactive variable(s) usable with $name";
+      else if (line.startsWith("<const ")) tip = "Locks compile-time constant(s)";
+      else if (line.startsWith("<array ")) tip = "Declares a reactive list for <each>";
+      else if (line.startsWith("<function ") || line.startsWith("<fn ")) tip = "Defines a reusable function in CSS logic";
+      else if (line.includes(":click")) tip = "Runs when this element is clicked";
+      else if (line.includes("@if")) tip = "Runs only when condition is true";
+      else if (line.includes("content:") || line.includes("display:")) tip = "Updates the element's text content or CSS layout";
+      else if (line.includes("calc(")) tip = "Computes math and updates the $variable";
+      lineCoachText.textContent = tip;
+    }
+
+    function refreshPreview() {
+      const src = codeEl.value;
+      if (previewMode === "web") {
+        lastCompiledHtml = compileWeb(src);
+        previewFrame.style.display = "block"; consoleView.style.display = "none";
+        previewFrame.srcdoc = lastCompiledHtml;
+        previewMeta.textContent = `${(lastCompiledHtml.length / 1024).toFixed(1)} KB`;
+      } else if (previewMode === "email") {
+        lastCompiledHtml = compileEmail(src);
+        previewFrame.style.display = "block"; consoleView.style.display = "none";
+        previewFrame.srcdoc = lastCompiledHtml;
+        previewMeta.textContent = `Table Email · Zero <script>`;
+      } else {
+        const { state, types, consts } = extractStateAndMeta(src);
+        previewFrame.style.display = "none"; consoleView.style.display = "block";
+        const stateLines = Object.keys(state).map(k => `  ${consts.has(k) ? "[const]" : "[var]  "} $${k} (${types[k]}) = ${JSON.stringify(state[k])}`).join("\n") || "  (none)";
+        lastCompiledHtml = compileWeb(src);
+        consoleView.textContent = `STATE\n${stateLines}\n\nCOMPILED HTML\n${lastCompiledHtml}`;
+        previewMeta.textContent = "Inspector";
+      }
+      if (sidebarTab === "school" || sidebarTab === "guide") renderSidebar();
+    }
+
+    function onCodeChanged() {
+      const src = codeEl.value;
+      const lines = src.split("\n").length;
+      let g = ""; for (let i = 1; i <= lines; i++) g += i + (i < lines ? "\n" : "");
+      gutterEl.textContent = g;
+      const d = runCoachDiagnostics(src);
+      diagText.textContent = d.msg;
+      diagText.className = d.level === "err" ? "status-err" : d.level === "warn" ? "status-warn" : "status-ok";
+      if (activeFix) { btnAutofix.style.display = "inline-block"; btnAutofix.textContent = activeFix.label; }
+      else { btnAutofix.style.display = "none"; }
+      updateCursorAndCoach();
+      refreshPreview();
+    }
+
+    function setPreviewMode(m) {
+      previewMode = m;
+      document.getElementById("tabWeb").classList.toggle("active", m === "web");
+      document.getElementById("tabEmail").classList.toggle("active", m === "email");
+      document.getElementById("tabConsole").classList.toggle("active", m === "console");
+      refreshPreview();
+    }
+
+    document.getElementById("actExplorer").onclick = () => setSidebar("explorer");
+    document.getElementById("actSchool").onclick = () => { setSidebar("school"); if (tbFile.textContent.indexOf("mission_") !== 0) loadMission(missionIdx); };
+    document.getElementById("actGuide").onclick = () => setSidebar("guide");
+    const btnCloseSidebar = document.getElementById("btnCloseSidebar");
+    if (btnCloseSidebar) btnCloseSidebar.onclick = () => sidebar.classList.add("collapsed");
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "b") {
+        e.preventDefault();
+        sidebar.classList.toggle("collapsed");
+      } else if (e.key === "Escape" && window.innerWidth <= 860 && !sidebar.classList.contains("collapsed")) {
+        sidebar.classList.add("collapsed");
+      }
+    });
+    panes.addEventListener("pointerdown", () => {
+      if (window.innerWidth <= 860 && !sidebar.classList.contains("collapsed")) sidebar.classList.add("collapsed");
+    });
+    document.getElementById("tabWeb").onclick = () => setPreviewMode("web");
+    document.getElementById("tabEmail").onclick = () => setPreviewMode("email");
+    document.getElementById("tabConsole").onclick = () => setPreviewMode("console");
+    document.getElementById("btnTogglePreview").onclick = () => {
+      const hidden = previewPane.style.display === "none";
+      previewPane.style.display = hidden ? "flex" : "none";
+      panes.classList.toggle("no-preview", !hidden);
+    };
+    btnAutofix.onclick = () => { if (!activeFix) return; codeEl.value = activeFix.apply(codeEl.value); onCodeChanged(); };
+    codeEl.addEventListener("input", onCodeChanged);
+    codeEl.addEventListener("keyup", updateCursorAndCoach);
+    codeEl.addEventListener("click", updateCursorAndCoach);
+    codeEl.addEventListener("scroll", () => { gutterEl.scrollTop = codeEl.scrollTop; });
+
+    function dl(name, content, mime) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = name; a.click();
+    }
+    document.getElementById("btnExportHny").onclick = () => dl(tbFile.textContent || "index.hny", codeEl.value, "text/plain");
+    document.getElementById("btnExportHtml").onclick = () => dl(previewMode === "email" ? "promo_email.html" : "index.html", lastCompiledHtml, "text/html");
+
+    // Boot
+    if (window.innerWidth <= 860) sidebar.classList.add("collapsed");
+    const params = new URLSearchParams(location.search);
+    if (params.get("mode") === "school") {
+      setSidebar("school");
+      loadMission(0);
+    } else {
+      codeEl.value = TEMPLATES[0].code;
+      renderSidebar();
+      onCodeChanged();
+    }
+  </script>
+</body>
+</html>

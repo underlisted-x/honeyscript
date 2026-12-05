@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020504" />
+  <link rel="icon" type="image/png" href="/honeyscript/honey-icon.png" />
+  <title>Showcases — 7 Real HTML+ v2.2 Apps + Live Zero-JS Dare</title>
+  <meta name="description" content="Explore 7 runnable HoneyScript (HTML+) v2.2 showcase apps: Invoice Studio (4 targets), HoneyBoard Zero-JS Kanban, Single-Binary Status Portal, SRI Component Kit, Event RSVP, HoneyLedger Expense Tracker, and the live Turn Off JavaScript Dare." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://underlisted-x.com/honeyscript/showcases/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HoneyScript (HTML+)" />
+  <meta property="og:title" content="Showcases — 7 Real HTML+ v2.2 Apps + Live Zero-JS Dare" />
+  <meta property="og:description" content="Explore 7 runnable HoneyScript (HTML+) v2.2 apps: Invoice Studio (4 targets), HoneyBoard Zero-JS Kanban, Single-Binary Status Portal, SRI Component Kit, Event RSVP, HoneyLedger, and the live Turn Off JavaScript Dare." />
+  <meta property="og:url" content="https://underlisted-x.com/honeyscript/showcases/" />
+  <meta property="og:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HoneyScript (HTML+) v2.2.0 — 7 Real Showcase Apps" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Showcases — 7 Real HTML+ v2.2 Apps + Live Zero-JS Dare" />
+  <meta name="twitter:description" content="7 real tested .htmp apps using pure <style>, reactive <rules>, embedded <db>, Gmail table emails, and a live script-src 'none' Zero-JS Dare." />
+  <meta name="twitter:image" content="https://underlisted-x.com/honeyscript/og-card.png" />
+  <link rel="stylesheet" href="/honeyscript/assets/htmlplus.css" />
+  <style>
+    .sc-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 22px;
+      margin: 0 0 24px;
+      border: 1px solid rgba(52, 232, 158, 0.45);
+      background: linear-gradient(135deg, rgba(52, 232, 158, 0.14), rgba(8, 16, 12, 0.96));
+    }
+    .sc-banner-copy strong {
+      display: block;
+      font-size: 16px;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+    .sc-banner-copy span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .sc-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .sc-tab {
+      text-align: left;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      background: rgba(8, 16, 12, 0.85);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color .16s ease, background .16s ease;
+    }
+    .sc-tab:hover { border-color: var(--accent); }
+    .sc-tab.active {
+      border-color: var(--accent);
+      background: rgba(52, 232, 158, 0.14);
+    }
+    .sc-tab .sc-num {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .sc-tab .sc-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .sc-stage {
+      border: 1px solid var(--line);
+      background: rgba(8, 16, 12, 0.94);
+      padding: 20px;
+      margin-bottom: 34px;
+      min-width: 0;
+    }
+    .sc-stage-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+    .sc-stage-head h2 {
+      margin: 4px 0 6px;
+      font-size: clamp(20px, 2.8vw, 26px);
+      font-weight: 500;
+    }
+    .sc-stage-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 66ch;
+    }
+    .sc-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .sc-pill {
+      padding: 3px 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      border: 1px solid rgba(52, 232, 158, 0.28);
+      background: rgba(52, 232, 158, 0.08);
+      color: var(--accent-2);
+    }
+    .sc-modebar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sc-mode-btn {
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #030705;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sc-mode-btn.active {
+      border-color: var(--accent);
+      background: rgba(52, 232, 158, 0.16);
+      color: #fff;
+    }
+    .sc-panel { min-width: 0; }
+    .sc-live-box {
+      padding: 18px;
+      background: #030705;
+      border: 1px solid rgba(52, 232, 158, 0.22);
+      min-width: 0;
+    }
+    .sc-form-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .sc-in {
+      flex: 1;
+      min-width: 150px;
+      padding: 9px 11px;
+      background: #08100c;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 13.5px;
+    }
+    .sc-in:focus { outline: none; border-color: var(--accent); }
+    .sc-btn {
+      padding: 9px 14px;
+      border: 1px solid var(--accent);
+      background: rgba(52, 232, 158, 0.16);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sc-btn.ghost {
+      border-color: rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: var(--text);
+    }
+    .sc-status {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--accent-2);
+      margin: 10px 0 12px;
+    }
+    .sc-kanban {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .sc-kcol {
+      padding: 12px;
+      background: #08100c;
+      border: 1px solid rgba(52, 232, 158, 0.16);
+    }
+    .sc-kcol h4 {
+      margin: 0 0 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sc-kcard {
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      background: #020504;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 13px;
+    }
+    .sc-bar-track {
+      height: 26px;
+      background: #08100c;
+      border: 1px solid rgba(52, 232, 158, 0.28);
+      margin: 10px 0 14px;
+      overflow: hidden;
+    }
+    .sc-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, rgba(52, 232, 158, 0.25), rgba(52, 232, 158, 0.65));
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 26px;
+      padding-left: 10px;
+      white-space: nowrap;
+      transition: width .2s ease;
+    }
+    .sc-code {
+      margin: 0;
+      padding: 16px;
+      background: #020504;
+      border: 1px solid rgba(52, 232, 158, 0.2);
+      color: #d7efe3;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 460px;
+      white-space: pre;
+    }
+    .sc-frame {
+      width: 100%;
+      height: 420px;
+      border: 1px solid rgba(52, 232, 158, 0.24);
+      background: #020504;
+    }
+    .sc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .sc-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      background: rgba(8, 16, 12, 0.9);
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+    .sc-card h3 { margin: 6px 0 8px; font-size: 18px; font-weight: 500; }
+    .sc-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+    .sc-card-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    @media (max-width: 640px) {
+      .sc-stage { padding: 14px; }
+      .sc-live-box { padding: 12px; }
+      .sc-frame { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="world-grid" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="particle-layer" id="particles" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/honeyscript/">
+        <img class="brand-icon" src="/honeyscript/honey-icon.png" alt="Honey AI" width="34" height="34" />
+        <div class="brand-text">
+          <strong>HONEYSCRIPT <b>HTML+</b></strong>
+          <span>.HNY / .HTMP · UNDERLISTED <i>X</i></span>
+        </div>
+      </a>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/honeyscript/">Home</a>
+        <a class="active" href="/honeyscript/showcases/" aria-current="page">Showcases</a>
+        <a href="/honeyscript/book/">Book</a>
+        <a href="/honeyscript/sandbox/">Sandbox</a>
+        <a href="/honeyscript/ecosystem/">Ecosystem</a>
+        <a href="/honeyscript/docs/">Docs</a>
+        <a href="/honeyscript/school/">School</a>
+        <a href="/honeyscript/downloads/">Downloads</a>
+        <a href="/honeyscript/game/">3D Demo</a>
+        <a class="nav-cta" href="/honeyscript/studio/">Visual Honey IDE</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <div class="mobile-nav-inner">
+        <a href="/honeyscript/"><span>01</span>Home</a>
+        <a class="active" href="/honeyscript/showcases/"><span>02</span>Real Showcases</a>
+        <a href="/honeyscript/sandbox/"><span>03</span>Live Sandbox</a>
+        <a href="/honeyscript/ecosystem/"><span>04</span>Ecosystem &amp; Workflow</a>
+        <a href="/honeyscript/docs/"><span>05</span>Documentation</a>
+        <a href="/honeyscript/school/"><span>06</span>School Mode</a>
+        <a href="/honeyscript/downloads/"><span>07</span>Downloads &amp; 1-Line CLI</a>
+        <a href="/honeyscript/game/"><span>08</span>3D Engine Showcase</a>
+        <a href="/honeyscript/studio/"><span>09</span>Visual Honey IDE</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section" style="padding-top: 26px;">
+        <div class="section-head">
+          <div class="eyebrow">7 REAL HTML+ v2.2 APPS · 11/11 BUILT-IN &lt;TEST&gt; PASSING IN 0 MS</div>
+          <h1>Real Software. One Clean <code>.htmp</code> Stack.</h1>
+          <p class="section-lead">
+            Every project below is a genuine, formatted, tested HoneyScript (<code>HTML+</code>) v2.2 application using pure CSS in <code>&lt;style&gt;</code>, reactive behavior in <code>&lt;rules&gt;</code>, embedded ACID <code>&lt;db&gt;</code> storage, native <code>&lt;form&gt;</code> validation, W3C SRI hash-pinned includes, and built-in <code>&lt;test&gt;</code> suites.
+          </p>
+        </div>
+
+        <!-- LIVE ZERO-JS DARE CALLOUT -->
+        <div class="sc-banner">
+          <div class="sc-banner-copy">
+            <strong>Live Dare: Disable JavaScript in DevTools &amp; Test Showcase #07</strong>
+            <span>Runs live on this server under <code>Content-Security-Policy: script-src 'none'</code> with working counters, tabs, validated forms, atomic session <code>&lt;db&gt;</code>, and live Linux Rust <code>honey test</code> execution.</span>
+          </div>
+          <a class="btn primary" href="/honeyscript/showcases/zero-js-live/">Open Live Zero-JS Dare →</a>
+        </div>
+
+        <!-- INTERACTIVE 7-SHOWCASE WORKBENCH -->
+        <div class="sc-selector" id="scSelector" role="tablist" aria-label="Choose HTML+ Showcase">
+          <button class="sc-tab active" data-sc="01" type="button"><span class="sc-num">01 · 4 TARGETS</span><span class="sc-name">Invoice Studio</span></button>
+          <button class="sc-tab" data-sc="02" type="button"><span class="sc-num">02 · BENCHMARK</span><span class="sc-name">HoneyBoard Kanban</span></button>
+          <button class="sc-tab" data-sc="03" type="button"><span class="sc-num">03 · --EXE</span><span class="sc-name">Status Portal</span></button>
+          <button class="sc-tab" data-sc="04" type="button"><span class="sc-num">04 · SRI 0-JS</span><span class="sc-name">Component Kit</span></button>
+          <button class="sc-tab" data-sc="05" type="button"><span class="sc-num">05 · MICRO-SAAS</span><span class="sc-name">Event RSVP</span></button>
+          <button class="sc-tab" data-sc="06" type="button"><span class="sc-num">06 · LOCAL-FIRST</span><span class="sc-name">Expense Ledger</span></button>
+          <button class="sc-tab" data-sc="07" type="button"><span class="sc-num">07 · LIVE DARE</span><span class="sc-name">Turn Off JS</span></button>
+        </div>
+
+        <section class="sc-stage" aria-live="polite">
+          <div class="sc-stage-head">
+            <div>
+              <div class="eyebrow" id="scEyebrow">SHOWCASE 01 · ONE FILE, FOUR TARGETS</div>
+              <h2 id="scTitle">Invoice &amp; Receipt Studio</h2>
+              <p id="scDesc"></p>
+              <div class="sc-pills" id="scPills"></div>
+            </div>
+            <div class="sc-card-links" id="scActions"></div>
+          </div>
+
+          <div class="sc-modebar" role="tablist">
+            <button class="sc-mode-btn active" data-mode="live" type="button">1. Interactive Preview</button>
+            <button class="sc-mode-btn" data-mode="target" type="button" id="scTargetTab">2. Compiled Output (Email / Zero-JS / JSON)</button>
+            <button class="sc-mode-btn" data-mode="source" type="button">3. Real .htmp Source</button>
+            <button class="sc-mode-btn" data-mode="tests" type="button">4. honey test &amp; CLI</button>
+          </div>
+
+          <div class="sc-panel" id="scPanel"></div>
+        </section>
+
+        <!-- DIRECTORY OF ALL 8 SHOWCASES (01-07 PRACTICAL + 08 3D STRESS TEST) -->
+        <div class="section-head" style="margin-top: 12px;">
+          <div class="eyebrow">COMPLETE SHOWCASE DIRECTORY</div>
+          <h2>Download, Inspect, or Run Locally</h2>
+          <p class="section-lead">Every showcase is a self-contained project verified with <code>honey fmt --check</code> and <code>honey test</code>.</p>
+        </div>
+
+        <div class="sc-grid">
+          <article class="sc-card">
+            <div>
+              <div class="eyebrow">01 · ONE FILE, FOUR TARGETS</div>
+              <h3>Invoice &amp; Receipt Studio</h3>
+              <p>Zero-JS web app + embedded ACID <code>&lt;db&gt;</code> + JSON API + compiled Gmail/Outlook <code>&lt;table&gt;</code> email from one hash-pinned <code>&lt;define tag="invoice-sheet"&gt;</code>.</p>
+            </div>
+            <div class="sc-card-links">
+              <a class="btn" href="/honeyscript/showcases/projects/01-invoice-studio/invoice-studio.htmp" download>.htmp Source</a>
+              <a class="btn" href="/honeyscript/showcases/projects/01-invoice-studio/dist-invoice-email.html" target="_blank" rel="noopener">Compiled Email</a>
+            </div>
+          </article>
+
+          <article class="sc-card">
+            <div>
+              <div class="eyebrow">02 · ZERO-JS CRUD BENCHMARK</div>
+              <h3>HoneyBoard Kanban Tracker</h3>
+              <p>Create validated tickets, filter High priority with parameterized <code>sql()</code>, move cards across Backlog → Active → Done, and serve <code>/api/tickets</code>.</p>
+            </div>
+            <div class="sc-card-links">
+              <a class="btn" href="/honeyscript/showcases/projects/02-honeyboard-kanban/honeyboard.htmp" download>.htmp Source</a>
+              <button class="btn" type="button" data-jump="02">Try Interactive →</button>
+            </div>
+          </article>
+
+          <article class="sc-card">
+            <div>
+              <div class="eyebrow">03 · STANDALONE BINARY (--EXE)</div>
+              <h3>Single-Binary Status Portal</h3>
+              <p>Drop one self-contained binary on any VPS: <code>@every(30s)</code> uptime ticks, <code>&lt;db&gt;</code> incident log, <code>/api/status</code> JSON feed, plus compiled HTML alert emails.</p>
+            </div>
+            <div class="sc-card-links">
+              <a class="btn" href="/honeyscript/showcases/projects/03-status-portal/status-portal.htmp" download>.htmp Source</a>
+              <a class="btn" href="/honeyscript/showcases/projects/03-status-portal/dist-incident-email.html" target="_blank" rel="noopener">Alert Email</a>
+            </div>
+          </article>
+
+          <article class="sc-card">
+            <div>
+              <div class="eyebrow">04 · HASH-PINNED STATIC SITE</div>
+              <h3>SRI Zero-JS Component Kit</h3>
+              <p>Pins <code>header.htmp</code>, <code>feature-card.htmp</code>, and <code>footer.htmp</code> via cryptographic SHA-256 <code>integrity</code> hashes and builds to 0 KB JS static HTML.</p>
+            </div>
+            <div class="sc-card-links">
+              <a class="btn" href="/honeyscript/showcases/projects/04-sri-component-kit/site.htmp" download>.htmp Source</a>
+              <a class="btn" href="/honeyscript/showcases/projects/04-sri-component-kit/dist-zero-js.html" target="_blank" rel="noopener">Zero-JS Build</a>
+            </div>
+          </article>
+
+          <article class="sc-card">
+            <div>
+              <div class="eyebrow">05 · FULL-STACK MICRO-SAAS</div>
+              <h3>Event RSVP &amp; VIP Ticketing</h3>
+              <p>Capacity-gated registration form, email &amp; duplicate validation, live <code>&lt;db&gt;</code> seat roster, door check-in, and compiled VIP pass email.</p>
+            </div>
+            <div class="sc-card-links">
+              <a class="btn" href="/honeyscript/showcases/projects/05-event-rsvp/event-rsvp.htmp" download>.htmp Source</a>
+              <a class="btn" href="/honeyscript/showcases/projects/05-event-rsvp/dist-ticket-email.html" target="_blank" rel="noopener">Email Ticket</a>
+            </div>
+          </article>
+
+          <article class="sc-card">
+            <div>
+              <div class="eyebrow">06 · LOCAL-FIRST PRIVATE APP</div>
+              <h3>HoneyLedger Expense Tracker</h3>
+              <p>Zero-cloud personal budget tracker with atomic disk <code>&lt;db&gt;</code>, HTML5 numeric validation, clamped budget progress bars, and sandboxed CSV export.</p>
+            </div>
+            <div class="sc-card-links">
+              <a class="btn" href="/honeyscript/showcases/projects/06-expense-tracker/expense-tracker.htmp" download>.htmp Source</a>
+              <button class="btn" type="button" data-jump="06">Try Interactive →</button>
+            </div>
+          </article>
+
+          <article class="sc-card">
+            <div>
+              <div class="eyebrow">07 · LIVE SCRIPT-SRC 'NONE'</div>
+              <h3>Turn Off JavaScript Dare</h3>
+              <p>Live server-driven page sending <code>Content-Security-Policy: script-src 'none'</code> with working counter, tabs, validated forms, DB rows, and live Rust test runs.</p>
+            </div>
+            <div class="sc-card-links">
+              <a class="btn primary" href="/honeyscript/showcases/zero-js-live/">Launch Live Dare →</a>
+              <a class="btn" href="/honeyscript/showcases/projects/07-no-js-dare/no-js-dare.htmp" download>.htmp Source</a>
+            </div>
+          </article>
+
+          <article class="sc-card">
+            <div>
+              <div class="eyebrow">08 · HONEYSCRIPT (.HNY) · AI &amp; ML SYSTEMS</div>
+              <h3>Tensor Forward Pass, Local Vector RAG &amp; Agent</h3>
+              <p>Pure HoneyScript AI/ML pipeline: dense <code>&lt;tensor&gt;</code> <code>matmul</code> + <code>softmax</code> + <code>mse-loss</code>, zero-dep cosine RAG (<code>db-vec-search</code>), <code>&lt;model&gt;</code>/<code>&lt;tool&gt;</code>/<code>&lt;agent&gt;</code>, and <code>honey eval</code> passing in 0 ms.</p>
+            </div>
+            <div class="sc-card-links">
+              <a class="btn primary" href="/honeyscript/showcases/projects/08-honeyscript-ai-rag/rag-agent.hny" download>rag-agent.hny</a>
+              <a class="btn" href="/honeyscript/docs/#honeyscript-superset">AI/ML Docs →</a>
+            </div>
+          </article>
+
+          <article class="sc-card">
+            <div>
+              <div class="eyebrow">09 · HONEYSCRIPT (.HNY) · GPU SHADERS &amp; PHYSICS</div>
+              <h3>WGSL Fragment Shader &amp; 3D Physics Step</h3>
+              <p>Static WGSL <code>&lt;shader&gt;</code> validation, pure-Rust <code>vec3-*</code> algebra, <code>aabb-hit</code> collision checks, and symplectic Euler <code>step-physics</code> verified with <code>honey eval</code>.</p>
+            </div>
+            <div class="sc-card-links">
+              <a class="btn primary" href="/honeyscript/showcases/projects/09-honeyscript-gpu-physics/neon-shader-sim.hny" download>neon-shader-sim.hny</a>
+              <a class="btn" href="/honeyscript/docs/#honeyscript-superset">GPU Docs →</a>
+            </div>
+          </article>
+
+          <article class="sc-card">
+            <div>
+              <div class="eyebrow">10 · HONEYSCRIPT (.HNY) · 3D GAME SHOWCASE</div>
+              <h3>Jetston Boulevard 3D Showcase</h3>
+              <p>Real-time WebGL2 PBR + AgX Cinema 3D driving demo authored in pure <code>.hny</code> — proving the real-time graphics ceiling of HoneyScript.</p>
+            </div>
+            <div class="sc-card-links">
+              <a class="btn" href="/honeyscript/game/">Play 3D Showcase →</a>
+              <a class="btn" href="/honeyscript/game/jetston-rush.hny" download>jetston-rush.hny</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <strong>HoneyScript (HTML+) v2.2.0</strong>
+        <span>Don't break the internet or workflows. Extend it. · Underlisted X</span>
+      </div>
+      <div class="footer-links">
+        <a href="/honeyscript/">Home</a>
+        <a href="/honeyscript/showcases/">Showcases</a>
+        <a href="/honeyscript/sandbox/">Sandbox</a>
+        <a href="/honeyscript/docs/">Docs</a>
+        <a href="/honeyscript/downloads/">Downloads</a>
+        <a href="/honeyscript/llms.txt">llms.txt</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/honeyscript/assets/htmlplus.js"></script>
+  <script>
+    (function () {
+      const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      const SHOWCASES = {
+        "01": {
+          eyebrow: "SHOWCASE 01 · ONE FILE, FOUR TARGETS",
+          title: "Invoice & Receipt Studio",
+          desc: "One hash-pinned <define tag=\"invoice-sheet\"> component drives a Zero-JS server app, an embedded ACID <db> ledger, a live /api/invoices JSON endpoint, and a Gmail/Outlook-safe <table> email with 0 <script> tags.",
+          pills: ["<rules>", "<db>", "<form>:submit", "SRI integrity", "--email (0 JS)", "<test> 2/2 PASS"],
+          sourceUrl: "/honeyscript/showcases/projects/01-invoice-studio/invoice-studio.htmp",
+          targetLabel: "2. Compiled Gmail Table Email (0 JS)",
+          targetType: "iframe",
+          targetUrl: "/honeyscript/showcases/projects/01-invoice-studio/dist-invoice-email.html",
+          downloadFile: "invoice-studio.htmp",
+          extraLink: { label: "View Shared Component", url: "/honeyscript/showcases/projects/01-invoice-studio/invoice-sheet.htmp" },
+          testOut: "$ honey test invoice-studio.htmp\nFile: 01-invoice-studio/invoice-studio.htmp\n  [PASS] rejects invalid client email before inserting (0 ms)\n  [PASS] calculates 8% tax, persists invoice to <db>, and updates status (0 ms)\nSummary: 2 passed, 0 failed\n\n$ honey build --email invoice-email.htmp -o dist-invoice-email.html\nBuilt HTML Email (Zero JS) -> dist-invoice-email.html (2,075 bytes · 0 <script> · 0 <rules>)\n\n$ honey serve invoice-studio.htmp --port 8080 --watch"
+        },
+        "02": {
+          eyebrow: "SHOWCASE 02 · ZERO-JS CRUD BENCHMARK",
+          title: "HoneyBoard — Kanban & Issue Tracker",
+          desc: "Replaces a React + Node + Prisma + SQLite stack in one clean .htmp file: validated ticket creation, parameterized sql() priority filtering, stage transitions, and /api/tickets JSON output.",
+          pills: ["<db>", "sql() parameterized", "<form>:submit", "<each>", "reply-json:", "<test> 2/2 PASS"],
+          sourceUrl: "/honeyscript/showcases/projects/02-honeyboard-kanban/honeyboard.htmp",
+          targetLabel: "2. Live /api/tickets JSON Output",
+          targetType: "json",
+          downloadFile: "honeyboard.htmp",
+          testOut: "$ honey test honeyboard.htmp\nFile: 02-honeyboard-kanban/honeyboard.htmp\n  [PASS] rejects short ticket title via native form validation (0 ms)\n  [PASS] creates ticket, filters High priority via SQL, and advances stages (0 ms)\nSummary: 2 passed, 0 failed\n\n$ honey serve honeyboard.htmp --port 8080\nMode: Zero-JS Server-Driven DOM (Content-Security-Policy: script-src 'none')"
+        },
+        "03": {
+          eyebrow: "SHOWCASE 03 · STANDALONE BINARY (--EXE)",
+          title: "HoneyStatus — Single-Binary Uptime & Incident Portal",
+          desc: "Compile one .htmp service status page + incident logger + @every(30s) heartbeat + /api/status JSON feed into a single self-contained executable with zero Docker, Node, or external DB.",
+          pills: ["--exe --serve", "@every(30s)", "<db>", "reply-json:", "--email alert", "<test> 1/1 PASS"],
+          sourceUrl: "/honeyscript/showcases/projects/03-status-portal/status-portal.htmp",
+          targetLabel: "2. Compiled Incident Alert Email (0 JS)",
+          targetType: "iframe",
+          targetUrl: "/honeyscript/showcases/projects/03-status-portal/dist-incident-email.html",
+          downloadFile: "status-portal.htmp",
+          testOut: "$ honey test status-portal.htmp\nFile: 03-status-portal/status-portal.htmp\n  [PASS] logs incident, updates uptime heartbeat, and resolves cleanly (0 ms)\nSummary: 1 passed, 0 failed\n\n$ honey build --exe status-portal.htmp --serve -o status-portal.exe\n$ honey build --email incident-alert.htmp -o dist-incident-email.html (1,989 bytes · 0 <script>)"
+        },
+        "04": {
+          eyebrow: "SHOWCASE 04 · HASH-PINNED STATIC SITE",
+          title: "HoneyKit — W3C SRI Zero-JS Component Starter",
+          desc: "Replaces Astro/Hugo/Eleventy for landing pages and docs: splits header, cards, and footer into reusable <define> components pinned with constant-time SHA-256 integrity hashes.",
+          pills: ["integrity=\"sha256-...\"", "honey hash", "<define> + <slot/>", "--web --zero-js", "<test> 1/1 PASS"],
+          sourceUrl: "/honeyscript/showcases/projects/04-sri-component-kit/site.htmp",
+          targetLabel: "2. Compiled Zero-JS Static Site (4.3 KB, 0 JS)",
+          targetType: "iframe",
+          targetUrl: "/honeyscript/showcases/projects/04-sri-component-kit/dist-zero-js.html",
+          downloadFile: "site.htmp",
+          testOut: "$ honey hash header.htmp\nintegrity=\"sha256-17Fv4IPbLrsyewqewMk07srFaKpQNPBQ4yYL922r3UU=\"\n\n$ honey hash feature-card.htmp\nintegrity=\"sha256-ckv7bR99mK4eDkPJIcyGJqHz5qSI9G9FCRpRWp7flH4=\"\n\n$ honey hash footer.htmp\nintegrity=\"sha256-dN4AJFoK+uA/CCiRon3PviUvIU1ln6ElODWnHOQM2IQ=\"\n\n$ honey test site.htmp\n  [PASS] verifies all 3 SRI hash-pinned includes mount cleanly (0 ms)\n\n$ honey build --web --zero-js site.htmp -o dist-zero-js.html (4,307 bytes · 0 <script>)"
+        },
+        "05": {
+          eyebrow: "SHOWCASE 05 · FULL-STACK MICRO-SAAS",
+          title: "VIP Launch Night — Event RSVP & Check-In",
+          desc: "Capacity-gated event RSVP with HTML5 email validation, duplicate email rejection via lower(trim($email)), live seat counter, door check-in SQL update, and compiled VIP pass email.",
+          pills: ["<const> cap", "valid-form()", "duplicate check", "<db>", "--email pass", "<test> 2/2 PASS"],
+          sourceUrl: "/honeyscript/showcases/projects/05-event-rsvp/event-rsvp.htmp",
+          targetLabel: "2. Compiled VIP Ticket Email (0 JS)",
+          targetType: "iframe",
+          targetUrl: "/honeyscript/showcases/projects/05-event-rsvp/dist-ticket-email.html",
+          downloadFile: "event-rsvp.htmp",
+          testOut: "$ honey test event-rsvp.htmp\nFile: 05-event-rsvp/event-rsvp.htmp\n  [PASS] blocks invalid email and duplicate reservations (0 ms)\n  [PASS] reserves VIP seat and checks guests in cleanly (0 ms)\nSummary: 2 passed, 0 failed\n\n$ honey build --email ticket-email.htmp -o dist-ticket-email.html (1,916 bytes · 0 <script>)"
+        },
+        "06": {
+          eyebrow: "SHOWCASE 06 · LOCAL-FIRST PRIVATE APP",
+          title: "HoneyLedger — Private Expense & Budget Tracker",
+          desc: "Zero-cloud local expense tracker using atomic disk <db>, <fn> clamped budget math, HTML5 min/max numeric validation, pure CSS progress bar widths, and sandboxed CSV export.",
+          pills: ["<fn> clamp()", "type=\"number\" min/max", "<db>", "<file> CSV", "Zero Cloud", "<test> 2/2 PASS"],
+          sourceUrl: "/honeyscript/showcases/projects/06-expense-tracker/expense-tracker.htmp",
+          targetLabel: "2. Sandboxed CSV Export Preview",
+          targetType: "csv",
+          downloadFile: "expense-tracker.htmp",
+          testOut: "$ honey test expense-tracker.htmp\nFile: 06-expense-tracker/expense-tracker.htmp\n  [PASS] blocks zero or negative amounts via HTML5 min validation (0 ms)\n  [PASS] logs expense and computes clamped budget percentage (0 ms)\nSummary: 2 passed, 0 failed\n\n$ honey build --exe expense-tracker.htmp --serve -o honeyledger.exe"
+        },
+        "07": {
+          eyebrow: "SHOWCASE 07 · LIVE CONTENT-SECURITY-POLICY: SCRIPT-SRC 'NONE'",
+          title: "Turn Off JavaScript — Live Server Dare",
+          desc: "Hosted live on this server with zero <script> tags and strict script-src 'none'. Open DevTools, disable JavaScript completely, and click buttons, switch tabs, validate forms, and write to <db>.",
+          pills: ["script-src 'none'", "0 Bytes JS", "Live Linux Rust ELF", "CSRF + 303 PRG", "<test> 1/1 PASS"],
+          sourceUrl: "/honeyscript/showcases/projects/07-no-js-dare/no-js-dare.htmp",
+          targetLabel: "2. Live Security Headers Proof",
+          targetType: "headers",
+          downloadFile: "no-js-dare.htmp",
+          extraLink: { label: "Open Live Zero-JS Dare →", url: "/honeyscript/showcases/zero-js-live/", primary: true },
+          testOut: "$ honey test no-js-dare.htmp\nFile: 07-no-js-dare/no-js-dare.htmp\n  [PASS] runs counter, tabs, validation, and DB commits with zero JS (0 ms)\nSummary: 1 passed, 0 failed\n\nLive Endpoint: https://underlisted-x.com/honeyscript/showcases/zero-js-live/\nHeader: Content-Security-Policy: default-src 'self'; script-src 'none'"
+        }
+      };
+
+      // Interactive state for live demos
+      const S = {
+        inv: {
+          list: [{ id: 1, client: "Acme Studio", email: "billing@acme.dev", item: "HTML+ Architecture Audit", sub: 1200, tax: 96, total: 1296 }],
+          msg: "Ready to issue invoice."
+        },
+        board: {
+          tickets: [
+            { id: 1, title: "Design Zero-JS Landing", priority: "High", stage: "backlog" },
+            { id: 2, title: "Audit SRI Hashes", priority: "Medium", stage: "backlog" },
+            { id: 3, title: "Ship HTML+ v2.2", priority: "High", stage: "active" },
+            { id: 4, title: "Release Linux ELF", priority: "Low", stage: "done" }
+          ],
+          filter: "All",
+          msg: "4 seeded tickets in embedded <db>."
+        },
+        ops: {
+          checks: 1,
+          incidents: [],
+          msg: "Monitoring active · All Systems Operational."
+        },
+        rsvp: {
+          max: 50,
+          guests: [
+            { name: "Veronica Vance", email: "veronica@underlisted-x.com", checked: true },
+            { name: "Leon Mercer", email: "leon@underlisted-x.com", checked: false }
+          ],
+          msg: "Doors open at 8:00 PM."
+        },
+        ledger: {
+          budget: 2500,
+          entries: [
+            { label: "VPS Hosting", cat: "Infra", amt: 420 },
+            { label: "Design Tools", cat: "Tools", amt: 200 }
+          ],
+          msg: "100% local. Zero cloud telemetry."
+        }
+      };
+
+      const sourceCache = {};
+      let activeSc = "01";
+      let activeMode = "live";
+
+      const scEyebrow = document.getElementById("scEyebrow");
+      const scTitle = document.getElementById("scTitle");
+      const scDesc = document.getElementById("scDesc");
+      const scPills = document.getElementById("scPills");
+      const scActions = document.getElementById("scActions");
+      const scTargetTab = document.getElementById("scTargetTab");
+      const scPanel = document.getElementById("scPanel");
+
+      function renderLiveShowcase(id) {
+        if (id === "01") {
+          const last = S.inv.list[S.inv.list.length - 1];
+          scPanel.innerHTML = `
+            <div class="sc-live-box">
+              <div class="sc-form-row">
+                <input id="invClient" class="sc-in" placeholder="Client name" value="Nova Labs" />
+                <input id="invEmail" class="sc-in" placeholder="billing@client.com" value="finance@novalabs.io" />
+                <input id="invAmt" class="sc-in" type="number" placeholder="Subtotal ($)" value="2000" />
+                <button id="invIssueBtn" class="sc-btn" type="button">Issue Invoice (+8% Tax)</button>
+              </div>
+              <div class="sc-status" id="invMsg">${esc(S.inv.msg)}</div>
+              <div class="sc-kcol" style="margin-bottom:12px;">
+                <h4>LIVE &lt;INVOICE-SHEET&gt; COMPONENT · INV-100${last.id}</h4>
+                <div style="font-size:14px;">Bill To: <strong>${esc(last.client)}</strong> (${esc(last.email)})</div>
+                <div style="font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:6px;">
+                  Subtotal: $${last.sub} · Tax (8%): $${last.tax} · <strong style="color:var(--accent-2);">Total Due: $${last.total}</strong>
+                </div>
+              </div>
+              <div class="sc-kcol">
+                <h4>EMBEDDED &lt;DB&gt; LEDGER (${S.inv.list.length} INVOICES)</h4>
+                ${S.inv.list.map((r) => `<div class="sc-kcard">✓ INV-100${r.id} · ${esc(r.client)} (${esc(r.email)}) — $${r.total}</div>`).join("")}
+              </div>
+            </div>`;
+          document.getElementById("invIssueBtn").addEventListener("click", () => {
+            const c = document.getElementById("invClient").value.trim();
+            const e = document.getElementById("invEmail").value.trim().toLowerCase();
+            const a = Number(document.getElementById("invAmt").value);
+            if (c.length < 2) { S.inv.msg = 'form-error("#invoice-form") → client must be at least 2 chars.'; return renderPanel(); }
+            if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(e)) { S.inv.msg = 'form-error("#invoice-form") → email must be valid.'; return renderPanel(); }
+            if (!(a >= 10)) { S.inv.msg = 'form-error("#invoice-form") → amount must be >= 10.'; return renderPanel(); }
+            const tax = Math.round(a * 0.08);
+            const total = a + tax;
+            const nid = S.inv.list.length + 1;
+            S.inv.list.push({ id: nid, client: c, email: e, item: "HTML+ Delivery", sub: a, tax, total });
+            S.inv.msg = `✓ Issued INV-100${nid} for ${c} (Subtotal $${a} + Tax $${tax} = $${total}) · committed to <db>.`;
+            renderPanel();
+          });
+        } else if (id === "02") {
+          const vis = S.board.filter === "High" ? S.board.tickets.filter((t) => t.priority === "High") : S.board.tickets;
+          const byStage = (st) => vis.filter((t) => t.stage === st);
+          scPanel.innerHTML = `
+            <div class="sc-live-box">
+              <div class="sc-form-row">
+                <input id="kbTitle" class="sc-in" placeholder="New ticket title (min 3 chars)..." />
+                <select id="kbPrio" class="sc-in" style="max-width:150px;"><option>High</option><option>Medium</option><option>Low</option></select>
+                <button id="kbAdd" class="sc-btn" type="button">Create Ticket</button>
+              </div>
+              <div class="sc-form-row">
+                <button id="kbPromote" class="sc-btn ghost" type="button">Promote Backlog → Active</button>
+                <button id="kbComplete" class="sc-btn ghost" type="button">Complete Active → Done</button>
+                <button id="kbFilter" class="sc-btn ghost" type="button">Filter: ${S.board.filter === "High" ? "Showing High (Show All)" : "Show High Priority Only"}</button>
+              </div>
+              <div class="sc-status">${esc(S.board.msg)}</div>
+              <div class="sc-kanban">
+                <div class="sc-kcol"><h4>Backlog (${byStage("backlog").length})</h4>${byStage("backlog").map((t) => `<div class="sc-kcard">#${t.id} ${esc(t.title)} <span style="color:var(--accent);font-family:var(--mono);font-size:11px;">[${t.priority}]</span></div>`).join("") || '<div class="sc-kcard" style="opacity:.5;">Empty</div>'}</div>
+                <div class="sc-kcol"><h4>In Progress (${byStage("active").length})</h4>${byStage("active").map((t) => `<div class="sc-kcard" style="border-color:var(--accent);">#${t.id} ${esc(t.title)} <span style="color:var(--accent);font-family:var(--mono);font-size:11px;">[${t.priority}]</span></div>`).join("") || '<div class="sc-kcard" style="opacity:.5;">Empty</div>'}</div>
+                <div class="sc-kcol"><h4>Done (${byStage("done").length})</h4>${byStage("done").map((t) => `<div class="sc-kcard" style="opacity:.75;">✓ #${t.id} ${esc(t.title)}</div>`).join("") || '<div class="sc-kcard" style="opacity:.5;">Empty</div>'}</div>
+              </div>
+            </div>`;
+          document.getElementById("kbAdd").addEventListener("click", () => {
+            const title = document.getElementById("kbTitle").value.trim();
+            const prio = document.getElementById("kbPrio").value;
+            if (title.length < 3) { S.board.msg = 'form-error("#new-ticket") → title must be at least 3 chars.'; return renderPanel(); }
+            const nid = S.board.tickets.length + 1;
+            S.board.tickets.push({ id: nid, title, priority: prio, stage: "backlog" });
+            S.board.msg = `✓ db-insert($board, "tickets", "${title}", "${prio}") → row #${nid}.`;
+            renderPanel();
+          });
+          document.getElementById("kbPromote").addEventListener("click", () => {
+            let n = 0; S.board.tickets.forEach((t) => { if (t.stage === "backlog") { t.stage = "active"; n++; } });
+            S.board.msg = `sql($board, "UPDATE tickets SET stage = ? WHERE stage = ?", "active", "backlog") → ${n} row(s).`;
+            renderPanel();
+          });
+          document.getElementById("kbComplete").addEventListener("click", () => {
+            let n = 0; S.board.tickets.forEach((t) => { if (t.stage === "active") { t.stage = "done"; n++; } });
+            S.board.msg = `sql($board, "UPDATE tickets SET stage = ? WHERE stage = ?", "done", "active") → ${n} row(s).`;
+            renderPanel();
+          });
+          document.getElementById("kbFilter").addEventListener("click", () => {
+            S.board.filter = S.board.filter === "High" ? "All" : "High";
+            const count = S.board.filter === "High" ? S.board.tickets.filter((t) => t.priority === "High").length : S.board.tickets.length;
+            S.board.msg = `Filtered (${S.board.filter}) → ${count} matching ticket(s).`;
+            renderPanel();
+          });
+        } else if (id === "03") {
+          const open = S.ops.incidents.filter((i) => i.open);
+          const headline = open.length ? `Degraded Performance — ${open[open.length - 1].service}` : "All Systems Operational";
+          scPanel.innerHTML = `
+            <div class="sc-live-box">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                <strong style="font-size:18px;color:${open.length ? "#fbbf24" : "var(--accent-2)"};">${esc(headline)}</strong>
+                <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">Uptime: 99.98% · Checks: ${S.ops.checks} · Open: ${open.length}</span>
+              </div>
+              <div class="sc-form-row">
+                <input id="opsSvc" class="sc-in" value="Email Relay" placeholder="Service" />
+                <input id="opsSum" class="sc-in" placeholder="Incident summary (min 5 chars)..." value="Elevated SMTP queue latency" />
+                <button id="opsLog" class="sc-btn" type="button">Log Incident</button>
+                <button id="opsResolve" class="sc-btn ghost" type="button">Resolve All</button>
+                <button id="opsTick" class="sc-btn ghost" type="button">Tick @every(30s)</button>
+              </div>
+              <div class="sc-status">${esc(S.ops.msg)}</div>
+              <div class="sc-kcol">
+                <h4>INCIDENT LOG (${S.ops.incidents.length})</h4>
+                ${S.ops.incidents.map((i) => `<div class="sc-kcard">[${i.open ? "OPEN" : "RESOLVED"}] ${esc(i.service)} — ${esc(i.summary)}</div>`).join("") || '<div class="sc-kcard">● Edge API 99.99% · ● HTML+ Compiler 100% · ● Embedded DB 100%</div>'}
+              </div>
+            </div>`;
+          document.getElementById("opsLog").addEventListener("click", () => {
+            const svc = document.getElementById("opsSvc").value.trim();
+            const sum = document.getElementById("opsSum").value.trim();
+            if (sum.length < 5) { S.ops.msg = 'form-error("#incident-form") → summary must be at least 5 chars.'; return renderPanel(); }
+            S.ops.incidents.push({ service: svc || "Edge API", summary: sum, open: true });
+            S.ops.msg = `Logged incident #${S.ops.incidents.length} in <db> and updated /api/status.`;
+            renderPanel();
+          });
+          document.getElementById("opsResolve").addEventListener("click", () => {
+            let n = 0; S.ops.incidents.forEach((i) => { if (i.open) { i.open = false; n++; } });
+            S.ops.msg = `Resolved ${n} open incident(s). Systems nominal.`;
+            renderPanel();
+          });
+          document.getElementById("opsTick").addEventListener("click", () => {
+            S.ops.checks++; S.ops.msg = `@every(30s) heartbeat fired → check #${S.ops.checks} healthy.`; renderPanel();
+          });
+        } else if (id === "04") {
+          scPanel.innerHTML = `
+            <div class="sc-live-box">
+              <div class="sc-status">✓ All 3 &lt;link rel="include" integrity="sha256-..." /&gt; hashes verified in constant time before compilation.</div>
+              <iframe class="sc-frame" title="Compiled Zero-JS Static Component Site" src="/honeyscript/showcases/projects/04-sri-component-kit/dist-zero-js.html" sandbox=""></iframe>
+            </div>`;
+        } else if (id === "05") {
+          const taken = S.rsvp.guests.length;
+          const left = S.rsvp.max - taken;
+          const checked = S.rsvp.guests.filter((g) => g.checked).length;
+          scPanel.innerHTML = `
+            <div class="sc-live-box">
+              <div style="font-family:var(--mono);font-size:13px;color:var(--accent-2);margin-bottom:12px;">
+                Seats Taken: ${taken} / ${S.rsvp.max} (${left} left) · Checked In: ${checked}
+              </div>
+              <div class="sc-form-row">
+                <input id="rsvpName" class="sc-in" placeholder="Guest full name..." value="Maya Lin" />
+                <input id="rsvpEmail" class="sc-in" placeholder="you@studio.dev" value="maya@honeyscript.dev" />
+                <button id="rsvpBtn" class="sc-btn" type="button">Reserve VIP Seat</button>
+                <button id="rsvpCheckin" class="sc-btn ghost" type="button">Check In All</button>
+              </div>
+              <div class="sc-status">${esc(S.rsvp.msg)}</div>
+              <div class="sc-kcol">
+                <h4>CONFIRMED GUEST ROSTER (${taken})</h4>
+                ${S.rsvp.guests.map((g) => `<div class="sc-kcard">★ ${esc(g.name)} (${esc(g.email)}) — <span style="color:${g.checked ? "var(--accent-2)" : "var(--muted)"};">${g.checked ? "CHECKED IN" : "RESERVED"}</span></div>`).join("")}
+              </div>
+            </div>`;
+          document.getElementById("rsvpBtn").addEventListener("click", () => {
+            const name = document.getElementById("rsvpName").value.trim();
+            const email = document.getElementById("rsvpEmail").value.trim().toLowerCase();
+            if (name.length < 2) { S.rsvp.msg = 'form-error("#rsvp-form") → name must be at least 2 chars.'; return renderPanel(); }
+            if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email)) { S.rsvp.msg = 'form-error("#rsvp-form") → invalid email address.'; return renderPanel(); }
+            if (S.rsvp.guests.some((g) => g.email === email)) { S.rsvp.msg = "Duplicate guard: that email already has a reserved VIP pass."; return renderPanel(); }
+            S.rsvp.guests.push({ name, email, checked: false });
+            S.rsvp.msg = `✓ Pass #${S.rsvp.guests.length} issued for ${name} and persisted to <db>!`;
+            renderPanel();
+          });
+          document.getElementById("rsvpCheckin").addEventListener("click", () => {
+            let n = 0; S.rsvp.guests.forEach((g) => { if (!g.checked) { g.checked = true; n++; } });
+            S.rsvp.msg = `Checked in ${n} guest(s) via parameterized sql() UPDATE.`;
+            renderPanel();
+          });
+        } else if (id === "06") {
+          const spent = S.ledger.entries.reduce((a, b) => a + b.amt, 0);
+          const rem = S.ledger.budget - spent;
+          const pct = Math.max(0, Math.min(100, Math.round((spent * 100) / S.ledger.budget)));
+          scPanel.innerHTML = `
+            <div class="sc-live-box">
+              <div style="font-family:var(--mono);font-size:13px;color:var(--accent-2);">
+                Spent: $${spent} / $${S.ledger.budget} (${pct}%) · Remaining: $${rem}
+              </div>
+              <div class="sc-bar-track"><div class="sc-bar-fill" style="width:${pct}%;">Used: ${pct}%</div></div>
+              <div class="sc-form-row">
+                <input id="expLbl" class="sc-in" placeholder="Expense label..." value="GPU Cloud" />
+                <input id="expCat" class="sc-in" placeholder="Category" value="Infra" style="max-width:140px;" />
+                <input id="expAmt" class="sc-in" type="number" placeholder="Amount ($)" value="380" style="max-width:140px;" />
+                <button id="expAdd" class="sc-btn" type="button">Log Expense</button>
+              </div>
+              <div class="sc-status">${esc(S.ledger.msg)}</div>
+              <div class="sc-kcol">
+                <h4>LOCAL LEDGER (${S.ledger.entries.length} ENTRIES)</h4>
+                ${S.ledger.entries.map((e) => `<div class="sc-kcard">• ${esc(e.label)} (${esc(e.cat)}) — $${e.amt}</div>`).join("")}
+              </div>
+            </div>`;
+          document.getElementById("expAdd").addEventListener("click", () => {
+            const lbl = document.getElementById("expLbl").value.trim();
+            const cat = document.getElementById("expCat").value.trim() || "General";
+            const amt = Number(document.getElementById("expAmt").value);
+            if (lbl.length < 2) { S.ledger.msg = 'form-error("#expense-form") → label must be at least 2 chars.'; return renderPanel(); }
+            if (!(amt >= 1)) { S.ledger.msg = 'form-error("#expense-form") → amount must be >= 1.'; return renderPanel(); }
+            S.ledger.entries.push({ label: lbl, cat, amt });
+            const newSpent = S.ledger.entries.reduce((a, b) => a + b.amt, 0);
+            const newPct = Math.max(0, Math.min(100, Math.round((newSpent * 100) / S.ledger.budget)));
+            S.ledger.msg = `✓ Recorded #${S.ledger.entries.length} — ${newPct}% of monthly budget used.`;
+            renderPanel();
+          });
+        } else {
+          scPanel.innerHTML = `
+            <div class="sc-live-box">
+              <div class="sc-status">Live zero-JavaScript server endpoint enforcing Content-Security-Policy: script-src 'none'</div>
+              <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">
+                Because Showcase #07 is a genuine <strong>0-byte-JS server app</strong>, launch it in its own clean tab where the HTTP response itself blocks all scripts — then disable JavaScript in DevTools and try breaking the counter, tabs, form validator, atomic session <code>&lt;db&gt;</code>, and live Linux Rust <code>honey test</code> runner.
+              </p>
+              <a class="btn primary" href="/honeyscript/showcases/zero-js-live/">Launch Live Turn-Off-JS Dare →</a>
+            </div>`;
+        }
+      }
+
+      function renderTargetShowcase(sc) {
+        if (sc.targetType === "iframe") {
+          scPanel.innerHTML = `<iframe class="sc-frame" title="Compiled Artifact Preview" src="${sc.targetUrl}" sandbox=""></iframe>`;
+        } else if (sc.targetType === "json") {
+          const payload = {
+            endpoint: "/api/tickets",
+            total: S.board.tickets.length,
+            backlog: S.board.tickets.filter((t) => t.stage === "backlog").length,
+            active: S.board.tickets.filter((t) => t.stage === "active").length,
+            done: S.board.tickets.filter((t) => t.stage === "done").length,
+            filter: S.board.filter
+          };
+          scPanel.innerHTML = `<pre class="sc-code">HTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\n\n${esc(JSON.stringify(payload, null, 2))}</pre>`;
+        } else if (sc.targetType === "csv") {
+          const lines = ["label,category,amount"].concat(S.ledger.entries.map((e) => `"${e.label}","${e.cat}",${e.amt}`));
+          scPanel.innerHTML = `<pre class="sc-code"># Sandboxed &lt;file id="csv-out" path="./expenses-export.csv" /&gt;\n${esc(lines.join("\n"))}</pre>`;
+        } else {
+          scPanel.innerHTML = `<pre class="sc-code">HTTP/1.1 200 OK\nContent-Security-Policy: default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'\nX-Frame-Options: DENY\nX-Content-Type-Options: nosniff\nReferrer-Policy: no-referrer\n\n&lt;script&gt; tags in response body: 0</pre>`;
+        }
+      }
+
+      function renderSourceShowcase(sc) {
+        if (sourceCache[sc.sourceUrl]) {
+          scPanel.innerHTML = `<pre class="sc-code">${esc(sourceCache[sc.sourceUrl])}</pre>`;
+          return;
+        }
+        scPanel.innerHTML = `<pre class="sc-code">Loading ${esc(sc.downloadFile)}...</pre>`;
+        fetch(sc.sourceUrl)
+          .then((r) => r.ok ? r.text() : Promise.reject(new Error("HTTP " + r.status)))
+          .then((txt) => {
+            sourceCache[sc.sourceUrl] = txt;
+            if (activeMode === "source" && SHOWCASES[activeSc].sourceUrl === sc.sourceUrl) {
+              scPanel.innerHTML = `<pre class="sc-code">${esc(txt)}</pre>`;
+            }
+          })
+          .catch(() => {
+            scPanel.innerHTML = `<pre class="sc-code">Download directly: ${esc(sc.sourceUrl)}</pre>`;
+          });
+      }
+
+      function renderPanel() {
+        const sc = SHOWCASES[activeSc];
+        scEyebrow.textContent = sc.eyebrow;
+        scTitle.textContent = sc.title;
+        scDesc.textContent = sc.desc;
+        scPills.innerHTML = sc.pills.map((p) => `<span class="sc-pill">${esc(p)}</span>`).join("");
+        scTargetTab.textContent = sc.targetLabel;
+
+        let actHtml = `<a class="btn" href="${sc.sourceUrl}" download>Download ${esc(sc.downloadFile)}</a>`;
+        if (sc.extraLink) {
+          actHtml += `<a class="btn${sc.extraLink.primary ? " primary" : ""}" href="${sc.extraLink.url}">${esc(sc.extraLink.label)}</a>`;
+        }
+        scActions.innerHTML = actHtml;
+
+        document.querySelectorAll(".sc-tab").forEach((b) => b.classList.toggle("active", b.dataset.sc === activeSc));
+        document.querySelectorAll(".sc-mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === activeMode));
+
+        if (activeMode === "live") renderLiveShowcase(activeSc);
+        else if (activeMode === "target") renderTargetShowcase(sc);
+        else if (activeMode === "source") renderSourceShowcase(sc);
+        else scPanel.innerHTML = `<pre class="sc-code">${esc(sc.testOut)}</pre>`;
+      }
+
+      document.querySelectorAll(".sc-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeSc = b.dataset.sc;
+          activeMode = "live";
+          renderPanel();
+        });
+      });
+      document.querySelectorAll(".sc-mode-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeMode = b.dataset.mode;
+          renderPanel();
+        });
+      });
+      document.querySelectorAll("[data-jump]").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeSc = b.dataset.jump;
+          activeMode = "live";
+          renderPanel();
+          document.getElementById("scSelector").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      renderPanel();
+    })();
+  </script>
+</body>
+</html>

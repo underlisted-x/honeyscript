@@ -1,0 +1,75 @@
+<!DOCTYPE honey>
+<html>
+<head>
+  <title>Club Velvet — VIP Door</title>
+  <link rel="honey" href="./tags.hny" />
+</head>
+<body>
+  <const tax="1.08" />
+  <var cash="500" cover="45.50" vip-open="true" guest-name="" />
+  <array crew="Veronica, Leon, Bryce" />
+  <object club name="Club Velvet" district="Jetston Downtown" heat="0" />
+
+  <fn name="with-tax" args="$amount">
+    return: round(calc($amount * $tax));
+  </fn>
+
+  <function name="admit-guest">
+    @if ($vip-open == false) {
+      #banner { color: red; display: "VIP is closed right now."; }
+    } @else if (len($guest-name) == 0) {
+      #banner { color: orange; display: "Enter a guest name first."; }
+    } @else {
+      $total: call(with-tax, $cover);
+      $cash: calc($cash + $total);
+      $club.heat: calc($club.heat + 1);
+      $crew: add $guest-name;
+      $guest-name: "";
+      save: "velvet-door";
+      #banner { color: gold; display: "Guest admitted!"; }
+      @after(3s) {
+        #banner { color: white; display: "Door ready."; }
+      }
+    }
+  </function>
+
+  <link rel="honey" href="./header.hny" />
+
+  <p id="banner">Door ready.</p>
+
+  <div id="vip-status" if="$vip-open == true">
+    <p>VIP Lounge is currently OPEN.</p>
+  </div>
+
+  <section class="controls">
+    <input id="guest-input" type="text" bind="guest-name" placeholder="Guest name..." />
+    <button id="admit-btn">Admit (\$$cover + tax)</button>
+    <button id="toggle-vip-btn">Close VIP</button>
+  </section>
+
+  <section class="guest-list">
+    <each item="member" in="crew">
+      <vip-card name="$member" role="VIP" paid="false" />
+    </each>
+  </section>
+
+  <link rel="honey" href="./footer.hny" />
+
+  <style>
+    body { background: #0f0f14; color: #f5f5f5; font-family: sans-serif; padding: 24px; }
+    #hud { color: gold; font-weight: bold; }
+    .card { background: #191926; padding: 12px 16px; border-radius: 10px; margin: 10px 0; }
+    #admit-btn:click { call: admit-guest(); }
+    #guest-input:enter { call: admit-guest(); }
+    #toggle-vip-btn:click {
+      @if ($vip-open == true) {
+        $vip-open: false;
+        #toggle-vip-btn { display: "Open VIP"; }
+      } @else {
+        $vip-open: true;
+        #toggle-vip-btn { display: "Close VIP"; }
+      }
+    }
+  </style>
+</body>
+</html>

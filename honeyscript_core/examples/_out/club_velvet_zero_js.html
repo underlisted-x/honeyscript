@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Club Velvet — VIP Door</title>
+  <style>
+    body { background: #0f0f14; color: #f5f5f5; font-family: sans-serif; padding: 24px; }
+    #hud { color: gold; font-weight: bold; }
+    .card { background: #191926; padding: 12px 16px; border-radius: 10px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+    <header class="site-header">
+      <h1>Club Velvet — Jetston Downtown</h1>
+      <p id="hud" style="color: gold; font-weight: bold">Cash: $500 | Crew: 3 | Heat: 0</p>
+    </header>
+    <p id="banner">Door ready.</p>
+    <div id="vip-status">
+      <p>VIP Lounge is currently OPEN.</p>
+    </div>
+    <section class="controls">
+      <input id="guest-input" placeholder="Guest name..." type="text" />
+      <button id="admit-btn">Admit ($45.5 + tax)</button>
+      <button id="toggle-vip-btn">Close VIP</button>
+    </section>
+    <section class="guest-list">
+      <div name="Veronica" paid="false" role="VIP">
+        <div class="card" style="background: #191926; border-radius: 10px; margin: 10px 0; padding: 12px 16px">
+          <h3>Veronica</h3>
+          <span class="badge">VIP</span>
+          <p class="status">Waiting at door</p>
+          <button class="checkin-btn">Check In</button>
+        </div>
+      </div>
+      <div name="Leon" paid="false" role="VIP">
+        <div class="card" style="background: #191926; border-radius: 10px; margin: 10px 0; padding: 12px 16px">
+          <h3>Leon</h3>
+          <span class="badge">VIP</span>
+          <p class="status">Waiting at door</p>
+          <button class="checkin-btn">Check In</button>
+        </div>
+      </div>
+      <div name="Bryce" paid="false" role="VIP">
+        <div class="card" style="background: #191926; border-radius: 10px; margin: 10px 0; padding: 12px 16px">
+          <h3>Bryce</h3>
+          <span class="badge">VIP</span>
+          <p class="status">Waiting at door</p>
+          <button class="checkin-btn">Check In</button>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <p>Built in pure HTML + CSS with HoneyScript (.hny) — Zero JavaScript.</p>
+    </footer>
+</body>
+</html>

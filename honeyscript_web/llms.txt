@@ -1,0 +1,50 @@
+# HTML+ & HoneyScript (v2.5.0 — 100% Open Source · MIT License · Underlisted X)
+
+> **Slogan:** "Don't break the internet or workflows. Extend it."
+> **License:** 100% Open Source under the [MIT License](https://underlisted-x.com/honeyscript/LICENSE.txt) — Copyright © 2026 **Underlisted X**.
+>
+> - **HTML+ (`.htmp`, `<!DOCTYPE html+>`):** Standard HTML5 & CSS3 extended cleanly for web apps, Gmail/Outlook `<table>` emails, hash-pinned static sites (`integrity="sha256-..."`), forms, embedded ACID `<db>`, pure `<style>`, reactive `<rules>`, and `<test>` suites.
+> - **HoneyScript (`.hny`, `<!DOCTYPE honey>`):** The full-power general-purpose superset language inside the HTML+ ecosystem — matching **Go, Python, C#, TypeScript, Rust, C++, and Elixir** with zero syntax breaking changes inside one ~3 MB zero-dependency Rust binary:
+>   - **Go-Style Concurrency & Elixir Supervision:** `@spawn { ... }`, `<channel id="jobs" capacity="64" />`, `chan-send`/`recv`/`try-recv`/`len`/`close`, `spawn-call`/`task-await`/`await-all`, `<supervisor id="sup" fn="worker" restarts="3" />`.
+>   - **Native Realtime & Production HTTP:** RFC 6455 WebSockets (`<socket path="/ws" id="chat" />`, `ws-send`/`ws-broadcast`), Server-Sent Events (`<stream path="/events" id="feed" />`, `sse-send`), RFC 7578 multipart file uploads (`upload-*`), and declarative `<route guard="check-auth" />` middleware.
+>   - **Flat Stack Bytecode VM:** `vm-compile("fn")`, `vm-run("fn", ...)`, and `honey bench <file> <fn> [arg]` for multi-x loop speedups.
+>   - **TypeScript/C# Deep Static Types & Cross-File LSP:** Literal union enums (`role="admin|editor|guest"`), type unions (`id="int|string"`), nullables (`bio="string?"`), recursive generics (`members="list<Member>"`, `meta="map<int>"`), and cross-file `definition` / `references` / `rename` in `honey lsp`.
+>   - **General-Purpose Zero-Dep Stdlib:** JSON, RFC 4180 CSV, ReDoS-safe Regex, UTC Date/Time, UUID v4, Base64/Hex/URL, CRC32, binary pack, HMAC-SHA256, HS256 JWT, PBKDF2-SHA256, Python/LINQ `map`/`filter`/`reduce`/`group-by`/`sort-by`, HTTP/1.1+HTTPS client, opt-in `--allow-proc` `exec()`.
+>   - **Native Redis RESP2, PostgreSQL v3.0 Wire Drivers & DB Migrations:** `redis-connect`/`cmd`/`set`/`get`, `pg-connect`/`query`, and idempotent `db-migrate()`.
+>   - **Package Manager, WASM Module Imports, GPU Compute & Device Bridge:** `honey init` / `honey add` / `honey install` (`honey.toml` + SHA-256 SRI `honey.lock`), pure-Rust WebAssembly v1 loader (`<import-wasm from="./mod.wasm" as="fast" />` calling Rust/C/C++/Go/HoneyScript `.wasm` exports), parallel GPU `<compute>` + `gpu-dispatch()`, and permission-gated `device-*` hardware APIs (`--allow-device`).
+>   - **AI/ML, 3D Shaders & Real Rust VM Step Debugger:** `<tensor>`, `<model>`, `<tool>`, `<agent>`, `<eval>`, local Vector RAG (`embed()`, `db-vec-search`), WGSL/GLSL `<shader>`, 3D physics, and line-by-line Rust VM step debugging (`Step Over`, `Continue`, live `$var` diffs).
+
+## Documentation & Machine-Readable Specs
+
+- [Official HTML Documentation (v2.5.0)](https://underlisted-x.com/honeyscript/docs/): Full static semantic HTML5 reference covering syntax, mental model, all core use cases, v2.4 general-purpose stdlib, v2.5 concurrency/WebSockets/Bytecode VM/Redis/PostgreSQL/WASM imports, CLI & package manager (`honey init/add/install/bench/lsp/fmt/test/eval/build`), and security model.
+- [Complete LLM Plain-Text Specification (v2.5.0)](https://underlisted-x.com/honeyscript/llms-full.txt): Single-file, token-efficient Markdown language reference with AI code-generation rules, full tag & built-in tables, and 11 runnable examples.
+- [Zero to HTML+ & HoneyScript (Free Beginner's Book — Web + PDF + Markdown)](https://underlisted-x.com/honeyscript/book/): Friendly, zero-jargon 14-chapter beginner's book teaching HTML+ & HoneyScript from scratch through AI/ML, Vector RAG, and 3D GPU Shaders ([PDF](https://underlisted-x.com/honeyscript/book/zero-to-html-plus.pdf) · [Markdown](https://underlisted-x.com/honeyscript/book/zero-to-html-plus.md)).
+- [XML Sitemap](https://underlisted-x.com/honeyscript/sitemap.xml): Crawl index for all HoneyScript (HTML+) pages and machine-readable specs.
+
+## Core Use Cases
+
+- Interactive Zero-JS Web Apps (`honey serve app.hny` — server-driven native DOM, works with JavaScript disabled, `CSP script-src 'none'`)
+- Real-Time WebSocket & SSE Apps (`<socket path="/ws" />`, `<stream path="/events" />`, multipart file uploads, `<route guard="..." />`)
+- Concurrent Backends, Microservices & Worker Pools (`@spawn`, `<channel>`, `<supervisor>`, Redis RESP2, PostgreSQL v3.0, JWT/PBKDF2 auth)
+- Static Websites & Component Landing Pages (`honey build --web --zero-js index.htmp` with SHA-256 SRI `<link rel="include">`)
+- Gmail, Apple Mail & Outlook HTML Emails (`honey build --email promo.htmp` — inline-CSS `<table>` HTML, zero `<script>`)
+- CLI Automation, Package Pipelines & High-Speed Compute (`honey run`, `honey bench`, `honey init/add/install`, `<import-wasm>`, `<compute>`)
+- Zero-Dependency Standalone Executables (`honey build --exe app.hny` — single native binary, zero external tools)
+- AI/ML Pipelines, Local Vector RAG & 3D WebGL2/WGSL Games (`<tensor>`, `<agent>`, `<eval>`, `<shader>`, `step-physics`)
+- Native Mobile & DeX Apps (`HoneyCode` Android ARM64 rendering `HoneyDom` directly to native Android Views over Rust JNI + `device-*` hardware bridge)
+- Domain-Specific Custom Markup (`<define tag="...">` + `<slot />`)
+
+## Ecosystem & Tools
+
+- [HoneyScript (HTML+) Home](https://underlisted-x.com/honeyscript/): Product gateway with live interactive demos.
+- [Visual Honey Studio (Web & Desktop IDE v2.5.0)](https://underlisted-x.com/honeyscript/studio/): Visual Studio-style IDE with VS Code Dark Modern + Honey AI Dark & Daylight Light themes, full HTML5 + CSS3 + HTML+ IntelliSense, Undo/Redo, red wavy error squiggles, clickable breakpoints with a Real Rust VM Line-by-Line Step Debugger, Live State / `<db>` / `<tensor>` / `<shader>` Inspector, Rust-graded Learn Quests, Verified SRI Component Gallery, and 1-click Publish `.exe` / Web / Zero-JS / Gmail Email / WASM builds across 6 templates.
+- [Downloads, Visual Honey Desktop IDE & CLI Deck (v2.5.0)](https://underlisted-x.com/honeyscript/downloads/): Standalone Visual Honey Desktop IDE (Windows `.exe`, Linux `.deb` & static musl, macOS `.app` bundle), Visual Studio-style Windows Workload Installer (bundling `visual-honey.exe`, `honey.exe` v2.5.0 with `honey lsp`, Start Menu shortcuts, and `.htmp`/`.hny` associations), VS Code Extension (`.vsix` wired to `honey lsp`), HoneyCode Mobile APK, and SHA-256 checksums.
+- [9 Real HTML+ & HoneyScript Showcases](https://underlisted-x.com/honeyscript/showcases/): Runnable, tested `.htmp` & `.hny` apps covering Invoice Studio (4 targets), HoneyBoard Zero-JS Kanban, Single-Binary Status Portal, SRI Component Kit, Event RSVP, HoneyLedger Expense Tracker, the live Zero-JS Dare, Local Vector RAG AI Agent, and WGSL GPU Physics Simulation.
+- [Live "Turn Off JavaScript" Dare](https://underlisted-x.com/honeyscript/showcases/zero-js-live/): Server-driven `Content-Security-Policy: script-src 'none'` app with 0 bytes of JS, atomic `<db>`, form validation, and live Linux Rust `honey test` runs.
+- [Live HTML+ Sandbox](https://underlisted-x.com/honeyscript/sandbox/): Interactive browser compiler with runnable `.hny`/`.htmp` presets, Gmail table email output, and typed state inspector.
+- [Ecosystem & Workflow](https://underlisted-x.com/honeyscript/ecosystem/): Interactive workflow comparison and full HTML+ platform directory.
+- [Jetston Boulevard 3D Driving Showcase](https://underlisted-x.com/honeyscript/game/): Live WebGL2 PBR + AgX Cinema 3D highway driving game built in 100% pure `.hny` ([jetston-rush.hny](https://underlisted-x.com/honeyscript/game/jetston-rush.hny)).
+- [HoneyCode Classic Web IDE](https://underlisted-x.com/honeyscript/ide/): Lightweight zero-install browser editor with live Web & Email preview.
+- [School Mode](https://underlisted-x.com/honeyscript/school/): Ten interactive auto-graded lessons teaching HTML+ from scratch.
+- [VS Code Extension (.vsix)](https://underlisted-x.com/honeyscript/downloads/honeyscript-2.3.0.vsix): Powered by native Rust `honey lsp` v2.5.0 (diagnostics, Teacher IntelliSense, hover docs, 1-click Quick-Fix code actions, formatting, and cross-file `definition`/`references`/`rename`).
+- [HoneyCode Mobile APK (Android ARM64 & DeX)](https://underlisted-x.com/honey-code.apk): Offline native Rust IDE with zero-JS native Android DOM preview.

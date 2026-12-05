@@ -1,0 +1,26 @@
+[package]
+name = "honeyscript_core"
+version = "2.5.0"
+edition = "2021"
+license = "MIT"
+authors = ["Underlisted X <hello@underlisted-x.com>"]
+homepage = "https://underlisted-x.com/honeyscript/"
+repository = "https://github.com/Underlisted-X/honeyscript"
+documentation = "https://underlisted-x.com/honeyscript/docs/"
+description = "HTML+ (.htmp) & HoneyScript (.hny) v2.5 — 100% Open-Source (MIT) general-purpose HTML5 & CSS3 superset by Underlisted X: Go-style concurrency/channels/supervision, RFC 6455 WebSockets & SSE, flat Bytecode VM, TypeScript/C# union & generic types + cross-file LSP rename, Redis & PostgreSQL (SCRAM-SHA-256) wire drivers, DB migrations, honey.toml package manager, WASM module imports, GPU compute dispatch, cross-platform device bridge, and zero-dep standalone binaries."
+
+[lib]
+name = "honeyscript_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "honey"
+path = "src/bin/honey.rs"
+
+[[bin]]
+name = "visual-honey"
+path = "src/bin/visual_honey.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

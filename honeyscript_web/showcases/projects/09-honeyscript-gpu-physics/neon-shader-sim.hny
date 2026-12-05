@@ -1,0 +1,53 @@
+<!DOCTYPE honey>
+<html lang="en">
+<head>
+  <title>HoneyScript GPU — WGSL Shaders, 3D Vectors &amp; Physics Step</title>
+</head>
+<body>
+  <!-- HoneyScript (.hny): First-Class Superset Language of HTML+ for Games & Hardware Graphics -->
+  <shader id="emerald-pbr" stage="fragment" target="wgsl">
+    @fragment
+    fn main(@location(0) uv: vec2<f32>) -> @location(0) vec4<f32> {
+      let glow = smoothstep(0.0, 1.0, uv.y);
+      return vec4<f32>(0.20 * glow, 0.91, 0.62, 1.0);
+    }
+  </shader>
+
+  <var shader-ok="false" speed="0.0" hit="false" miss="true" blend="0.0" />
+  <var frame-state="" />
+
+  <main class="gpu-shell">
+    <p class="kicker">HONEYSCRIPT (.HNY) · HARDWARE GRAPHICS &amp; 3D GAME SYSTEMS</p>
+    <h1>WGSL Shaders &amp; Deterministic 3D Physics</h1>
+    <p id="gpu-hud">Shader Valid: $shader-ok ($emerald-pbr.stage / $emerald-pbr.target) · Speed: $speed · AABB Hit: $hit</p>
+  </main>
+
+  <style>
+    body { margin: 0; padding: 28px; background: #020504; color: #f4f7f5; font-family: Inter, system-ui, sans-serif; }
+    .gpu-shell { max-width: 780px; margin: 0 auto; }
+    .kicker { font-family: monospace; font-size: 11px; letter-spacing: 0.16em; color: #34e89e; }
+    #gpu-hud { padding: 12px 14px; background: #08100c; border: 1px solid rgba(52, 232, 158, 0.25); font-family: monospace; color: #68f7b8; }
+  </style>
+
+  <rules>
+    body:load {
+      $shader-ok: shader-valid("emerald-pbr");
+      $speed: vec3-len(vec3(3, 4, 0));
+      $hit: aabb-hit(vec3(0, 0, 0), 1.0, vec3(1.5, 0, 0), 1.0);
+      $miss: aabb-hit(vec3(0, 0, 0), 1.0, vec3(12, 0, 0), 1.0);
+      $blend: lerp(10, 20, 0.25);
+      $frame-state: step-physics(vec3(0, 10, 0), vec3(0, 0, 0), vec3(0, -9.8, 0), 0.5);
+    }
+  </rules>
+
+  <eval name="validates WGSL fragment shader, vec3 algebra, AABB collision, and Euler physics">
+    assert: $shader-ok == true;
+    assert: $emerald-pbr.stage == "fragment";
+    assert: $emerald-pbr.target == "wgsl";
+    assert-close: $speed 5.0 0.0001;
+    assert: $hit == true;
+    assert: $miss == false;
+    assert-close: $blend 12.5 0.0001;
+  </eval>
+</body>
+</html>

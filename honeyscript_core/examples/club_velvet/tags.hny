@@ -1,0 +1,24 @@
+<define tag="vip-card" name="" role="Guest" paid="false">
+  <var checked-in="$paid" />
+  <div class="card">
+    <h3>$name</h3>
+    <span class="badge">$role</span>
+    <p class="status">Waiting at door</p>
+    <button class="checkin-btn">Check In</button>
+    <slot />
+  </div>
+  <fn name="toggle-entry">
+    @if ($checked-in == false) {
+      $checked-in: true;
+      .status { color: lime; display: "Inside VIP"; }
+      .checkin-btn { display: "Checked In"; }
+    } @else {
+      $checked-in: false;
+      .status { color: gray; display: "Waiting at door"; }
+      .checkin-btn { display: "Check In"; }
+    }
+  </fn>
+  <style>
+    .checkin-btn:click { call: toggle-entry(); }
+  </style>
+</define>
