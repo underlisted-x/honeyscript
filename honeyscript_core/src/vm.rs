@@ -2947,6 +2947,40 @@ impl HoneyRuntime {
         ExecFlow::Continue
     }
 
+    #[inline(never)]
+    fn call_user_fn(
+        &mut self,
+        frec: FnRecord,
+        args: Vec<HoneyValue>,
+        self_node: Option<NodeId>,
+    ) -> Result<HoneyValue, String> {
+        if self.call_depth >= MAX_CALL_DEPTH {
+            return Err(format!(
+                "Security error: call stack recursion limit exceeded ({}).",
+                MAX_CALL_DEPTH
+            ));
+        }
+        let mut scope = BTreeMap::new();
+        for (idx, pname) in frec.params.iter().enumerate() {
+            let v = args.get(idx).cloned().unwrap_or(HoneyValue::Null);
+            scope.insert(pname.clone(), v);
+        }
+        let prev_scope = self.active_scope;
+        self.active_scope = frec.scope_id;
+        self.locals.push(scope);
+        self.call_depth += 1;
+        let flow = self.exec_stmts(&frec.body, self_node);
+        self.call_depth -= 1;
+        self.locals.pop();
+        self.active_scope = prev_scope;
+        match flow {
+            ExecFlow::Return(v) => Ok(v),
+            ExecFlow::Throw(e) => Err(e),
+            ExecFlow::Continue => Ok(HoneyValue::Null),
+        }
+    }
+
+    #[inline(never)]
     fn call_fn(
         &mut self,
         name: &str,
@@ -2954,6 +2988,60 @@ impl HoneyRuntime {
         self_node: Option<NodeId>,
     ) -> Result<HoneyValue, String> {
         let lower = name.to_ascii_lowercase();
+        if let Some(res) = self.eval_builtin(&lower, &args, self_node) {
+            return res;
+        }
+
+        // v2.5.0 WebAssembly imported module call (`alias.exported_fn(a, b)`)
+        if let Some((alias, export_fn)) = name.split_once('.') {
+            if let Some(wmod) = self.wasm_modules.get(alias).cloned() {
+                return wmod.call_export(export_fn, &args);
+            }
+        }
+
+        // Look up user `<function>` / `<fn>`: check active component scope first, then global!
+        let frec = self
+            .active_scope
+            .and_then(|sid| {
+                self.component_scopes
+                    .get(sid)
+                    .and_then(|sc| sc.functions.get(name).cloned())
+            })
+            .or_else(|| self.functions.get(name).cloned());
+
+        if let Some(frec) = frec {
+            return self.call_user_fn(frec, args, self_node);
+        }
+
+        Ok(HoneyValue::Null)
+    }
+
+    #[inline(never)]
+    fn eval_builtin(
+        &mut self,
+        lower_str: &str,
+        args_ref: &[HoneyValue],
+        self_node: Option<NodeId>,
+    ) -> Option<Result<HoneyValue, String>> {
+        let lower = lower_str.to_string();
+        let args = args_ref.to_vec();
+        let mut not_builtin = false;
+        let res = self.eval_builtin_body(lower, args, self_node, &mut not_builtin);
+        if not_builtin {
+            None
+        } else {
+            Some(res)
+        }
+    }
+
+    #[inline(never)]
+    fn eval_builtin_body(
+        &mut self,
+        lower: String,
+        args: Vec<HoneyValue>,
+        self_node: Option<NodeId>,
+        not_builtin: &mut bool,
+    ) -> Result<HoneyValue, String> {
         match lower.as_str() {
             "push" => {
                 if let Some(HoneyValue::List(mut v)) = args.first().cloned() {
@@ -4433,54 +4521,11 @@ impl HoneyRuntime {
             "close" => {
                 return Ok(HoneyValue::Bool(true));
             }
-            _ => {}
-        }
-
-        // v2.5.0 WebAssembly imported module call (`alias.exported_fn(a, b)`)
-        if let Some((alias, export_fn)) = name.split_once('.') {
-            if let Some(wmod) = self.wasm_modules.get(alias).cloned() {
-                return wmod.call_export(export_fn, &args);
+            _ => {
+                *not_builtin = true;
+                return Ok(HoneyValue::Null);
             }
         }
-
-        // Look up user `<function>` / `<fn>`: check active component scope first, then global!
-        let frec = self
-            .active_scope
-            .and_then(|sid| {
-                self.component_scopes
-                    .get(sid)
-                    .and_then(|sc| sc.functions.get(name).cloned())
-            })
-            .or_else(|| self.functions.get(name).cloned());
-
-        if let Some(frec) = frec {
-            if self.call_depth >= MAX_CALL_DEPTH {
-                return Err(format!(
-                    "Security error: call stack recursion limit exceeded ({}).",
-                    MAX_CALL_DEPTH
-                ));
-            }
-            let mut scope = BTreeMap::new();
-            for (idx, pname) in frec.params.iter().enumerate() {
-                let v = args.get(idx).cloned().unwrap_or(HoneyValue::Null);
-                scope.insert(pname.clone(), v);
-            }
-            let prev_scope = self.active_scope;
-            self.active_scope = frec.scope_id;
-            self.locals.push(scope);
-            self.call_depth += 1;
-            let flow = self.exec_stmts(&frec.body, self_node);
-            self.call_depth -= 1;
-            self.locals.pop();
-            self.active_scope = prev_scope;
-            return match flow {
-                ExecFlow::Return(v) => Ok(v),
-                ExecFlow::Throw(e) => Err(e),
-                ExecFlow::Continue => Ok(HoneyValue::Null),
-            };
-        }
-
-        Ok(HoneyValue::Null)
     }
 
     fn eval_expr(&mut self, expr: &Expr, self_node: Option<NodeId>) -> Result<HoneyValue, String> {

@@ -1283,7 +1283,7 @@ pub fn http_request_native(
         let _ = stream.set_write_timeout(Some(Duration::from_secs(10)));
 
         let mut req = format!(
-            "{} {} HTTP/1.1\r\nHost: {}\r\nUser-Agent: HoneyScript/2.4.0\r\nConnection: close\r\n",
+            "{} {} HTTP/1.1\r\nHost: {}\r\nUser-Agent: HoneyScript/2.5.0\r\nConnection: close\r\n",
             upper_method, path, host_port
         );
         let mut has_ct = false;

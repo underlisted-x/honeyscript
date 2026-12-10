@@ -523,6 +523,48 @@ const CORE_TAGS: &[(&str, &str, &str, &str)] = &[
         "A living character or NPC with morphs, outfit, and animations.",
         "<actor id=\"Veronica\" style=\"pos: 2m 0m -3m; outfit: club-dress;\" />",
     ),
+    (
+        "group",
+        "<group id=\"Street_Block\" style=\"pos: 0m 0m 0m;\">\n  \n</group>",
+        "3D transform group container for props, actors, and lights.",
+        "<group id=\"Downtown_Block\">...</group>",
+    ),
+    (
+        "zone",
+        "<zone id=\"Vip_Zone\" style=\"pos: 0m 0m 0m; scale: 4m 3m 4m;\" />",
+        "Interactive 3D trigger volume or venue zone inside a scene.",
+        "<zone id=\"Talk_Npc\" style=\"pos: 12m 0m -8m;\" />",
+    ),
+    (
+        "prop",
+        "<prop id=\"Neon_Sign\" src=\"./runtime/props/neon_sign.glb\" style=\"pos: 0m 2m 0m;\" />",
+        "Places a 3D static prop or custom GLB model in the scene.",
+        "<prop id=\"Bench_1\" style=\"pos: 2m 0m -4m;\" />",
+    ),
+    (
+        "room",
+        "<room id=\"Suite_104\" style=\"lighting: warm-neon;\">\n  \n</room>",
+        "Walkable interior room definition inside a Studio world.",
+        "<room id=\"Suite_104\">...</room>",
+    ),
+    (
+        "ui",
+        "<ui id=\"HUD_Status\">$msg</ui>",
+        "Studio live HUD overlay element bound to HoneyScript `$variables`.",
+        "<ui id=\"HUD_Objective\">Objective: Reach the Downtown Plaza</ui>",
+    ),
+    (
+        "vehicle",
+        "<vehicle id=\"Whip_1\" model=\"coupe\" style=\"pos: 0m 0m 0m;\" />",
+        "Drivable 3D street vehicle spawned inside a Honey Studio world.",
+        "<vehicle id=\"Street_Coupe\" model=\"coupe\" style=\"pos: 16m 0m 24m;\" />",
+    ),
+    (
+        "slot",
+        "<slot />",
+        "Placeholder inside a `<define>` custom HTML+ component where child content renders.",
+        "<define tag=\"vip-card\"><div><slot /></div></define>",
+    ),
     // v2.5.0 Concurrency, Realtime WS/SSE, Supervision, WASM Imports & GPU Compute Tags
     (
         "channel",
@@ -869,6 +911,35 @@ const CORE_BUILTINS: &[(&str, &str, &str, &str)] = &[
     ("http-post", "http-post($url, $payload, $headers)", "Performs an HTTP POST request with JSON body & custom headers.", "$res: http-post($api, $data);"),
     ("http-request", "http-request(\"PUT\", $url, $headers, $body)", "Full HTTP client supporting GET, POST, PUT, PATCH, DELETE, headers & body.", "$res: http-request(\"PATCH\", $url, $hdrs, $body);"),
     ("exec", "exec(\"git\", \"status\", \"--short\")", "Runs an OS command (opt-in `--allow-proc`) returning `{ status, ok, stdout, stderr }`.", "$git: exec(\"git\", \"rev-parse\", \"--short\", \"HEAD\");"),
+    // v2.5.0 Go Concurrency, Realtime WS/SSE, GPU Compute, WASM, Migrations, Redis/Postgres & Studio Signals
+    ("chan-send", "chan-send($jobs, \"task\")", "v2.5 Sends a message into a multi-core `<channel>` across `@spawn` worker threads.", "chan-send($jobs, $payload);"),
+    ("chan-recv", "chan-recv($jobs)", "v2.5 Blocks until the next message arrives from a `<channel>`.", "$msg: chan-recv($jobs);"),
+    ("chan-try-recv", "chan-try-recv($jobs)", "v2.5 Non-blocking receive from a `<channel>` (returns empty if none queued).", "$msg: chan-try-recv($jobs);"),
+    ("chan-len", "chan-len($jobs)", "v2.5 Returns the number of queued messages waiting in a `<channel>`.", "$pending: chan-len($jobs);"),
+    ("chan-close", "chan-close($jobs)", "v2.5 Cleanly closes a `<channel>` so worker loops finish gracefully.", "chan-close($jobs);"),
+    ("ws-send", "ws-send($client, $payload)", "v2.5 Sends a native RFC 6455 WebSocket frame to a connected client.", "ws-send($client, json-stringify($ev));"),
+    ("ws-broadcast", "ws-broadcast(\"chat\", $payload)", "v2.5 Broadcasts a WebSocket message to every client connected to `<socket id=\"chat\">`.", "ws-broadcast(\"chat\", $msg);"),
+    ("sse-send", "sse-send(\"feed\", \"update\", $payload)", "v2.5 Pushes a live Server-Sent Event over `<stream id=\"feed\">`.", "sse-send(\"feed\", \"tick\", $data);"),
+    ("gpu-dispatch", "gpu-dispatch(\"scale-kernel\", $tensor, 2.0)", "v2.5 Runs a parallel `<compute>` GPU kernel over a dense `<tensor>`.", "$out: gpu-dispatch(\"relu-k\", $x);"),
+    ("wasm-call", "wasm-call(\"fast\", \"add\", 20, 22)", "v2.5 Calls an exported function inside an `<import-wasm>` WebAssembly module.", "$sum: wasm-call(\"fast\", \"add\", $a, $b);"),
+    ("db-migrate", "db-migrate($store, \"001_init\", \"CREATE TABLE users (id, email)\")", "v2.5 Applies an idempotent versioned schema migration tracked in `_honey_migrations`.", "$applied: db-migrate($store, \"001\", $sql);"),
+    ("redis-connect", "redis-connect(\"127.0.0.1:6379\")", "v2.5 Opens a native zero-dep RESP2 Redis connection.", "$rds: redis-connect(\"127.0.0.1:6379\");"),
+    ("redis-get", "redis-get($rds, \"session:1\")", "v2.5 Fetches a key from Redis over native RESP2.", "$val: redis-get($rds, $key);"),
+    ("redis-set", "redis-set($rds, \"session:1\", $val)", "v2.5 Stores a key/value pair in Redis over native RESP2.", "$ok: redis-set($rds, $key, $val);"),
+    ("pg-connect", "pg-connect(\"postgres://user:pass@127.0.0.1:5432/app\")", "v2.5 Connects to PostgreSQL v3.0 with SCRAM-SHA-256 auth.", "$pg: pg-connect($pg-url);"),
+    ("pg-query", "pg-query($pg, \"SELECT id, name FROM users LIMIT 10\")", "v2.5 Runs a PostgreSQL query and returns rows as HoneyScript objects.", "$rows: pg-query($pg, $sql);"),
+    ("device-info", "device-info()", "v2.5 Returns cross-platform OS, architecture, and CPU core details.", "$sys: device-info();"),
+    ("signal", "signal(\"mission_start\")", "Matches or fires a live Honey Studio gameplay signal inside `@on(signal(...))`.", "@on(signal(\"mission_start\")) { $score: calc($score + 10); }"),
+];
+
+const STUDIO_SIGNALS: &[(&str, &str, &str)] = &[
+    ("HNY:TOAST|Message here", "Shows an immediate golden HUD toast inside live Honey Studio PlayTest.", "notify: \"HNY:TOAST|Checkpoint reached!\";"),
+    ("HNY:ACT|ACT 1 — CUSTOM|Mission Title|Objective text", "Updates the active Act & Mission Objective HUD card live.", "notify: \"HNY:ACT|ACT 1|Neon Run|Reach the Downtown Plaza\";"),
+    ("HNY:WARP|downtown", "Warps the player immediately to a target Studio zone (`downtown`, `plaza`, `garage`, `suite_104`).", "notify: \"HNY:WARP|downtown\";"),
+    ("HNY:ENDING|ENDING TITLE|Epilogue subtitle", "Triggers a playable scene Ending banner inside PlayTest.", "notify: \"HNY:ENDING|CHAPTER COMPLETE|All objectives cleared.\";"),
+    ("mission_start", "Gameplay signal emitted when a Studio mission starts.", "@on(signal(\"mission_start\")) { ... }"),
+    ("checkpoint_reached", "Gameplay signal emitted when the player enters a checkpoint `<zone>`.", "@on(signal(\"checkpoint_reached\")) { ... }"),
+    ("dialog_complete", "Gameplay signal emitted when an NPC conversation finishes.", "@on(signal(\"dialog_complete\")) { ... }"),
 ];
 
 const LIGHTING_PRESETS: &[(&str, &str)] = &[
@@ -918,7 +989,24 @@ pub fn get_completions(src: &str, cursor_byte: usize) -> Vec<CompletionItem> {
 
     let mut items = Vec::new();
 
-    // 1. Tag completion (`<...`)
+    // 1. Tag completion (`<...` or `<!...`)
+    if prefix_lower.starts_with("<!") {
+        items.push(CompletionItem {
+            label: "<!DOCTYPE html+>".to_string(),
+            insert_text: "<!DOCTYPE html+>".to_string(),
+            kind: CompletionKind::Tag,
+            plain_english: "Canonical HTML+ v2.5 document header (enables zero-JS reactive tags, <rules>, and <test>).".to_string(),
+            example: "<!DOCTYPE html+>\n<html>...</html>".to_string(),
+        });
+        items.push(CompletionItem {
+            label: "<!-- comment -->".to_string(),
+            insert_text: "<!--  -->".to_string(),
+            kind: CompletionKind::Snippet,
+            plain_english: "HTML+ / HoneyScript comment ignored by the compiler.".to_string(),
+            example: "<!-- HTML+ v2.5 Interactive Component -->".to_string(),
+        });
+        return items;
+    }
     if let Some(tag_pref) = prefix_lower.strip_prefix('<') {
         for (name, ins, desc, ex) in CORE_TAGS {
             if name.starts_with(tag_pref) {
@@ -932,6 +1020,30 @@ pub fn get_completions(src: &str, cursor_byte: usize) -> Vec<CompletionItem> {
             }
         }
         return items;
+    }
+
+    // 1.25 Studio Game Bridge / Signal completions inside `notify: "..."` or `signal("...")`
+    let tail_trim = before[..token_start].trim_end();
+    if tail_trim.ends_with("notify:") || tail_trim.ends_with("notify: \"") || tail_trim.ends_with("signal(\"") || tail_trim.ends_with("emit-signal:") {
+        for (sig, desc, ex) in STUDIO_SIGNALS {
+            if prefix_lower.is_empty() || sig.to_ascii_lowercase().contains(&prefix_lower) {
+                let ins = if tail_trim.ends_with('"') {
+                    format!("{}\"", sig)
+                } else {
+                    format!("\"{}\";", sig)
+                };
+                items.push(CompletionItem {
+                    label: (*sig).to_string(),
+                    insert_text: ins,
+                    kind: CompletionKind::Snippet,
+                    plain_english: (*desc).to_string(),
+                    example: (*ex).to_string(),
+                });
+            }
+        }
+        if !items.is_empty() {
+            return items;
+        }
     }
 
     // 1.5 Context-aware HTML5 + HTML+ Attribute completion inside an open tag (`<input bi...`, `<div cl...`)
@@ -1315,11 +1427,52 @@ pub fn get_completions(src: &str, cursor_byte: usize) -> Vec<CompletionItem> {
     items
 }
 
-/// Checks a `.hny` / `.honey` file for syntax errors, `<const>` mutation violations, and property typos with 1-tap Auto-Fix!
+/// Checks an HTML+ (`.htmp`) or HoneyScript (`.hny` / `.honey`) file for syntax errors,
+/// `<const>` mutation violations, unbalanced braces/parens, unclosed strings, missing semicolons,
+/// misspelled tags, undefined `$var` typos, and property typos — all with exact spans & 1-tap Auto-Fix!
 pub fn diagnose(src: &str) -> Vec<Diagnostic> {
     let mut diags = Vec::new();
+    let line_starts: Vec<usize> = std::iter::once(0)
+        .chain(src.match_indices('\n').map(|(i, _)| i + 1))
+        .collect();
+    let line_col_to_byte = |line_1: usize, col_1: usize| -> usize {
+        let li = line_1.saturating_sub(1);
+        let base = line_starts.get(li).copied().unwrap_or(src.len());
+        let line_slice = &src[base..];
+        let line_len = line_slice.find('\n').unwrap_or(line_slice.len());
+        let mut off = 0usize;
+        for (ci, (bi, _)) in line_slice[..line_len].char_indices().enumerate() {
+            if ci + 1 >= col_1 {
+                off = bi;
+                break;
+            }
+            off = bi + 1;
+        }
+        (base + off).min(src.len())
+    };
 
-    // 1. Parse + static `<const>` immutability check
+    // 1. Parse + static `<const>` immutability check + declared symbol table
+    let mut declared_vars: BTreeSet<String> = BTreeSet::new();
+    let mut declared_consts: BTreeSet<String> = BTreeSet::new();
+    let mut defined_custom_tags: BTreeSet<String> = BTreeSet::new();
+    let has_external_includes = src.contains("<link") || src.contains("<import");
+
+    // Pre-scan `<const ...>` names so const-mutation red error markers ALWAYS fire even mid-syntax-error!
+    for line in src.lines() {
+        let t = line.trim();
+        let tl = t.to_ascii_lowercase();
+        if tl.starts_with("<const ") || (tl.starts_with("<var ") && tl.contains("readonly")) {
+            for tok in t.split_whitespace().skip(1) {
+                if let Some(eq) = tok.find('=') {
+                    let k = tok[..eq].trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '-' && c != '_');
+                    if !k.is_empty() && !matches!(k, "type" | "scope" | "readonly" | "id" | "class") {
+                        declared_consts.insert(k.to_string());
+                    }
+                }
+            }
+        }
+    }
+
     match parse_honey_document(src) {
         Err(err) => {
             let mut fix_label = None;
@@ -1335,6 +1488,24 @@ pub fn diagnose(src: &str) -> Vec<Diagnostic> {
                     fix_end = Some(src.len());
                     fix_replacement = Some(format!("\n</{}>", tag));
                 }
+            }
+            if fix_start.is_none() {
+                let s = line_col_to_byte(err.line, err.col);
+                let mut e = s;
+                for (bi, ch) in src[s..].char_indices() {
+                    if bi > 0 && (ch.is_whitespace() || ch == '\n' || ch == '\r') {
+                        break;
+                    }
+                    e = s + bi + ch.len_utf8();
+                }
+                if e == s && s < src.len() {
+                    e = (s + 1).min(src.len());
+                    while e < src.len() && !src.is_char_boundary(e) {
+                        e += 1;
+                    }
+                }
+                fix_start = Some(s);
+                fix_end = Some(e);
             }
             diags.push(Diagnostic {
                 line: err.line,
@@ -1354,98 +1525,716 @@ pub fn diagnose(src: &str) -> Vec<Diagnostic> {
                 check_const_mutations(&doc.style_blocks, &consts, &mut diags);
                 check_const_mutations_in_nodes(&doc.roots, &consts, &mut diags);
             }
+            let mut ids = Vec::new();
+            let mut classes = Vec::new();
+            let mut vars = BTreeMap::new();
+            scan_ast_symbols(&doc.roots, &mut ids, &mut classes, &mut vars);
+            for k in vars.keys() {
+                declared_vars.insert(k.clone());
+            }
+            collect_extra_scopes(&doc.roots, &mut declared_vars, &mut defined_custom_tags);
         }
     }
 
-    // 2. Check unmatched curly braces `{` vs `}`
-    let open_braces = src.matches('{').count();
-    let close_braces = src.matches('}').count();
-    if open_braces > close_braces {
-        let missing = open_braces - close_braces;
-        diags.push(Diagnostic {
-            line: src.lines().count().max(1),
-            col: 1,
-            severity: DiagSeverity::Error,
-            message: format!(
-                "You have {} unclosed '{{' brace(s) — add '}}' to close the block.",
-                missing
-            ),
-            fix_label: Some(format!("Add {} closing '}}'", missing)),
-            fix_start: Some(src.len()),
-            fix_end: Some(src.len()),
-            fix_replacement: Some("}".repeat(missing)),
-        });
-    }
+    // Fallback scan for <define tag="..."> & <var ...> even if parse failed mid-edit
+    scan_defines_and_vars_fallback(src, &mut declared_vars, &mut defined_custom_tags);
 
-    // 3. Check for common beginner property typos (e.g. `lightng:`, `colr:`) with 1-tap Auto-Fix (CRLF-safe!)
+    // 2. Line-by-line structural & semantic checks (exact line/col + byte spans for Red Error Markers!)
+    let lines: Vec<&str> = src.split_inclusive('\n').collect();
     let mut byte_offset = 0usize;
-    let mut in_non_css_block = false;
-    for (idx, raw_segment) in src.split_inclusive('\n').enumerate() {
+    let mut in_html_comment = false;
+    let mut active_block: Option<&'static str> = None; // "rules" | "style" | "fn" | "test" | "eval" | "shader" | "compute" | "pre"
+    let mut brace_stack: Vec<(usize, usize, usize)> = Vec::new(); // (line, col, byte_pos)
+    let mut paren_stack: Vec<(usize, usize, usize)> = Vec::new();
+
+    for (idx, raw_segment) in lines.iter().enumerate() {
         let line_str = raw_segment.trim_end_matches(&['\r', '\n'][..]);
         let line_no = idx + 1;
         let trimmed = line_str.trim();
         let lower_t = trimmed.to_ascii_lowercase();
-        if lower_t.starts_with("<test") || lower_t.starts_with("<eval") || lower_t.starts_with("<shader") {
-            in_non_css_block = true;
-        }
-        if lower_t.contains("</test>") || lower_t.contains("</eval>") || lower_t.contains("</shader>") {
-            in_non_css_block = false;
+
+        // Track multi-line HTML comments `<!-- ... -->`
+        if in_html_comment {
+            if trimmed.contains("-->") {
+                in_html_comment = false;
+            }
             byte_offset += raw_segment.len();
             continue;
         }
-        if !in_non_css_block
-            && !trimmed.starts_with('<')
-            && !trimmed.starts_with('@')
-            && !trimmed.starts_with("//")
-            && !trimmed.starts_with("/*")
+        if trimmed.starts_with("<!--") {
+            if !trimmed.contains("-->") {
+                in_html_comment = true;
+            }
+            byte_offset += raw_segment.len();
+            continue;
+        }
+
+        // Detect block enter/exit tags
+        let was_block = active_block;
+        let opens_block = if lower_t.starts_with("<rules") && !lower_t.contains("</rules>") {
+            Some("rules")
+        } else if lower_t.starts_with("<style") && !lower_t.contains("</style>") {
+            Some("style")
+        } else if (lower_t.starts_with("<function") || lower_t.starts_with("<fn ") || lower_t == "<fn>")
+            && !lower_t.contains("</function>")
+            && !lower_t.contains("</fn>")
         {
-            if let Some(colon) = line_str.find(':') {
-                let lhs = line_str[..colon].trim();
-                if !lhs.is_empty()
-                    && !lhs.starts_with("--")
-                    && !lhs.starts_with('$')
-                    && !lhs.starts_with('#')
-                    && !lhs.starts_with('.')
-                    && lhs.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
-                {
-                    let is_known = CORE_PROPERTIES
-                        .iter()
-                        .any(|(p, _, _, _)| p.eq_ignore_ascii_case(lhs))
-                        || matches!(
-                            lhs.to_ascii_lowercase().as_str(),
-                            "src" | "volume" | "loop" | "mode" | "intensity" | "type" | "speed"
-                                | "radius" | "margin" | "border" | "border-radius" | "width"
-                                | "height" | "font-family" | "font-size" | "font-weight"
-                                | "text-align" | "cash" | "heat" | "count" | "mood" | "spawn"
-                                | "title" | "bind" | "animation" | "gap" | "cursor"
-                                | "background-color" | "max-width" | "set" | "trigger" | "assert"
-                                | "assert-valid" | "assert-invalid" | "assert-close"
-                                | "assert-gt" | "assert-lt" | "assert-text" | "return"
-                        );
-                    if !is_known {
-                        if let Some(best) = closest_property(lhs) {
-                            let start_in_line = line_str.find(lhs).unwrap_or(0);
-                            let abs_start = byte_offset + start_in_line;
-                            let abs_end = abs_start + lhs.len();
+            Some("fn")
+        } else if lower_t.starts_with("<test") && !lower_t.contains("</test>") {
+            Some("test")
+        } else if lower_t.starts_with("<eval") && !lower_t.contains("</eval>") {
+            Some("eval")
+        } else if lower_t.starts_with("<shader") && !lower_t.contains("</shader>") {
+            Some("shader")
+        } else if lower_t.starts_with("<compute") && !lower_t.contains("</compute>") {
+            Some("compute")
+        } else if lower_t.starts_with("<pre") && !lower_t.contains("</pre>") {
+            Some("pre")
+        } else {
+            None
+        };
+
+        let closes_block = lower_t.contains("</rules>")
+            || lower_t.contains("</style>")
+            || lower_t.contains("</function>")
+            || lower_t.contains("</fn>")
+            || lower_t.contains("</test>")
+            || lower_t.contains("</eval>")
+            || lower_t.contains("</shader>")
+            || lower_t.contains("</compute>")
+            || lower_t.contains("</pre>");
+
+        if let Some(b) = opens_block {
+            active_block = Some(b);
+            // Also capture <fn args="$a, $b"> local parameter names!
+            if b == "fn" {
+                collect_fn_args_from_line(line_str, &mut declared_vars);
+            }
+            byte_offset += raw_segment.len();
+            continue;
+        }
+        if closes_block {
+            active_block = None;
+            byte_offset += raw_segment.len();
+            continue;
+        }
+
+        let in_raw_block = matches!(was_block, Some("shader" | "compute" | "pre"));
+        let in_code_block = matches!(was_block, Some("rules" | "style" | "fn" | "test" | "eval"));
+        let in_logic_block = matches!(was_block, Some("rules" | "fn"));
+        let is_comment_line = trimmed.starts_with("//") || trimmed.starts_with("/*") || trimmed.starts_with('*');
+
+        if !in_raw_block && !is_comment_line {
+            // 2a. Quote-aware `{` `}` and `(` `)` and unclosed `"` check!
+            let mut in_dq = false;
+            let mut in_sq = false;
+            let mut dq_start_col = 1usize;
+            let mut escaped = false;
+            let mut prev_ch = '\0';
+            let chars_vec: Vec<(usize, char)> = line_str.char_indices().collect();
+            for (ci, &(bi, ch)) in chars_vec.iter().enumerate() {
+                if !in_dq && !in_sq && ch == '/' && prev_ch == '/' {
+                    break; // rest of line is `//` comment
+                }
+                if escaped {
+                    escaped = false;
+                    prev_ch = ch;
+                    continue;
+                }
+                if ch == '\\' && (in_dq || in_sq) {
+                    escaped = true;
+                    prev_ch = ch;
+                    continue;
+                }
+                if ch == '"' && !in_sq {
+                    if !in_dq {
+                        in_dq = true;
+                        dq_start_col = ci + 1;
+                    } else {
+                        in_dq = false;
+                    }
+                } else if ch == '\'' && !in_dq && in_code_block {
+                    in_sq = !in_sq;
+                } else if !in_dq && !in_sq {
+                    if in_code_block {
+                        match ch {
+                            '{' => brace_stack.push((line_no, ci + 1, byte_offset + bi)),
+                            '}' => {
+                                if brace_stack.pop().is_none() {
+                                    diags.push(Diagnostic {
+                                        line: line_no,
+                                        col: ci + 1,
+                                        severity: DiagSeverity::Error,
+                                        message: "Unexpected extra '}' brace with no matching '{'.".into(),
+                                        fix_label: Some("Remove stray '}'".into()),
+                                        fix_start: Some(byte_offset + bi),
+                                        fix_end: Some(byte_offset + bi + 1),
+                                        fix_replacement: Some(String::new()),
+                                    });
+                                }
+                            }
+                            '(' => paren_stack.push((line_no, ci + 1, byte_offset + bi)),
+                            ')' => {
+                                if paren_stack.pop().is_none() {
+                                    diags.push(Diagnostic {
+                                        line: line_no,
+                                        col: ci + 1,
+                                        severity: DiagSeverity::Error,
+                                        message: "Unexpected extra ')' parenthesis with no matching '('.".into(),
+                                        fix_label: Some("Remove stray ')'".into()),
+                                        fix_start: Some(byte_offset + bi),
+                                        fix_end: Some(byte_offset + bi + 1),
+                                        fix_replacement: Some(String::new()),
+                                    });
+                                }
+                            }
+                            _ => {}
+                        }
+                    }
+                }
+                prev_ch = ch;
+            }
+
+            // Unclosed double quote on this line (in logic/style blocks, or a closed `<tag ...>` missing its closing quote — allows valid multi-line `style="\n...\n"`)
+            if in_dq && (in_code_block || (trimmed.starts_with('<') && trimmed.ends_with('>'))) {
+                let line_end_byte = byte_offset + line_str.len();
+                diags.push(Diagnostic {
+                    line: line_no,
+                    col: dq_start_col,
+                    severity: DiagSeverity::Error,
+                    message: "Unclosed string literal — missing closing '\"' quote.".into(),
+                    fix_label: Some("Close quote '\"'".into()),
+                    fix_start: Some(line_end_byte),
+                    fix_end: Some(line_end_byte),
+                    fix_replacement: Some("\"".into()),
+                });
+            }
+
+            // 2b. Missing semicolon `;` check inside `<rules>`, `<style>`, `<fn>`, `<test>`, `<eval>`
+            if in_code_block && !trimmed.is_empty() && !trimmed.starts_with('<') && !trimmed.starts_with('@') {
+                // Strip trailing `// ...` or `/* ... */` inline comment before inspecting ending
+                let code_part = strip_inline_comment(line_str).trim_end();
+                let code_trim = code_part.trim();
+                let next_nonempty = lines[idx + 1..]
+                    .iter()
+                    .map(|l| l.trim())
+                    .find(|l| !l.is_empty() && !l.starts_with("//"));
+                let next_is_open_brace = next_nonempty.map(|n| n.starts_with('{')).unwrap_or(false);
+                let ends_cleanly = code_trim.ends_with(';')
+                    || code_trim.ends_with('{')
+                    || code_trim.ends_with('}')
+                    || code_trim.ends_with(',')
+                    || code_trim.ends_with('(')
+                    || code_trim.ends_with("*/")
+                    || code_trim.is_empty();
+                if !ends_cleanly && !next_is_open_brace && !in_dq {
+                    if let Some(colon) = code_trim.find(':') {
+                        let lhs = code_trim[..colon].trim();
+                        let rhs = code_trim[colon + 1..].trim();
+                        // True declaration: `$var: expr` or `prop-name: val` (NOT a selector like `#btn:click` or `.a:hover` with empty rhs)
+                        let is_var_assign = lhs.starts_with('$') && !rhs.is_empty();
+                        let is_prop_decl = !lhs.is_empty()
+                            && !lhs.starts_with('#')
+                            && !lhs.starts_with('.')
+                            && !lhs.starts_with(':')
+                            && !lhs.contains(' ')
+                            && lhs.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+                            && !rhs.is_empty()
+                            && !rhs.starts_with("hover")
+                            && !rhs.starts_with("focus")
+                            && !rhs.starts_with("active")
+                            && !rhs.starts_with("click")
+                            && !rhs.starts_with("submit")
+                            && !rhs.starts_with("load");
+                        if is_var_assign || is_prop_decl {
+                            let insert_at = byte_offset + code_part.len();
                             diags.push(Diagnostic {
                                 line: line_no,
-                                col: start_in_line + 1,
-                                severity: DiagSeverity::Hint,
-                                message: format!("Did you mean `{}` instead of `{}`?", best, lhs),
-                                fix_label: Some(format!("Fix `{}` → `{}`", lhs, best)),
-                                fix_start: Some(abs_start),
-                                fix_end: Some(abs_end),
-                                fix_replacement: Some(best.to_string()),
+                                col: code_part.chars().count() + 1,
+                                severity: DiagSeverity::Error,
+                                message: format!("Missing semicolon ';' at end of `{}` statement.", lhs),
+                                fix_label: Some("Add ';'".into()),
+                                fix_start: Some(insert_at),
+                                fix_end: Some(insert_at),
+                                fix_replacement: Some(";".into()),
                             });
                         }
                     }
                 }
             }
+
+            // 2c. Capture loop/catch/local assigned vars on this line before checking undefined `$vars` & `<const>` mutations
+            if in_logic_block {
+                collect_local_vars_from_logic_line(trimmed, &mut declared_vars);
+                if !declared_consts.is_empty() {
+                    let code_clean = strip_inline_comment(line_str).trim();
+                    if let Some(colon) = code_clean.find(':') {
+                        let lhs = code_clean[..colon].trim();
+                        if let Some(cname) = lhs.strip_prefix('$') {
+                            let root = cname.split('.').next().unwrap_or(cname);
+                            if declared_consts.contains(root) {
+                                let start_in_line = line_str.find(lhs).unwrap_or(0);
+                                diags.push(Diagnostic {
+                                    line: line_no,
+                                    col: start_in_line + 1,
+                                    severity: DiagSeverity::Error,
+                                    message: format!(
+                                        "Cannot reassign constant '${}' — declared with <const>.",
+                                        root
+                                    ),
+                                    fix_label: None,
+                                    fix_start: Some(byte_offset + start_in_line),
+                                    fix_end: Some(byte_offset + start_in_line + lhs.len()),
+                                    fix_replacement: None,
+                                });
+                            }
+                        }
+                    }
+                }
+                check_undefined_vars_in_line(
+                    line_str,
+                    line_no,
+                    byte_offset,
+                    &declared_vars,
+                    has_external_includes,
+                    &mut diags,
+                );
+            }
+
+            // 2d. Unknown / misspelled HTML+ & HoneyScript `<tag>` check (markup outside code/raw blocks)
+            if !in_code_block && !in_raw_block {
+                check_unknown_tags_in_line(
+                    line_str,
+                    line_no,
+                    byte_offset,
+                    &defined_custom_tags,
+                    &mut diags,
+                );
+            }
+
+            // 2e. Common beginner CSS/HoneyScript property typo check (e.g. `lightng:`, `colr:`)
+            if !matches!(was_block, Some("test" | "eval" | "shader" | "compute" | "pre"))
+                && !trimmed.starts_with('<')
+                && !trimmed.starts_with('@')
+            {
+                if let Some(colon) = line_str.find(':') {
+                    let lhs = line_str[..colon].trim();
+                    if !lhs.is_empty()
+                        && !lhs.starts_with("--")
+                        && !lhs.starts_with('$')
+                        && !lhs.starts_with('#')
+                        && !lhs.starts_with('.')
+                        && lhs.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+                    {
+                        let is_known = CORE_PROPERTIES
+                            .iter()
+                            .any(|(p, _, _, _)| p.eq_ignore_ascii_case(lhs))
+                            || matches!(
+                                lhs.to_ascii_lowercase().as_str(),
+                                "src" | "volume" | "loop" | "mode" | "intensity" | "type" | "speed"
+                                    | "radius" | "margin" | "border" | "border-radius" | "width"
+                                    | "height" | "font-family" | "font-size" | "font-weight"
+                                    | "text-align" | "cash" | "heat" | "count" | "mood" | "spawn"
+                                    | "title" | "bind" | "animation" | "gap" | "cursor"
+                                    | "background-color" | "max-width" | "set" | "trigger" | "assert"
+                                    | "assert-valid" | "assert-invalid" | "assert-close"
+                                    | "assert-gt" | "assert-lt" | "assert-text" | "return"
+                                    | "grid-column" | "grid-row" | "align-self" | "justify-self"
+                                    | "flex-grow" | "flex-shrink" | "flex-basis" | "order"
+                                    | "stroke" | "fill" | "stroke-width" | "accent-color"
+                                    | "scroll-behavior" | "text-overflow" | "word-break"
+                                    | "resize" | "list-style" | "border-collapse"
+                            );
+                        if !is_known {
+                            if let Some(best) = closest_property(lhs) {
+                                let start_in_line = line_str.find(lhs).unwrap_or(0);
+                                let abs_start = byte_offset + start_in_line;
+                                let abs_end = abs_start + lhs.len();
+                                diags.push(Diagnostic {
+                                    line: line_no,
+                                    col: start_in_line + 1,
+                                    severity: DiagSeverity::Hint,
+                                    message: format!("Did you mean `{}` instead of `{}`?", best, lhs),
+                                    fix_label: Some(format!("{} -> {}", lhs, best)),
+                                    fix_start: Some(abs_start),
+                                    fix_end: Some(abs_end),
+                                    fix_replacement: Some(best.to_string()),
+                                });
+                            }
+                        }
+                    }
+                }
+            }
         }
+
         byte_offset += raw_segment.len();
     }
 
+    // Report any remaining unclosed `{` or `(` right on the exact line that opened them!
+    for &(lno, col, bpos) in &brace_stack {
+        diags.push(Diagnostic {
+            line: lno,
+            col,
+            severity: DiagSeverity::Error,
+            message: format!("Unclosed '{{' brace opened on line {} — add '}}' to close the block.", lno),
+            fix_label: Some("Add closing '}'".into()),
+            fix_start: Some(src.len()),
+            fix_end: Some(src.len()),
+            fix_replacement: Some("\n}".into()),
+        });
+        let _ = bpos;
+    }
+    for &(lno, col, bpos) in &paren_stack {
+        let end_of_line = src[bpos..]
+            .find('\n')
+            .map(|o| bpos + o)
+            .unwrap_or(src.len());
+        let trim_end = src[bpos..end_of_line].trim_end().len() + bpos;
+        diags.push(Diagnostic {
+            line: lno,
+            col,
+            severity: DiagSeverity::Error,
+            message: format!("Unclosed '(' parenthesis on line {} — missing matching ')'.", lno),
+            fix_label: Some("Add closing ')'".into()),
+            fix_start: Some(trim_end),
+            fix_end: Some(trim_end),
+            fix_replacement: Some(")".into()),
+        });
+    }
+
+    diags.sort_by_key(|d| (d.line, d.col, matches!(d.severity, DiagSeverity::Hint)));
+    diags.dedup_by(|a, b| a.line == b.line && a.message == b.message);
     diags
+}
+
+fn strip_inline_comment(line: &str) -> &str {
+    let mut in_dq = false;
+    let mut in_sq = false;
+    let bytes = line.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if b == b'"' && !in_sq && (i == 0 || bytes[i - 1] != b'\\') {
+            in_dq = !in_dq;
+        } else if b == b'\'' && !in_dq && (i == 0 || bytes[i - 1] != b'\\') {
+            in_sq = !in_sq;
+        } else if !in_dq && !in_sq && i + 1 < bytes.len() && bytes[i] == b'/' && bytes[i + 1] == b'/' {
+            return &line[..i];
+        }
+        i += 1;
+    }
+    line
+}
+
+fn collect_extra_scopes(
+    nodes: &[HtmlNode],
+    vars: &mut BTreeSet<String>,
+    custom_tags: &mut BTreeSet<String>,
+) {
+    for n in nodes {
+        let tl = n.tag.to_ascii_lowercase();
+        if tl == "define" {
+            if let Some(t) = n.attrs.get("tag") {
+                custom_tags.insert(t.to_ascii_lowercase());
+            }
+            for k in &n.attr_order {
+                if !matches!(k.as_str(), "tag" | "id" | "class") {
+                    vars.insert(k.trim_start_matches('$').to_string());
+                }
+            }
+        } else if tl == "each" {
+            if let Some(item) = n.attrs.get("item") {
+                vars.insert(item.trim_start_matches('$').to_string());
+            }
+        } else if tl == "function" || tl == "fn" {
+            if let Some(args) = n.attrs.get("args") {
+                for a in args.split(&[',', ' '][..]) {
+                    let clean = a.trim().trim_start_matches('$');
+                    if !clean.is_empty() {
+                        vars.insert(clean.to_string());
+                    }
+                }
+            }
+        } else if matches!(tl.as_str(), "channel" | "socket" | "stream" | "compute" | "fetch" | "supervisor") {
+            if let Some(id) = n.attrs.get("id").or_else(|| n.attrs.get("into")) {
+                vars.insert(id.trim_start_matches('$').to_string());
+            }
+        }
+        collect_extra_scopes(&n.children, vars, custom_tags);
+    }
+}
+
+fn scan_defines_and_vars_fallback(
+    src: &str,
+    vars: &mut BTreeSet<String>,
+    custom_tags: &mut BTreeSet<String>,
+) {
+    for line in src.lines() {
+        let t = line.trim();
+        let tl = t.to_ascii_lowercase();
+        if tl.starts_with("<define") {
+            if let Some(pos) = tl.find("tag=") {
+                let tail = &t[pos + 4..];
+                if let Some(q @ ('"' | '\'')) = tail.chars().next() {
+                    if let Some(end) = tail[1..].find(q) {
+                        custom_tags.insert(tail[1..1 + end].to_ascii_lowercase());
+                    }
+                }
+            }
+        }
+        if tl.starts_with("<var ") || tl.starts_with("<const ") || tl.starts_with("<array ") {
+            for tok in t.split_whitespace().skip(1) {
+                if let Some(eq) = tok.find('=') {
+                    let k = tok[..eq].trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '-' && c != '_');
+                    if !k.is_empty() && !matches!(k, "type" | "scope" | "readonly" | "id" | "class") {
+                        vars.insert(k.to_string());
+                    }
+                }
+            }
+        }
+        if tl.starts_with("<fn ") || tl.starts_with("<function ") {
+            collect_fn_args_from_line(t, vars);
+        }
+    }
+}
+
+fn collect_fn_args_from_line(line: &str, vars: &mut BTreeSet<String>) {
+    let tl = line.to_ascii_lowercase();
+    if let Some(pos) = tl.find("args=") {
+        let tail = &line[pos + 5..];
+        if let Some(q @ ('"' | '\'')) = tail.chars().next() {
+            if let Some(end) = tail[1..].find(q) {
+                for a in tail[1..1 + end].split(&[',', ' '][..]) {
+                    let clean = a.trim().trim_start_matches('$');
+                    if !clean.is_empty() {
+                        vars.insert(clean.to_string());
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn collect_local_vars_from_logic_line(trimmed: &str, vars: &mut BTreeSet<String>) {
+    // Capture `@for ($x in ...)` or `@catch ($err)` or `$target: ...` LHS
+    if let Some(idx) = trimmed.find('@') {
+        let tail = &trimmed[idx..];
+        if tail.starts_with("@for") || tail.starts_with("@catch") {
+            if let Some(d) = tail.find('$') {
+                let name: String = tail[d + 1..]
+                    .chars()
+                    .take_while(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_')
+                    .collect();
+                if !name.is_empty() {
+                    vars.insert(name);
+                }
+            }
+        }
+    }
+}
+
+fn is_known_builtin_var(name: &str) -> bool {
+    matches!(
+        name,
+        "cash" | "clout" | "confidence" | "submission" | "jealousy" | "energy" | "day" | "zone"
+            | "wanted" | "heat" | "hp" | "health" | "stamina" | "score" | "level" | "time" | "dt"
+            | "event" | "value" | "item" | "error" | "err" | "this" | "args" | "result" | "req"
+            | "res" | "body" | "params" | "query" | "headers" | "client" | "msg" | "status" | "ok"
+            | "count" | "index" | "i" | "j" | "k" | "x" | "y" | "z" | "true" | "false"
+    )
+}
+
+fn check_undefined_vars_in_line(
+    line_str: &str,
+    line_no: usize,
+    byte_offset: usize,
+    declared: &BTreeSet<String>,
+    has_includes: bool,
+    diags: &mut Vec<Diagnostic>,
+) {
+    let code = strip_inline_comment(line_str);
+    let bytes = code.as_bytes();
+    let mut in_dq = false;
+    let mut in_sq = false;
+    let mut i = 0;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if b == b'"' && !in_sq && (i == 0 || bytes[i - 1] != b'\\') {
+            in_dq = !in_dq;
+            i += 1;
+            continue;
+        }
+        if b == b'\'' && !in_dq && (i == 0 || bytes[i - 1] != b'\\') {
+            in_sq = !in_sq;
+            i += 1;
+            continue;
+        }
+        if !in_dq && !in_sq && b == b'$' {
+            let start = i;
+            let mut end = i + 1;
+            while end < bytes.len()
+                && (bytes[end].is_ascii_alphanumeric() || bytes[end] == b'-' || bytes[end] == b'_')
+            {
+                end += 1;
+            }
+            if end > start + 1 {
+                let var_name = &code[start + 1..end];
+                if !declared.contains(var_name) && !is_known_builtin_var(var_name) {
+                    // Check if it's a close typo of an existing declared `$var`
+                    let mut best: Option<(&str, usize)> = None;
+                    for d in declared {
+                        let dist = levenshtein(&var_name.to_ascii_lowercase(), &d.to_ascii_lowercase());
+                        if dist > 0 && dist <= 2 {
+                            if best.map(|(_, bd)| dist < bd).unwrap_or(true) {
+                                best = Some((d.as_str(), dist));
+                            }
+                        }
+                    }
+                    let col = code[..start].chars().count() + 1;
+                    if let Some((closest, _)) = best {
+                        diags.push(Diagnostic {
+                            line: line_no,
+                            col,
+                            severity: DiagSeverity::Error,
+                            message: format!(
+                                "Unknown variable `${}` — did you mean `${}`?",
+                                var_name, closest
+                            ),
+                            fix_label: Some(format!("${} -> ${}", var_name, closest)),
+                            fix_start: Some(byte_offset + start),
+                            fix_end: Some(byte_offset + end),
+                            fix_replacement: Some(format!("${}", closest)),
+                        });
+                    } else if !has_includes && !code[end..].trim_start().starts_with(':') {
+                        diags.push(Diagnostic {
+                            line: line_no,
+                            col,
+                            severity: DiagSeverity::Hint,
+                            message: format!(
+                                "Variable `${}` isn't declared in this file — add `<var {}=\"0\" />`.",
+                                var_name, var_name
+                            ),
+                            fix_label: None,
+                            fix_start: Some(byte_offset + start),
+                            fix_end: Some(byte_offset + end),
+                            fix_replacement: None,
+                        });
+                    }
+                }
+            }
+            i = end;
+            continue;
+        }
+        i += 1;
+    }
+}
+
+fn is_known_tag_name(tag_lower: &str, custom_tags: &BTreeSet<String>) -> bool {
+    if tag_lower.contains('-') || custom_tags.contains(tag_lower) {
+        return true;
+    }
+    if CORE_TAGS.iter().any(|(name, _, _, _)| *name == tag_lower) {
+        return true;
+    }
+    matches!(
+        tag_lower,
+        "h5" | "h6" | "b" | "i" | "u" | "s" | "mark" | "sup" | "sub" | "cite" | "q" | "abbr"
+            | "time" | "wbr" | "dl" | "dt" | "dd" | "tfoot" | "caption" | "colgroup" | "col"
+            | "optgroup" | "fieldset" | "legend" | "datalist" | "output" | "meter" | "figure"
+            | "figcaption" | "picture" | "source" | "track" | "iframe" | "embed" | "param"
+            | "template" | "script" | "noscript" | "base" | "path" | "circle" | "rect" | "line"
+            | "polyline" | "polygon" | "g" | "defs" | "lineargradient" | "radialgradient"
+            | "stop" | "text" | "tspan" | "use" | "light" | "camera" | "sky" | "struct"
+            | "arena" | "buffer" | "extern" | "asm" | "file" | "thread" | "unsafe" | "portal"
+            | "mission" | "npc" | "prop" | "room" | "group" | "zone" | "slot" | "ui" | "vehicle"
+            | "hud" | "panel" | "building" | "road" | "trigger" | "choice" | "ending" | "dialogue"
+    )
+}
+
+fn closest_tag(input: &str) -> Option<&'static str> {
+    let lower = input.to_ascii_lowercase();
+    let mut best: Option<(&'static str, usize)> = None;
+    for (tag, _, _, _) in CORE_TAGS {
+        let d = levenshtein(&lower, tag);
+        if d > 0 && d <= 2 {
+            if best.map(|(_, bd)| d < bd).unwrap_or(true) {
+                best = Some((tag, d));
+            }
+        }
+    }
+    best.map(|(t, _)| t)
+}
+
+fn check_unknown_tags_in_line(
+    line_str: &str,
+    line_no: usize,
+    byte_offset: usize,
+    custom_tags: &BTreeSet<String>,
+    diags: &mut Vec<Diagnostic>,
+) {
+    let bytes = line_str.as_bytes();
+    let mut in_dq = false;
+    let mut in_sq = false;
+    let mut i = 0;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if b == b'"' && !in_sq && (i == 0 || bytes[i - 1] != b'\\') {
+            in_dq = !in_dq;
+            i += 1;
+            continue;
+        }
+        if b == b'\'' && !in_dq && (i == 0 || bytes[i - 1] != b'\\') {
+            in_sq = !in_sq;
+            i += 1;
+            continue;
+        }
+        if !in_dq && !in_sq && b == b'<' {
+            let mut name_start = i + 1;
+            if name_start < bytes.len() && bytes[name_start] == b'/' {
+                name_start += 1;
+            }
+            if name_start < bytes.len() && bytes[name_start].is_ascii_alphabetic() {
+                let mut name_end = name_start;
+                while name_end < bytes.len()
+                    && (bytes[name_end].is_ascii_alphanumeric() || bytes[name_end] == b'-')
+                {
+                    name_end += 1;
+                }
+                let tag_raw = &line_str[name_start..name_end];
+                let tag_lower = tag_raw.to_ascii_lowercase();
+                if !is_known_tag_name(&tag_lower, custom_tags) {
+                    let col = line_str[..name_start].chars().count() + 1;
+                    let closest = closest_tag(&tag_lower);
+                    let (msg, flbl, frep) = if let Some(best) = closest {
+                        (
+                            format!("Unknown HTML+/HoneyScript tag `<{}>` — did you mean `<{}>`?", tag_raw, best),
+                            Some(format!("<{}> -> <{}>", tag_raw, best)),
+                            Some(best.to_string()),
+                        )
+                    } else {
+                        (
+                            format!("Unknown tag `<{}>` — declare custom components with `<define tag=\"{}\">` or use a hyphenated name.", tag_raw, tag_lower),
+                            None,
+                            None,
+                        )
+                    };
+                    diags.push(Diagnostic {
+                        line: line_no,
+                        col,
+                        severity: DiagSeverity::Error,
+                        message: msg,
+                        fix_label: flbl,
+                        fix_start: Some(byte_offset + name_start),
+                        fix_end: Some(byte_offset + name_end),
+                        fix_replacement: frep,
+                    });
+                }
+                i = name_end;
+                continue;
+            }
+        }
+        i += 1;
+    }
 }
 
 fn collect_consts_from_nodes(nodes: &[HtmlNode], consts: &mut BTreeSet<String>) {

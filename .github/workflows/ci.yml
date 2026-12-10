@@ -20,9 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Run full release test suite (38 tests)
+      - name: Run full debug & release test suites (41 tests)
         working-directory: honeyscript_core
-        run: cargo test --release
+        run: |
+          cargo test
+          cargo test --release
       - name: Build CLI & Visual Honey IDE
         working-directory: honeyscript_core
         run: cargo build --release --bins

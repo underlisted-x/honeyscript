@@ -1,6 +1,6 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
-//! **Visual Honey Desktop IDE (`visual-honey` v2.3.0 — Windows, Linux & macOS)**
+//! **Visual Honey Desktop IDE (`visual-honey` v2.5.0 — Windows, Linux & macOS)**
 //!
 //! Underlisted X's Visual Studio-style standalone desktop IDE for **HTML+ (`.htmp`)**
 //! and **HoneyScript (`.hny`)** — powered directly by `honeyscript_core` with real

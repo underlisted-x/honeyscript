@@ -2,7 +2,7 @@
   "name": "honeyscript",
   "displayName": "HTML+ & HoneyScript (Underlisted X)",
   "description": "Don't break the internet or workflows. Extend it. — 100% Open-Source (MIT) HTML+ (.htmp) & HoneyScript (.hny) v2.5.0 extension powered by native Rust `honey lsp` (diagnostics, Teacher IntelliSense, Quick-Fixes, cross-file Definition/References/Rename, formatting) with full highlighting for v2.5 concurrency (@spawn, <channel>, <supervisor>), RFC 6455 WebSockets/SSE, union/generic <type>, <import>/<import-wasm>, Redis/PostgreSQL, JSON/JWT/Regex, AI/ML, and GPU <compute>.",
-  "version": "2.3.0",
+  "version": "2.5.0",
   "license": "MIT",
   "publisher": "underlistedx",
   "homepage": "https://underlisted-x.com/honeyscript/",

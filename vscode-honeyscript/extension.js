@@ -1,4 +1,4 @@
-// HoneyScript & HTML+ v2.3.0 VS Code Extension — Zero external dependencies
+// HoneyScript & HTML+ v2.5.0 VS Code Extension — Zero external dependencies
 // Powered by the native Rust `honey lsp` Language Server with automatic JS fallback.
 const vscode = require("vscode");
 const { execFile, spawn } = require("child_process");
@@ -202,7 +202,7 @@ class HoneyLspClient {
         this.notify("initialized", {});
         this.ready = true;
         this.output.appendLine(
-          `[honey-lsp] Connected to ${initRes.serverInfo?.name || "honey-lsp"} v${initRes.serverInfo?.version || "2.3.0"} (${cli})`
+          `[honey-lsp] Connected to ${initRes.serverInfo?.name || "honey-lsp"} v${initRes.serverInfo?.version || "2.5.0"} (${cli})`
         );
 
         // Sync any already-open HoneyScript / HTML+ documents

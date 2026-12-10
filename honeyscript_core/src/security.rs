@@ -24,10 +24,10 @@ impl Default for SandboxPolicy {
 
 /// Hard safety limits preventing CPU, stack, and memory DoS attacks.
 pub const MAX_SOURCE_BYTES: usize = 4 * 1024 * 1024; // 4 MB
-pub const MAX_PARSE_DEPTH: usize = 128;
-pub const MAX_MOUNT_DEPTH: usize = 64;
+pub const MAX_PARSE_DEPTH: usize = 64;
+pub const MAX_MOUNT_DEPTH: usize = 48;
 pub const MAX_INCLUDE_DEPTH: usize = 32;
-pub const MAX_CALL_DEPTH: usize = 64;
+pub const MAX_CALL_DEPTH: usize = 48;
 pub const MAX_SIGNAL_DEPTH: usize = 16;
 pub const MAX_DOM_NODES: usize = 10_000;
 pub const MAX_LOOP_ITERS: usize = 10_000;

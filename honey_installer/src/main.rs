@@ -9,13 +9,13 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::ptr::{null, null_mut};
 
-// Embed the real v2.3.0 Windows engine + Visual Honey Desktop IDE + VS Code extension + showcase templates!
+// Embed the real v2.5.0 Windows engine + Visual Honey Desktop IDE + VS Code extension + showcase templates!
 static HONEY_EXE_BYTES: &[u8] =
     include_bytes!("../../honeyscript_web/downloads/honey-windows-x64.exe");
 static VISUAL_HONEY_EXE_BYTES: &[u8] =
-    include_bytes!("../../honeyscript_web/downloads/VisualHoney-2.3.0-windows-x64.exe");
+    include_bytes!("../../honeyscript_web/downloads/VisualHoney-2.5.0-windows-x64.exe");
 static VSIX_BYTES: &[u8] =
-    include_bytes!("../../honeyscript_web/downloads/honeyscript-2.3.0.vsix");
+    include_bytes!("../../honeyscript_web/downloads/honeyscript-2.5.0.vsix");
 static TPL_INVOICE_SHEET: &[u8] =
     include_bytes!("../../honeyscript_web/showcases/projects/01-invoice-studio/invoice-sheet.htmp");
 static TPL_INVOICE_EMAIL: &[u8] =
@@ -27,19 +27,19 @@ static TPL_AI_RAG: &[u8] =
 static TPL_GPU_SIM: &[u8] =
     include_bytes!("../../honeyscript_web/showcases/projects/09-honeyscript-gpu-physics/neon-shader-sim.hny");
 
-const VERSION: &str = "2.3.0";
+const VERSION: &str = "2.5.0";
 
 const STARTER_WEB_HTMP: &str = r#"<!DOCTYPE html+>
 <html lang="en">
 <head>
-  <title>HTML+ v2.3 — Web &amp; DB Starter</title>
+  <title>HTML+ v2.5 — Web &amp; DB Starter</title>
 </head>
 <body>
   <db id="store" src=":memory:" />
   <var clicks="0" msg="Ready." ok="false" />
   <main class="card">
     <p class="tag">WORKLOAD 01 · HTML+ WEB DEVELOPMENT</p>
-    <h1>Welcome to HTML+ v2.3</h1>
+    <h1>Welcome to HTML+ v2.5</h1>
     <p id="hud">Clicks: $clicks — $msg</p>
     <button id="go">Click Me (+1)</button>
   </main>
@@ -505,7 +505,7 @@ impl WorkloadSelection {
     fn summary_text(&self) -> String {
         let mut lines = vec![
             "Included Components:".to_string(),
-            "  • HTML+ & HoneyScript CLI v2.3.0".to_string(),
+            "  • HTML+ & HoneyScript CLI v2.5.0".to_string(),
             "  • Native Rust `honey lsp` server".to_string(),
             "  • ACID <db>, fmt, test & eval".to_string(),
             "  • 01-web-app/ starter workspace".to_string(),
@@ -603,7 +603,7 @@ fn run_install<F: FnMut(u32, &str)>(opts: &InstallOpts, mut on_progress: F) -> R
     let bin_dir = opts.root.join("bin");
     let exe_path = bin_dir.join("honey.exe");
     let vh_path = bin_dir.join("visual-honey.exe");
-    let vsix_path = opts.root.join("honeyscript-2.3.0.vsix");
+    let vsix_path = opts.root.join("honeyscript-2.5.0.vsix");
     let uninst_path = opts.root.join("Uninstall.exe");
 
     on_progress(10, "Creating HoneyScript runtime & workspace directories...");
@@ -612,7 +612,7 @@ fn run_install<F: FnMut(u32, &str)>(opts: &InstallOpts, mut on_progress: F) -> R
     fs::create_dir_all(&opts.workspaces)
         .map_err(|e| format!("Could not create '{}': {}", opts.workspaces.display(), e))?;
 
-    on_progress(22, "Installing Core Engine: honey.exe v2.3.0 (+ honey lsp)...");
+    on_progress(22, "Installing Core Engine: honey.exe v2.5.0 (+ honey lsp)...");
     fs::write(&exe_path, HONEY_EXE_BYTES)
         .map_err(|e| format!("Failed writing honey.exe: {}", e))?;
     if let Ok(cur) = env::current_exe() {
@@ -694,7 +694,7 @@ fn run_install<F: FnMut(u32, &str)>(opts: &InstallOpts, mut on_progress: F) -> R
         }
 
         let uninst_key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\HoneyScript";
-        let _ = reg_set_str(uninst_key, "DisplayName", "Visual Honey & HTML+ / HoneyScript v2.3.0", false);
+        let _ = reg_set_str(uninst_key, "DisplayName", "Visual Honey & HTML+ / HoneyScript v2.5.0", false);
         let _ = reg_set_str(uninst_key, "DisplayVersion", VERSION, false);
         let _ = reg_set_str(uninst_key, "Publisher", "Underlisted X", false);
         let _ = reg_set_str(uninst_key, "URLInfoAbout", "https://underlisted-x.com/honeyscript/", false);
@@ -708,7 +708,7 @@ fn run_install<F: FnMut(u32, &str)>(opts: &InstallOpts, mut on_progress: F) -> R
     }
 
     if opts.workloads.vscode_ext {
-        on_progress(88, "Installing Workload: VS Code Extension v2.3.0 (+ honey lsp)...");
+        on_progress(88, "Installing Workload: VS Code Extension v2.5.0 (+ honey lsp)...");
         fs::write(&vsix_path, VSIX_BYTES)
             .map_err(|e| format!("Failed writing VS Code VSIX: {}", e))?;
         installed_workloads.push("VSCode");
@@ -767,6 +767,7 @@ fn run_uninstall(root: &Path) -> Result<(), String> {
     }
     let _ = fs::remove_file(root.join("bin").join("honey.exe"));
     let _ = fs::remove_file(root.join("bin").join("visual-honey.exe"));
+    let _ = fs::remove_file(root.join("honeyscript-2.5.0.vsix"));
     let _ = fs::remove_file(root.join("honeyscript-2.3.0.vsix"));
     let _ = fs::remove_dir(root.join("bin"));
     Ok(())
@@ -886,7 +887,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: UINT, w_param: WPARAM, l_par
 
             let _ = create_ctl(
                 hwnd, inst, "STATIC",
-                "UNDERLISTED X  ·  WORKLOAD INSTALLER  ·  v2.3.0",
+                "UNDERLISTED X  ·  WORKLOAD INSTALLER  ·  v2.5.0",
                 WS_CHILD | WS_VISIBLE, 24, 18, 700, 16, 0, font_mono,
             );
             let _ = create_ctl(
@@ -903,7 +904,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: UINT, w_param: WPARAM, l_par
             // CORE WORKLOAD BANNER (Left pane top)
             let chk_core = create_ctl(
                 hwnd, inst, "BUTTON",
-                "  [CORE] HTML+ & HoneyScript Engine v2.3.0 (honey.exe + honey lsp)",
+                "  [CORE] HTML+ & HoneyScript Engine v2.5.0 (honey.exe + honey lsp)",
                 WS_CHILD | WS_VISIBLE | BS_AUTOCHECKBOX, 34, 106, 434, 22, ID_WL_CORE, font_body,
             );
             let _ = create_ctl(
@@ -968,7 +969,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: UINT, w_param: WPARAM, l_par
             );
             let _ = create_ctl(
                 hwnd, inst, "STATIC",
-                "Auto-installs honeyscript-2.3.0.vsix wired to native Rust `honey lsp` & honey fmt.",
+                "Auto-installs honeyscript-2.5.0.vsix wired to native Rust `honey lsp` & honey fmt.",
                 WS_CHILD | WS_VISIBLE, 262, 366, 206, 52, 0, font_small,
             );
 
@@ -1321,7 +1322,7 @@ fn main() {
         let _ = run_uninstall(&default_install_root());
         if !args.iter().any(|a| a == "--quiet") {
             unsafe {
-                let msg = to_wide("HTML+ & HoneyScript v2.3.0 has been uninstalled.");
+                let msg = to_wide("HTML+ & HoneyScript v2.5.0 has been uninstalled.");
                 let cap = to_wide("HoneyScript Uninstaller");
                 MessageBoxW(null_mut(), msg.as_ptr(), cap.as_ptr(), 0x40);
             }
@@ -1337,7 +1338,7 @@ fn main() {
         InitCommonControlsEx(&icc);
 
         let inst = GetModuleHandleW(null());
-        let cls_name = to_wide("HoneyScriptWorkloadSetupV23");
+        let cls_name = to_wide("HoneyScriptWorkloadSetupV25");
         let wc = WNDCLASSEXW {
             cb_size: core::mem::size_of::<WNDCLASSEXW>() as UINT,
             style: 0x0003,
@@ -1361,7 +1362,7 @@ fn main() {
         let x = (sx - w) / 2;
         let y = (sy - h) / 2;
 
-        let title = to_wide("HTML+ & HoneyScript v2.3.0 — Workload Installer");
+        let title = to_wide("HTML+ & HoneyScript v2.5.0 — Workload Installer");
         let hwnd = CreateWindowExW(
             0,
             cls_name.as_ptr(),

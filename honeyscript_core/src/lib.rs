@@ -2340,6 +2340,58 @@ fn main() {{}}
         let web = compile_to_web_html(src, None).unwrap();
         assert!(!web.contains("<?php") && !web.contains("<?="), "default web build must strip PHP tags");
         let mail = compile_to_email_html(src, None).unwrap();
+        assert!(!mail.to_ascii_lowercase().contains("<script"), "email build must never contain <script>");
         assert!(!mail.contains("<?php") && !mail.contains("<?="), "email build must strip PHP tags");
+    }
+
+    #[test]
+    fn test_v25_html_plus_red_error_markers_and_intellisense() {
+        // 1. Intentional HTML+ & HoneyScript errors across multiple lines MUST all get Red Error Markers + 1-tap Auto-Fix!
+        let buggy = r#"<!DOCTYPE html+>
+<var balance="100" />
+<buton id="go">Go</buton>
+<rules>
+  #go:click {
+    $balnce: calc($balance + 25)
+    notify: "Unclosed string here
+  }
+  }
+</rules>
+"#;
+        let diags = diagnose(buggy);
+        let errs: Vec<&Diagnostic> = diags.iter().filter(|d| d.severity == DiagSeverity::Error).collect();
+        assert!(errs.iter().any(|d| d.line == 3 && d.message.contains("buton") && d.fix_replacement.as_deref() == Some("button")), "Expected tag typo error on line 3: {:?}", errs);
+        assert!(errs.iter().any(|d| d.line == 6 && d.message.contains("balnce") && d.fix_replacement.as_deref() == Some("$balance")), "Expected var typo error on line 6: {:?}", errs);
+        assert!(errs.iter().any(|d| d.line == 6 && d.message.contains("semicolon")), "Expected missing semicolon error on line 6: {:?}", errs);
+        assert!(errs.iter().any(|d| d.line == 7 && d.message.contains("Unclosed string")), "Expected unclosed string error on line 7: {:?}", errs);
+        assert!(errs.iter().any(|d| d.line == 9 && d.message.contains("extra '}'")), "Expected extra brace error on line 9: {:?}", errs);
+
+        // 2. New v2.5 built-in & Studio signal completions!
+        let c1 = get_completions("<rules>\n  @on(signal(\"mission_", 30);
+        assert!(c1.iter().any(|it| it.label.contains("mission_start")), "Expected Studio signal completion: {:?}", c1);
+        let c2 = get_completions("<!DOC", 5);
+        assert!(c2.iter().any(|it| it.label == "<!DOCTYPE html+>"), "Expected HTML+ doctype completion");
+        let c3 = get_completions("<rules>\n  ws-bro", 16);
+        assert!(c3.iter().any(|it| it.label == "ws-broadcast()"), "Expected v2.5 ws-broadcast completion");
+
+        // 3. Zero false-positive red errors across all public showcase projects!
+        let showcases_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../honeyscript_web/showcases/projects");
+        if let Ok(rd) = std::fs::read_dir(&showcases_dir) {
+            for proj in rd.flatten() {
+                if let Ok(files) = std::fs::read_dir(proj.path()) {
+                    for ent in files.flatten() {
+                        let p = ent.path();
+                        if matches!(p.extension().and_then(|e| e.to_str()), Some("hny" | "honey" | "htmp")) {
+                            if let Ok(s) = std::fs::read_to_string(&p) {
+                                let ds = diagnose(&s);
+                                let es: Vec<&Diagnostic> = ds.iter().filter(|d| d.severity == DiagSeverity::Error).collect();
+                                assert!(es.is_empty(), "{} must have 0 false-positive errors, got: {:?}", p.display(), es);
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
