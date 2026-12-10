@@ -225,24 +225,14 @@ jobs:
           path: dist-linux/*
 
   build-macos:
-    name: Build Native macOS (${{ matrix.arch }}) .dmg + CLI
+    name: Build Native macOS (arm64 + x64) .dmg + CLI
     needs: test
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: macos-latest
-            arch: arm64
-            target: aarch64-apple-darwin
-          - runner: macos-latest
-            arch: x64
-            target: x86_64-apple-darwin
-    runs-on: ${{ matrix.runner }}
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
 
       - name: Resolve version
         id: ver
@@ -252,22 +242,29 @@ jobs:
           [ -z "$V" ] && V="2.5.0"
           echo "version=$V" >> "$GITHUB_OUTPUT"
 
-      - name: Build native macOS honey & visual-honey binaries
+      - name: Build native macOS arm64 & x64 honey + visual-honey binaries
         working-directory: honeyscript_core
-        run: cargo build --release --target ${{ matrix.target }} --bin honey --bin visual-honey
+        run: |
+          cargo build --release --target aarch64-apple-darwin --bin honey --bin visual-honey
+          cargo build --release --target x86_64-apple-darwin --bin honey --bin visual-honey
 
-      - name: Assemble VisualHoney.app & native .dmg
+      - name: Assemble VisualHoney.app & native .dmg (arm64 + x64)
         run: |
           V="${{ steps.ver.outputs.version }}"
-          ARCH="${{ matrix.arch }}"
-          BIN_DIR="honeyscript_core/target/${{ matrix.target }}/release"
-          mkdir -p dist-mac dmg_stage/VisualHoney.app/Contents/MacOS dmg_stage/VisualHoney.app/Contents/Resources
+          mkdir -p dist-mac
+          for pair in "arm64:aarch64-apple-darwin" "x64:x86_64-apple-darwin"; do
+            ARCH="${pair%%:*}"
+            TARGET="${pair#*:}"
+            BIN_DIR="honeyscript_core/target/${TARGET}/release"
+            STAGE="dmg_stage_${ARCH}"
+            rm -rf "$STAGE"
+            mkdir -p "$STAGE/VisualHoney.app/Contents/MacOS" "$STAGE/VisualHoney.app/Contents/Resources"
 
-          cp "$BIN_DIR/visual-honey" dmg_stage/VisualHoney.app/Contents/MacOS/VisualHoney
-          chmod 755 dmg_stage/VisualHoney.app/Contents/MacOS/VisualHoney
-          cp honeyscript_web/honey-icon.png dmg_stage/VisualHoney.app/Contents/Resources/honey-icon.png
+            cp "$BIN_DIR/visual-honey" "$STAGE/VisualHoney.app/Contents/MacOS/VisualHoney"
+            chmod 755 "$STAGE/VisualHoney.app/Contents/MacOS/VisualHoney"
+            cp honeyscript_web/honey-icon.png "$STAGE/VisualHoney.app/Contents/Resources/honey-icon.png"
 
-          cat > dmg_stage/VisualHoney.app/Contents/Info.plist <<EOF
+            cat > "$STAGE/VisualHoney.app/Contents/Info.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
@@ -286,44 +283,15 @@ jobs:
           </plist>
           EOF
 
-          ln -s /Applications dmg_stage/Applications
-          hdiutil create -volname "Visual Honey ${V}" -srcfolder dmg_stage -ov -format UDZO "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg"
-          cp "$BIN_DIR/honey" "dist-mac/honey-macos-${ARCH}"
-          chmod 755 "dist-mac/honey-macos-${ARCH}"
-
-      # -----------------------------------------------------------------------
-      # OPTIONAL: Apple Developer ID Signing & Notarization (eliminates Gatekeeper warning)
-      # Add repository secrets:
-      #   APPLE_CERT_P12_B64, APPLE_CERT_PASSWORD, APPLE_SIGN_IDENTITY,
-      #   APPLE_ID, APPLE_APP_PASSWORD, APPLE_TEAM_ID
-      # -----------------------------------------------------------------------
-      # - name: Sign & Notarize VisualHoney.app and .dmg
-      #   if: env.APPLE_CERT_P12_B64 != ''
-      #   env:
-      #     APPLE_CERT_P12_B64: ${{ secrets.APPLE_CERT_P12_B64 }}
-      #     APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
-      #     APPLE_SIGN_IDENTITY: ${{ secrets.APPLE_SIGN_IDENTITY }}
-      #     APPLE_ID: ${{ secrets.APPLE_ID }}
-      #     APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
-      #     APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      #   run: |
-      #     V="${{ steps.ver.outputs.version }}"
-      #     ARCH="${{ matrix.arch }}"
-      #     echo "$APPLE_CERT_P12_B64" | base64 --decode > cert.p12
-      #     security create-keychain -p ci build.keychain
-      #     security default-keychain -s build.keychain
-      #     security unlock-keychain -p ci build.keychain
-      #     security import cert.p12 -k build.keychain -P "$APPLE_CERT_PASSWORD" -T /usr/bin/codesign
-      #     security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k ci build.keychain
-      #     codesign --deep --force --verify --verbose --options runtime --sign "$APPLE_SIGN_IDENTITY" dmg_stage/VisualHoney.app
-      #     hdiutil create -volname "Visual Honey ${V}" -srcfolder dmg_stage -ov -format UDZO "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg"
-      #     codesign --force --verify --sign "$APPLE_SIGN_IDENTITY" "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg"
-      #     xcrun notarytool submit "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
-      #     xcrun stapler staple "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg"
+            ln -s /Applications "$STAGE/Applications"
+            hdiutil create -volname "Visual Honey ${V}" -srcfolder "$STAGE" -ov -format UDZO "dist-mac/VisualHoney-${V}-macos-${ARCH}.dmg"
+            cp "$BIN_DIR/honey" "dist-mac/honey-macos-${ARCH}"
+            chmod 755 "dist-mac/honey-macos-${ARCH}"
+          done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: artifacts-macos-${{ matrix.arch }}
+          name: artifacts-macos
           path: dist-mac/*
 
   publish-release:
